@@ -24,16 +24,25 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                 <div className="hidden print:block print:h-8"></div>
             )}
             <div className="space-y-2">
-                <div className="flex flex-col md:flex-row print:flex-row md:items-center print:items-center gap-1">
-                    <div className="flex-1">
-                        <a href={`https://${role.website}`} target="_blank" rel="noopener noreferrer"
-                            className="inline-link">
-                            <h3 className="font-medium text-base">{role.title}</h3>
-                            <span>|</span>
-                            <span className="company">{role.company}</span>
-                        </a>
+                <div className="row exp-hd">
+                    <div className="hd-left">
+                        {role.website ? (
+                            <a href={`https://${role.website}`} className="inline-link" rel="noopener noreferrer" target="_blank">
+                                <h3>{role.title}</h3>
+                                <span className="sep">|</span>
+                                <span className="company">{role.company}</span>
+                            </a>
+                        ) : (
+                            <>
+                                <h3>{role.title}</h3>
+                                <span className="sep">|</span>
+                                <span className="company">{role.company}</span>
+                            </>
+                        )}
                     </div>
-                    <div className="period">{role.period.start} - {role.period.end}</div>
+                    <div className="hd-right period">
+                        {role.period.start} – {role.period.end}
+                    </div>
                 </div>
             </div>
 
