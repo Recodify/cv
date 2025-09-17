@@ -46,11 +46,11 @@ export const skills: SkillGroup[] = [
         title: 'Code',
         skills: [
           { name: 'TypeScript', icon: <Code2 /> },
-          { name: 'Javascript', icon: <Code2 /> },
-          { name: 'C#', icon: <Code2 /> },
-          { name: 'Python', icon: <Code2 /> },
           { name: 'Go', icon: <Code2 /> },
+          { name: 'Python', icon: <Code2 /> },
+          { name: 'C#', icon: <Code2 /> },
           { name: 'SQL', icon: <Code /> },
+          { name: 'Javascript', icon: <Code2 /> },
           { name: 'Bash', icon: <ChevronLast /> },
           { name: 'Powershell', icon: <ChevronLast /> },
         ]
@@ -67,11 +67,11 @@ export const skills: SkillGroup[] = [
       {
         title: 'Database',
         skills: [
-          { name: 'MySQL', icon: <Database /> },
-          { name: 'SQL Server', icon: <Database /> },
-          { name: 'PostgreSQL', icon: <Database /> },
           { name: 'Clickhouse', icon: <Database /> },
+          { name: 'PostgreSQL', icon: <Database /> },
+          { name: 'MySQL', icon: <Database /> },
           { name: 'Elasticsearch', icon: <Database /> },
+          { name: 'SQL Server', icon: <Database /> },
           { name: 'Redis', icon: <Database /> },
         ]
       },
@@ -86,13 +86,16 @@ export const skills: SkillGroup[] = [
         title: 'Cloud & DevOps',
         skills: [
           { name: 'AWS', icon: <Cloud /> },
+          { name: 'GCP', icon: <Cloud /> },
+          { name: 'Multi-cloud', icon: <Cloud /> },
+          { name: 'Cost Optimisation', icon: <TbCloudDollar size={24} /> },
+          { name: 'Docker', icon: <SiDocker size={24} /> },
+          { name: 'Terraform', icon: <Cloudy /> },
+          { name: 'Serverless', icon: <Cloud /> },
           { name: 'Azure', icon: <Cloud /> },
           { name: 'CI + CD', icon: <CloudCog /> },
-          { name: 'Docker', icon: <SiDocker size={24} /> },
-          { name: 'Serverless', icon: <Cloud /> },
           { name: 'Observability', icon: <CloudAlert /> },
           { name: 'Performance', icon: <Zap /> },
-          { name: 'Terraform', icon: <Cloudy /> },
           { name: 'Cloudformation', icon: <Cloudy /> },
         ]
       },

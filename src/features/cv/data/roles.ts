@@ -20,11 +20,11 @@ export const recentRoles: ExperienceRole[] = [
     achievements: [
       {
         id: 'maya-1',
-        text: "{{Conducted AWS cost optimisation}}, securing significant savings and previously denied AWS Activate credits."
+        text: "{{Delivered AWS cost optimisation strategies}}, securing significant savings and enabling startup growth — directly relevant to DoiT's Cloud Intelligence product focus."
       },
       {
         id: 'maya-2',
-        text: "{{Reviewed and advised on MVP architecture}}, AWS strategy & technologies and alignment of data model with the product vision."
+        text: "{{Reviewed and advised on MVP architecture}}, AWS billing strategy & cost-efficient technologies aligned with the product vision."
       }
     ]
   },
@@ -49,20 +49,20 @@ export const recentRoles: ExperienceRole[] = [
     achievements: [
       {
         id: 'speakeasy-1',
-        text: "{{Developed a proof-of-concept architecture}} for handling high-volume time-series data, improving page load times and storage efficiency."
+        text: "{{Developed a ClickHouse-based architecture}} for handling high-volume time-series data, optimizing analytical database performance and cloud data cost efficiency."
       },
       {
         id: 'speakeasy-2',
-        text: "{{Delivered real-time data exploration tools}} using React and Highcharts."
+        text: "{{Delivered real-time data exploration tools}} using React and Highcharts for large-scale analytics."
       }
     ]
   },
   {
     id: 'homelink-2008',
-    title: "Founder/CTO/Dev",
+    title: "Founder/CTO/Principal Engineer",
     company: "HomeLink",
     website: "homelink.co",
-    introduction: "Hands-on founder, CTO and Principal Developer of an IoT startup/scale-up. Led the company from bootstrap to exit.",
+    introduction: "Bootstrapped and scaled an IoT startup from PowerPoint mock-ups to mid 8-figure exit.",
     printBreak: {
       styled: true,
       plain: true
@@ -72,36 +72,32 @@ export const recentRoles: ExperienceRole[] = [
       end: "Sep 2023"
     },
     technologies: [
-      "TypeScript", "Node.js", "Python", "C#",
-      "Angular", "Highcharts",
-      "MySQL", "Elasticsearch", "Clickhouse",
+      "TypeScript", "Node.js", "Python",
+      "Angular",
+      "MySQL", "ClickHouse", "Elasticsearch",
       "RabbitMQ",
       "AWS", "Docker", "Serverless", "IoT"
     ],
     achievements: [
       {
-        id: 'homelink-0',
-        text: "{{Core contributor}} in scaling the business from pre-revenue through product-market fit to multi-£M acquisition."
-      },
-      {
         id: 'homelink-1',
-        text: "{{Principal developer}} transforming the product from PowerPoint mockups, to a scalable enterprise-grade solution managing over 300k IoT devices and processing 100M+ daily data points."
+        text: "{{Architected and operated a platform}} managing 300k+ connected devices and 100M+ datapoints/day, balancing performance, resilience, and existential cost constraints."
       },
       {
         id: 'homelink-2',
-        text: "{{Developed a comprehensive cloud native platform}}: web portal, mobile app, ML insights, API integrations, data ingress pipelines, IoT hardware and device connectivity."
+        text: "{{Engineered AWS infrastructure}} for fault tolerance and cost efficiency, optimising spend while sustaining rapid growth on a short runway."
       },
       {
         id: 'homelink-3',
-        text: "{{Productionised and deployed machine learning models}}, enabling predictive maintenance and real-time analytics, reducing maintenance costs for customers."
+        text: "{{Productionised ML models}} for predictive maintenance and real-time analytics, reducing customer costs and improving reliability."
       },
       {
         id: 'homelink-4',
-        text: "{{Scaled cloud infrastructure with AWS}} for cost efficiency, fault tolerance, and high availability."
+        text: "{{Built a full cloud-native ecosystem}} — device connectivity, data ingestion pipelines, APIs, web portal, mobile app, and analytics dashboards."
       },
       {
         id: 'homelink-5',
-        text: "{{Mentored and expanded the engineering team}} to 11 developers while, remaining predominantly hands-on."
+        text: "{{Grew and mentored an engineering team}} from 0 to 11 while remaining predominantly hands-on."
       }
     ]
   },
@@ -174,10 +170,10 @@ export const recentRoles: ExperienceRole[] = [
   },
   {
     id: 'collinson-2013',
-    title: "Tech Lead, Architect",
+    title: "Tech Lead/Architect",
     company: "Collinson",
     website: "www.collinsongroup.com",
-    introduction: "Initially served as Tech Lead and later as a hands-on Solution Architect, building a multi-sector loyalty and marketing platform.",
+    introduction: "Designed and implemented a multi-sector loyalty and marketing platform for major airlines and partners.",
     printBreak: {
       styled: false,
       plain: true
@@ -188,24 +184,22 @@ export const recentRoles: ExperienceRole[] = [
     },
     technologies: [
       "C#", ".NET", "Node.js",
-      "ASP.NET",
-      "SQL Server", "CouchDB", "ElasticSearch",
+      "SQL Server", "ElasticSearch",
       "RabbitMQ", "Redis",
       "Azure", "Docker"
     ],
     achievements: [
       {
         id: 'collinson-1',
-        text: "{{Designed and implemented a global loyalty platform}} handling 25M+ daily transactions and 50m active users."
+        text: "{{Engineered low-latency transaction processing pipelines}} supporting tens of millions of transactions per day at global scale."
       },
       {
         id: 'collinson-2',
-        text: "{{Delivered high availability}} with an SLA of 99.95% up-time.",
-        hidden: true
+        text: "{{Optimised performance of a highly configurable rules engine}}, ensuring reliability under heavy, variable workloads."
       },
       {
         id: 'collinson-3',
-        text: "{{Achieved low-latency transaction processing}} while overcoming the significant performance challenges posed by a user-configurable rules engine."
+        text: "{{Progressed from Tech Lead to hands-on Solution Architect}}, balancing day-to-day coding with long-term platform design."
       }
     ]
   }

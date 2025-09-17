@@ -6,18 +6,21 @@ export default function AboutMe() {
             <div><Heading title="ABOUT ME" isPageTop={true} /></div>
             <div className="space-y-4 text-primary aboutme-section">
                 <p>
-                    A hands on CTO, architect, and developer with 20+ years of
-                    experience across startups, scale-ups, and enterprise projects.
+                    Hands-on software engineer and architect with 20+ years’ experience building and scaling large-scale cloud systems.
+                    Deep expertise in TypeScript, C#, Python, AWS, Clickhouse and modern data platforms,
+                    with a track record of optimising cloud infrastructure for cost, performance, scale and reliability.
                 </p>
-                <p>
-                    Adept at end to-end, full stack product development, from
-                    concept to scalable cloud-native solutions.
-                </p>
-                <p>
-                    Proven ability to lead teams, optimise systems, and deliver
-                    impactful results in diverse industries, including IoT, SaaS,
-                    Marketing and Insurance.
-                </p>
+
+
+                    <ul>
+                        <li>Scaled a AWS-native startup from bootstrap to mid 8-figure acquisition. Engineering systems that processed 100M+ IoT datapoints/day while navigating the existential cost–performance balancing act of a short runway.</li>
+
+                        <li>Designed APIs and distrubuted backend services for global platforms handling tens of millions of daily transactions across airline and retail loyalty sectors.</li>
+
+                        <li>Built real-time data exploration tools and analytics pipelines in TypeScript/Go backed by ClickHouse and MySQL/PostgreSQL.</li>
+                    </ul>
+
+
             </div>
         </div>
     );

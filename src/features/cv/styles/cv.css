@@ -252,6 +252,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/* About Me section list styling */
+.aboutme-section ul {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.aboutme-section li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
 /* Base styles */
 .connection-list {
   @apply space-y-3;
@@ -310,6 +322,16 @@ html {
   .theme-plain .aboutme-section {
     padding: 0;
     margin: 0;
+  }
+
+  .theme-plain .aboutme-section ul {
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    list-style-type: disc;
+  }
+
+  .theme-plain .aboutme-section li {
+    margin-bottom: 0.5rem;
   }
 
   .theme-plain .section-header {
