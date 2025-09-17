@@ -32,7 +32,7 @@ export default function CurriculumVitae() {
             </aside>
 
             <main className="flex-1 bg-white px-5 pb-5 sm:p-6 md:pl-8 md:pr-8 print:pt-0">
-              <div className="print:break-before-auto">
+              <div className="print:break-before-auto space-y-12 print:space-y-8">
                 <AboutMe />
                 <Experience />
                 <PreviousExperience />

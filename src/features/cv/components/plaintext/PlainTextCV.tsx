@@ -28,7 +28,7 @@ export default function PlainTextCV() {
                         key={role.id}
                         className={[
                             'print:break-inside-avoid',
-                            role.printBreak?.plain && 'print:break-margin',
+                            role.printBreak?.plain && 'print:breakbefore print:break-margin',
                             'mb-6'
                         ].filter(Boolean).join(' ')}
                     >

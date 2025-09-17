@@ -117,6 +117,12 @@ code {
     page-break-after: auto;
   }
 
+  /* Add top margin for content that naturally flows to new pages */
+  article {
+    orphans: 3;
+    widows: 3;
+  }
+
   .print\:breakbefore {
     break-before: page !important;
     page-break-before: page !important;
@@ -192,7 +198,7 @@ code {
   }
 
   body.print-version-styled article.print\:break-margin {
-    padding-top: 2rem !important;
+
     display: block !important; /* Ensure block formatting context */
     position: relative !important; /* Create new stacking context */
   }

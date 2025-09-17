@@ -13,12 +13,16 @@ function formatAchievementText(text: string) {
 
 export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole; }>) {
     const containerClasses = [
-        role.printBreak?.styled && 'print:break-margin print:break-before-auto',
+        role.printBreak?.styled && 'print:breakbefore print:break-margin',
         role.bumpdown && `print:mt-${role.bumpdown}`
     ].filter(Boolean).join(' ');
 
     return (
         <article className={containerClasses}>
+            {/* Print-only spacer for natural page breaks */}
+            {role.printBreak?.spacer && (
+                <div className="hidden print:block print:h-8"></div>
+            )}
             <div className="space-y-2">
                 <div className="flex flex-col md:flex-row print:flex-row md:items-center print:items-center gap-1">
                     <div className="flex-1">
@@ -29,7 +33,7 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                             <span className="text-base font-medium text-yellow-600 hover:text-yellow-500">{role.company}</span>
                         </a>
                     </div>
-                    <div className=" font-medium  md:text-sm print:text-sm">{role.period.start} - {role.period.end}</div>
+                    <div className=" font-medium text-gray-600 md:text-base print:text-medium">{role.period.start} - {role.period.end}</div>
                 </div>
             </div>
 
@@ -44,10 +48,14 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                 <p hidden={!role.introduction} className="text-primary">{role.introduction}</p>
                 <ul hidden={!role.achievements?.length} className="list-disc text-primary ml-10 [&>li]:mb-2 print:[&>li]:mb-1">
                     {role.achievements?.filter(a => !a.hidden).map(achievement => (
-                        <li  key={achievement.id}>{formatAchievementText(achievement.text)}</li>
+                        <li key={achievement.id}>
+                            {achievement.printSpacer && (
+                                <div className="hidden print:block print:h-16"></div>
+                            )}
+                            {formatAchievementText(achievement.text)}
+                        </li>
                     ))}
                 </ul>
-                <hr />
             </div>
         </article>
     );

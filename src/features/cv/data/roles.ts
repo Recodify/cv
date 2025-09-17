@@ -30,7 +30,10 @@ export const recentRoles: ExperienceRole[] = [
   },
   {
     id: 'speakeasy-2023',
-    bumpdown: 5,
+    printBreak: {
+      styled: true,
+      plain: true
+    },
     title: "Developer",
     company: "Speakeasy",
     website: "speakeasyapi.dev",
@@ -59,14 +62,10 @@ export const recentRoles: ExperienceRole[] = [
   },
   {
     id: 'homelink-2008',
-    title: "Founder/CTO/Principal Engineer",
+    title: "Founding Engineer/CTO",
     company: "HomeLink",
     website: "homelink.co",
     introduction: "Bootstrapped and scaled an IoT startup from PowerPoint mock-ups to mid 8-figure exit.",
-    printBreak: {
-      styled: true,
-      plain: true
-    },
     period: {
       start: "Nov 2018",
       end: "Sep 2023"
@@ -106,6 +105,10 @@ export const recentRoles: ExperienceRole[] = [
     title: "Senior Developer",
     company: "Civica",
     website: "civica.com",
+     printBreak: {
+      styled: true,
+      plain: true
+    },
     introduction: "Senior Developer for a large public sector financial management system, delivered as part of a AUD200M (£124M) contract.",
     period: {
       start: "Sep 2017",
@@ -135,14 +138,10 @@ export const recentRoles: ExperienceRole[] = [
   {
     id: 'inty-2016',
     title: "Senior Developer",
-    bumpdown: 5,
+
     company: "intY",
     website: "inty.com",
     introduction: "Senior developer for repeat contract, contributed to the evolution of a SaaS cloud software provisioning platform.",
-    printBreak: {
-      styled: true,
-      plain: true
-    },
     period: {
       start: "Feb 2016",
       end: "Sep 2017"
@@ -151,7 +150,7 @@ export const recentRoles: ExperienceRole[] = [
       "C#", ".NET", "TypeScript",
       "React", "ASP.NET", "PowerBI",
       "SQL Server",
-      "Azure"
+    "Azure"
     ],
     achievements: [
       {
@@ -176,7 +175,7 @@ export const recentRoles: ExperienceRole[] = [
     introduction: "Designed and implemented a multi-sector loyalty and marketing platform for major airlines and partners.",
     printBreak: {
       styled: false,
-      plain: true
+      plain: false
     },
     period: {
       start: "Aug 2013",
@@ -195,7 +194,8 @@ export const recentRoles: ExperienceRole[] = [
       },
       {
         id: 'collinson-2',
-        text: "{{Optimised performance of a highly configurable rules engine}}, ensuring reliability under heavy, variable workloads."
+        text: "{{Optimised performance of a highly configurable rules engine}}, ensuring reliability under heavy, variable workloads.",
+        printSpacer: true
       },
       {
         id: 'collinson-3',

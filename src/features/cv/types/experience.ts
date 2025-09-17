@@ -2,6 +2,7 @@ export interface Achievement {
   id: string;
   text: string;
   hidden?: boolean;
+  printSpacer?: boolean;
 }
 
 export interface ExperienceRole {
@@ -20,5 +21,6 @@ export interface ExperienceRole {
   printBreak?: {
     styled?: boolean;
     plain?: boolean;
+    spacer?: boolean;
   };
 }

@@ -4,7 +4,7 @@ export default function AboutMe() {
     return (
         <div className="space-y-4">
             <div><Heading title="ABOUT ME" isPageTop={true} /></div>
-            <div className="space-y-4 text-primary aboutme-section">
+            <div className="space-y-4 text-primary aboutme-section text-sm">
                 <p>
                     Hands-on software engineer and architect with 20+ years’ experience building and scaling large-scale cloud systems.
                     Deep expertise in TypeScript, C#, Python, AWS, Clickhouse and modern data platforms,
