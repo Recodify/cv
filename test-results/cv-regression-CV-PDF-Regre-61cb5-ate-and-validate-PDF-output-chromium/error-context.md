@@ -1,0 +1,740 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - complementary [ref=e7]:
+      - generic [ref=e9]:
+        - generic:
+          - heading "Sam Shiles" [level=1]
+          - heading "CTO // ARCHITECT // DEVELOPER // EXITED FOUNDER" [level=2]
+        - generic [ref=e11]:
+          - 'link "phone: +44 (0)7551545656" [ref=e12] [cursor=pointer]':
+            - /url: tel:+447551545656
+            - generic [ref=e13] [cursor=pointer]:
+              - img [ref=e15] [cursor=pointer]
+              - generic: "phone:"
+              - generic: +44 (0)7551545656
+          - 'link "email: sam@recodify.co.uk" [ref=e17] [cursor=pointer]':
+            - /url: mailto:sam@recodify.co.uk
+            - generic [ref=e18] [cursor=pointer]:
+              - img [ref=e20] [cursor=pointer]
+              - generic: "email:"
+              - generic: sam@recodify.co.uk
+          - generic [ref=e23]:
+            - img [ref=e25]
+            - generic: "location:"
+            - generic: Bristol, UK
+          - 'link "stackoverflow: https://stk.so/recodify" [ref=e28] [cursor=pointer]':
+            - /url: https://stk.so/recodify
+            - generic [ref=e29] [cursor=pointer]:
+              - img [ref=e31] [cursor=pointer]
+              - generic: "stackoverflow:"
+              - generic:
+                - generic: https://
+                - text: stk.so/recodify
+          - 'link "linkedin: https://mylinkd.in/sam-shiles" [ref=e33] [cursor=pointer]':
+            - /url: https://mylinkd.in/sam-shiles
+            - generic [ref=e34] [cursor=pointer]:
+              - img [ref=e36] [cursor=pointer]
+              - generic: "linkedin:"
+              - generic:
+                - generic: https://
+                - text: mylinkd.in/sam-shiles
+          - 'link "github: https://github.com/recodify" [ref=e38] [cursor=pointer]':
+            - /url: https://github.com/recodify
+            - generic [ref=e39] [cursor=pointer]:
+              - img [ref=e41] [cursor=pointer]
+              - generic: "github:"
+              - generic:
+                - generic: https://
+                - text: github.com/recodify
+      - generic [ref=e43]:
+        - generic [ref=e45]:
+          - button "Technology" [ref=e46]:
+            - heading "Technology" [level=3]
+          - generic [ref=e47]:
+            - generic [ref=e48]:
+              - heading "Code" [level=4]
+              - generic [ref=e49]:
+                - generic [ref=e51]:
+                  - img [ref=e53]
+                  - generic: TypeScript
+                - generic [ref=e58]:
+                  - img [ref=e60]
+                  - generic: Go
+                - generic [ref=e65]:
+                  - img [ref=e67]
+                  - generic: Python
+                - generic [ref=e72]:
+                  - img [ref=e74]
+                  - generic: C#
+                - generic [ref=e79]:
+                  - img [ref=e81]
+                  - generic: SQL
+                - generic [ref=e85]:
+                  - img [ref=e87]
+                  - generic: Javascript
+                - generic [ref=e92]:
+                  - img [ref=e94]
+                  - generic: Bash
+                - generic [ref=e97]:
+                  - img [ref=e99]
+                  - generic: Powershell
+            - generic [ref=e101]:
+              - heading "Frontend" [level=4]
+              - generic [ref=e102]:
+                - generic [ref=e104]:
+                  - img [ref=e106]
+                  - generic: HTML
+                - generic [ref=e109]:
+                  - img [ref=e111]
+                  - generic: CSS
+                - generic [ref=e114]:
+                  - img [ref=e116]
+                  - generic: Angular
+                - generic [ref=e119]:
+                  - img [ref=e121]
+                  - generic: React
+            - generic [ref=e123]:
+              - heading "Database" [level=4]
+              - generic [ref=e124]:
+                - generic [ref=e126]:
+                  - img [ref=e128]
+                  - generic: Clickhouse
+                - generic [ref=e133]:
+                  - img [ref=e135]
+                  - generic: PostgreSQL
+                - generic [ref=e140]:
+                  - img [ref=e142]
+                  - generic: MySQL
+                - generic [ref=e147]:
+                  - img [ref=e149]
+                  - generic: Elasticsearch
+                - generic [ref=e154]:
+                  - img [ref=e156]
+                  - generic: SQL Server
+                - generic [ref=e161]:
+                  - img [ref=e163]
+                  - generic: Redis
+            - generic [ref=e167]:
+              - heading "Messaging" [level=4]
+              - generic [ref=e168]:
+                - generic [ref=e170]:
+                  - img [ref=e172]
+                  - generic: RabbitMQ
+                - generic [ref=e175]:
+                  - img [ref=e177]
+                  - generic: MQTT
+            - generic [ref=e179]:
+              - heading "Cloud & DevOps" [level=4]
+              - generic [ref=e180]:
+                - generic [ref=e182]:
+                  - img [ref=e184]
+                  - generic: AWS
+                - generic [ref=e187]:
+                  - img [ref=e189]
+                  - generic: GCP
+                - generic [ref=e192]:
+                  - img [ref=e194]
+                  - generic: Multi-cloud
+                - generic [ref=e197]:
+                  - img [ref=e199]
+                  - generic: Cost Optimisation
+                - generic [ref=e203]:
+                  - img [ref=e205]
+                  - generic: Docker
+                - generic [ref=e208]:
+                  - img [ref=e210]
+                  - generic: Terraform
+                - generic [ref=e214]:
+                  - img [ref=e216]
+                  - generic: Serverless
+                - generic [ref=e219]:
+                  - img [ref=e221]
+                  - generic: Azure
+                - generic [ref=e224]:
+                  - img [ref=e226]
+                  - generic: CI + CD
+                - generic [ref=e238]:
+                  - img [ref=e240]
+                  - generic: Observability
+                - generic [ref=e243]:
+                  - img [ref=e245]
+                  - generic: Performance
+                - generic [ref=e248]:
+                  - img [ref=e250]
+                  - generic: Cloudformation
+            - generic [ref=e253]:
+              - heading "Operating Systems" [level=4]
+              - generic [ref=e254]:
+                - generic [ref=e256]:
+                  - img [ref=e258]
+                  - generic: Linux
+                - generic [ref=e261]:
+                  - img [ref=e263]
+                  - generic: Windows
+        - generic [ref=e266]:
+          - button "Business" [ref=e267]:
+            - heading "Business" [level=3]
+          - generic [ref=e269]:
+            - generic [ref=e271]:
+              - img [ref=e273]
+              - generic: Start-ups
+            - generic [ref=e276]:
+              - img [ref=e278]
+              - generic: Scale-ups
+            - generic [ref=e284]:
+              - img [ref=e286]
+              - generic: Investment
+            - generic [ref=e289]:
+              - img [ref=e291]
+              - generic: Due Diligence
+            - generic [ref=e295]:
+              - img [ref=e297]
+              - generic: Compliance
+            - generic [ref=e300]:
+              - img [ref=e302]
+              - generic: Lean
+            - generic [ref=e305]:
+              - img [ref=e307]
+              - generic: Pre-sales
+            - generic [ref=e311]:
+              - img [ref=e313]
+              - generic: Sales
+            - generic [ref=e318]:
+              - img [ref=e320]
+              - generic: Acquisitions
+            - generic [ref=e323]:
+              - img [ref=e325]
+              - generic: Cost Control
+        - generic [ref=e329]:
+          - button "Industry" [ref=e330]:
+            - heading "Industry" [level=3]
+          - generic [ref=e332]:
+            - generic [ref=e334]:
+              - img [ref=e336]
+              - generic: Proptech
+            - generic [ref=e339]:
+              - img [ref=e341]
+              - generic: Housing
+            - generic [ref=e344]:
+              - img [ref=e346]
+              - generic: IoT
+            - generic [ref=e349]:
+              - img [ref=e351]
+              - generic: Marketing
+            - generic [ref=e356]:
+              - img [ref=e358]
+              - generic: Loyalty
+            - generic [ref=e361]:
+              - img [ref=e363]
+              - generic: SaaS
+            - generic [ref=e366]:
+              - img [ref=e368]
+              - generic: Public Sector
+            - generic [ref=e372]:
+              - img [ref=e374]
+              - generic: Insurance
+        - generic [ref=e377]:
+          - button "Team" [ref=e378]:
+            - heading "Team" [level=3]
+          - generic [ref=e380]:
+            - generic [ref=e382]:
+              - img [ref=e384]
+              - generic: Building Teams
+            - generic [ref=e388]:
+              - img [ref=e390]
+              - generic: Agile / Scrum
+            - generic [ref=e396]:
+              - img [ref=e398]
+              - generic: Remote Teams
+            - generic [ref=e403]:
+              - img [ref=e405]
+              - generic: Mentoring
+            - generic [ref=e409]:
+              - img [ref=e411]
+              - generic: Process Design
+            - generic [ref=e416]:
+              - img [ref=e418]
+              - generic: Board Collaboration
+    - main [ref=e420]:
+      - generic [ref=e421]:
+        - generic [ref=e422]:
+          - generic:
+            - generic: ABOUT ME
+          - generic [ref=e423]:
+            - paragraph: Hands-on software engineer and architect with 20+ years’ experience building and scaling large-scale cloud systems. Deep expertise in TypeScript, C#, Python, AWS, Clickhouse and modern data platforms, with a track record of optimising cloud infrastructure for cost, performance, scale and reliability.
+            - list [ref=e424]:
+              - listitem [ref=e425]: Scaled a AWS-native startup from bootstrap to mid 8-figure acquisition. Engineering systems that processed 100M+ IoT datapoints/day while navigating the existential cost–performance balancing act of a short runway.
+              - listitem [ref=e426]: Designed APIs and distrubuted backend services for global platforms handling tens of millions of daily transactions across airline and retail loyalty sectors.
+              - listitem [ref=e427]: Built real-time data exploration tools and analytics pipelines in TypeScript/Go backed by ClickHouse and MySQL/PostgreSQL.
+        - generic [ref=e428]:
+          - generic: EXPERIENCE
+          - generic [ref=e429]:
+            - article [ref=e430]:
+              - generic [ref=e432]:
+                - link "Consultant | Maya Tyres" [ref=e434] [cursor=pointer]:
+                  - /url: https://trustmaya.com
+                  - heading "Consultant" [level=3]
+                  - generic: "|"
+                  - generic: Maya Tyres
+                - generic: May 2024 - Jun 2024
+              - separator [ref=e435]
+              - generic [ref=e436]:
+                - generic [ref=e437]:
+                  - generic [ref=e438]: Typescript
+                  - generic [ref=e439]: Next.js
+                  - generic [ref=e440]: React
+                  - generic [ref=e441]: Aurora
+                  - generic [ref=e442]: AWS
+                - paragraph: Consultancy engagement to advise an early stage startup.
+                - list [ref=e443]:
+                  - listitem [ref=e444]:
+                    - strong: Delivered AWS cost optimisation strategies
+                    - generic: ", securing significant savings and enabling startup growth — directly relevant to DoiT's Cloud Intelligence product focus."
+                  - listitem [ref=e445]:
+                    - strong: Reviewed and advised on MVP architecture
+                    - generic: ", AWS billing strategy & cost-efficient technologies aligned with the product vision."
+            - article [ref=e446]:
+              - generic [ref=e448]:
+                - link "Developer | Speakeasy" [ref=e450] [cursor=pointer]:
+                  - /url: https://speakeasyapi.dev
+                  - heading "Developer" [level=3]
+                  - generic: "|"
+                  - generic: Speakeasy
+                - generic: Dec 2023 - Feb 2024
+              - separator [ref=e451]
+              - generic [ref=e452]:
+                - generic [ref=e453]:
+                  - generic [ref=e454]: Typescript
+                  - generic [ref=e455]: Go
+                  - generic [ref=e456]: React
+                  - generic [ref=e457]: PostgreSQL
+                  - generic [ref=e458]: Clickhouse
+                  - generic [ref=e459]: Redpanda
+                  - generic [ref=e460]: Docker
+                  - generic [ref=e461]: GCP
+                  - generic [ref=e462]: Terraform
+                - paragraph: Short-term engagement to develop a Clickhouse proof-of-concept.
+                - list [ref=e463]:
+                  - listitem [ref=e464]:
+                    - strong: Developed a ClickHouse-based architecture
+                    - generic: for handling high-volume time-series data, optimizing analytical database performance and cloud data cost efficiency.
+                  - listitem [ref=e465]:
+                    - strong: Delivered real-time data exploration tools
+                    - generic: using React and Highcharts for large-scale analytics.
+            - article [ref=e466]:
+              - generic [ref=e468]:
+                - link "Founding Engineer/CTO | HomeLink" [ref=e470] [cursor=pointer]:
+                  - /url: https://homelink.co
+                  - heading "Founding Engineer/CTO" [level=3]
+                  - generic: "|"
+                  - generic: HomeLink
+                - generic: Nov 2018 - Sep 2023
+              - separator [ref=e471]
+              - generic [ref=e472]:
+                - generic [ref=e473]:
+                  - generic [ref=e474]: TypeScript
+                  - generic [ref=e475]: Node.js
+                  - generic [ref=e476]: Python
+                  - generic [ref=e477]: Angular
+                  - generic [ref=e478]: MySQL
+                  - generic [ref=e479]: ClickHouse
+                  - generic [ref=e480]: Elasticsearch
+                  - generic [ref=e481]: RabbitMQ
+                  - generic [ref=e482]: AWS
+                  - generic [ref=e483]: Docker
+                  - generic [ref=e484]: Serverless
+                  - generic [ref=e485]: IoT
+                - paragraph: Bootstrapped and scaled an IoT startup from PowerPoint mock-ups to mid 8-figure exit.
+                - list [ref=e486]:
+                  - listitem [ref=e487]:
+                    - strong: Architected and operated a platform
+                    - generic: managing 300k+ connected devices and 100M+ datapoints/day, balancing performance, resilience, and existential cost constraints.
+                  - listitem [ref=e488]:
+                    - strong: Engineered AWS infrastructure
+                    - generic: for fault tolerance and cost efficiency, optimising spend while sustaining rapid growth on a short runway.
+                  - listitem [ref=e489]:
+                    - strong: Productionised ML models
+                    - generic: for predictive maintenance and real-time analytics, reducing customer costs and improving reliability.
+                  - listitem [ref=e490]:
+                    - strong: Built a full cloud-native ecosystem
+                    - generic: — device connectivity, data ingestion pipelines, APIs, web portal, mobile app, and analytics dashboards.
+                  - listitem [ref=e491]:
+                    - strong: Grew and mentored an engineering team
+                    - generic: from 0 to 11 while remaining predominantly hands-on.
+            - article [ref=e492]:
+              - generic [ref=e494]:
+                - link "Senior Developer | Civica" [ref=e496] [cursor=pointer]:
+                  - /url: https://civica.com
+                  - heading "Senior Developer" [level=3]
+                  - generic: "|"
+                  - generic: Civica
+                - generic: Sep 2017 - Nov 2018
+              - separator [ref=e497]
+              - generic [ref=e498]:
+                - generic [ref=e499]:
+                  - generic [ref=e500]: C#
+                  - generic [ref=e501]: .NET Core
+                  - generic [ref=e502]: SQL Server
+                  - generic [ref=e503]: Azure DevOps
+                - paragraph: Senior Developer for a large public sector financial management system, delivered as part of a AUD200M (£124M) contract.
+                - list [ref=e504]:
+                  - listitem [ref=e505]:
+                    - strong: Lead developer of core system components
+                    - generic: ", including ETL pipelines, payment processing and Court system integration."
+                  - listitem [ref=e506]:
+                    - strong: Solved cross-region technical challenges
+                    - generic: by coordinating with a distributed team of 200+ developers across three countries.
+            - article [ref=e507]:
+              - generic [ref=e509]:
+                - link "Senior Developer | intY" [ref=e511] [cursor=pointer]:
+                  - /url: https://inty.com
+                  - heading "Senior Developer" [level=3]
+                  - generic: "|"
+                  - generic: intY
+                - generic: Feb 2016 - Sep 2017
+              - separator [ref=e512]
+              - generic [ref=e513]:
+                - generic [ref=e514]:
+                  - generic [ref=e515]: C#
+                  - generic [ref=e516]: .NET
+                  - generic [ref=e517]: TypeScript
+                  - generic [ref=e518]: React
+                  - generic [ref=e519]: ASP.NET
+                  - generic [ref=e520]: PowerBI
+                  - generic [ref=e521]: SQL Server
+                  - generic [ref=e522]: Azure
+                - paragraph: Senior developer for repeat contract, contributed to the evolution of a SaaS cloud software provisioning platform.
+                - list [ref=e523]:
+                  - listitem [ref=e524]:
+                    - strong: Developed an Azure provisioning platform
+                    - generic: that became the company's largest revenue stream.
+                  - listitem [ref=e525]:
+                    - strong: Boosted partner signups
+                    - generic: by 900% through a React-based customer acquisition funnel.
+                  - listitem [ref=e526]:
+                    - strong: Provided actionable data driven insights
+                    - generic: via PowerBI dashboards.
+            - article [ref=e527]:
+              - generic [ref=e529]:
+                - link "Tech Lead/Architect | Collinson" [ref=e531] [cursor=pointer]:
+                  - /url: https://www.collinsongroup.com
+                  - heading "Tech Lead/Architect" [level=3]
+                  - generic: "|"
+                  - generic: Collinson
+                - generic: Aug 2013 - Feb 2016
+              - separator [ref=e532]
+              - generic [ref=e533]:
+                - generic [ref=e534]:
+                  - generic [ref=e535]: C#
+                  - generic [ref=e536]: .NET
+                  - generic [ref=e537]: Node.js
+                  - generic [ref=e538]: SQL Server
+                  - generic [ref=e539]: ElasticSearch
+                  - generic [ref=e540]: RabbitMQ
+                  - generic [ref=e541]: Redis
+                  - generic [ref=e542]: Azure
+                  - generic [ref=e543]: Docker
+                - paragraph: Designed and implemented a multi-sector loyalty and marketing platform for major airlines and partners.
+                - list [ref=e544]:
+                  - listitem [ref=e545]:
+                    - strong: Engineered low-latency transaction processing pipelines
+                    - generic: supporting tens of millions of transactions per day at global scale.
+                  - listitem:
+                    - strong: Optimised performance of a highly configurable rules engine
+                    - generic: ", ensuring reliability under heavy, variable workloads."
+                  - listitem [ref=e546]:
+                    - strong: Progressed from Tech Lead to hands-on Solution Architect
+                    - generic: ", balancing day-to-day coding with long-term platform design."
+        - generic [ref=e547]:
+          - generic: PREVIOUS EXPERIENCE
+          - generic [ref=e548]:
+            - generic [ref=e550]:
+              - link "Senior Developer | intY" [ref=e552] [cursor=pointer]:
+                - /url: https://inty.com
+                - heading "Senior Developer" [level=3]
+                - generic: "|"
+                - generic: intY
+              - generic: Oct 2012 - Aug 2013
+            - generic [ref=e554]:
+              - link "Senior Developer | GoCompare" [ref=e556] [cursor=pointer]:
+                - /url: https://gocompare.com
+                - heading "Senior Developer" [level=3]
+                - generic: "|"
+                - generic: GoCompare
+              - generic: Feb 2012 - Oct 2012
+            - generic [ref=e558]:
+              - link "Senior Developer | intY" [ref=e560] [cursor=pointer]:
+                - /url: https://inty.com
+                - heading "Senior Developer" [level=3]
+                - generic: "|"
+                - generic: intY
+              - generic: May 2011 - Feb 2012
+            - generic [ref=e562]:
+              - link "Developer | Fujitsu" [ref=e564] [cursor=pointer]:
+                - /url: https://fujitsu.com
+                - heading "Developer" [level=3]
+                - generic: "|"
+                - generic: Fujitsu
+              - generic: Jun 2010 - Jan 2011
+            - generic [ref=e566]:
+              - link "Developer | Tribal Group" [ref=e568] [cursor=pointer]:
+                - /url: https://tribalgroup.com
+                - heading "Developer" [level=3]
+                - generic: "|"
+                - generic: Tribal Group
+              - generic: Apr 2008 - Feb 2010
+            - generic [ref=e570]:
+              - link "Developer & Sys Admin | Grafton" [ref=e572] [cursor=pointer]:
+                - /url: https://graftonplc.com
+                - heading "Developer & Sys Admin" [level=3]
+                - generic: "|"
+                - generic: Grafton
+              - generic: Jun 2006 - Apr 2008
+            - generic [ref=e574]:
+              - link "3rd Line Support | Logica" [ref=e576] [cursor=pointer]:
+                - /url: https://cgi.com
+                - heading "3rd Line Support" [level=3]
+                - generic: "|"
+                - generic: Logica
+              - generic: Nov 2004 - Jun 2006
+        - generic [ref=e577]:
+          - generic: RECOMMENDATIONS
+          - generic [ref=e578]:
+            - generic [ref=e579]:
+              - generic [ref=e581]:
+                - img "Mike Keegan profile" [ref=e583]
+                - generic:
+                  - generic: Mike Keegan
+                  - generic: Head of R&D at Ei Electronics
+                  - generic: January 25, 2025 • Mike worked with Sam but at different companies
+              - generic: Sam thrives in high-pressure, rapidly changing environments, whether pioneering IoT systems or scaling infrastructure to handle rapidly growing demands. His considerable and varied experience, along with deep & current technical knowledge, enable him to architect, design & rapidly develop solutions. Specialties include traditional and emerging databases, complex back-end queueing & data routing, as well as user-focussed UIs. Sam has the ability to balance immediate business drivers (we need it now!) and longer-term architectural imperatives (we’ll need to grow & maintain this for the next 10 years!). Sam’s a clear communicator at all levels, from the application users through the team/projects management and up to the C-level. Sam’s genuine passion for technology and innovation makes him a driving force in any organization. His enthusiasm is contagious, fostering a culture of curiosity and continuous improvement.
+            - generic [ref=e584]:
+              - generic [ref=e586]:
+                - img "Chris Jones profile" [ref=e588]
+                - generic:
+                  - generic: Chris Jones
+                  - generic: CEO at HomeLINK
+                  - generic: April 15, 2024 • Chris managed Sam directly
+              - generic: I had the privilege of collaborating closely with Sam, who was not only our Chief Technology Officer but also a cornerstone of our organisation. Sam's tenure with us was marked by extraordinary commitment and a profound passion for our mission in the smart home technology space, specifically within the UK's social housing sector. Sam's exceptional proficiency in software development was pivotal in creating the foundational architecture of our platform. His technical acumen enabled us to translate complex requirements into robust and scalable software solutions. Sam was genuinely passionate about software development, often working extended hours to meet our ambitious objectives, which greatly accelerated our progress and set new industry standards. I wholeheartedly endorse Sam for any leadership role involving technology and innovation. His deep understanding of software, commitment to excellence, and foundational impact on our company make him an invaluable asset to any technology lead organisation.
+            - generic [ref=e589]:
+              - generic [ref=e591]:
+                - img "Harvey Gilbert profile" [ref=e593]
+                - generic:
+                  - generic: Harvey Gilbert
+                  - generic: Director & Vice Chairman at SCAA Causeway Bay RFC
+                  - generic: August 21, 2017 • Harvey managed Sam directly
+              - generic: Sam is a leader, thinker, innovator and deliverer of high quality, robust, contemporary technology solutions. Sam is passionate, intelligent and determined to really understand the business problem in order to plan and build the optimal technology that delivers results above and beyond expectations.
+            - generic [ref=e594]:
+              - generic [ref=e596]:
+                - img "Richard Carver profile" [ref=e598]
+                - generic:
+                  - generic: Richard Carver
+                  - generic: Transformation Director at Datny Group
+                  - generic: December 21, 2012 • Richard was Sam's client
+              - generic: Sam finds innovative solutions to complex software problems and is adept at communicating to both technical and non-technical clients and colleagues.
+            - generic [ref=e599]:
+              - generic [ref=e601]:
+                - img "Hayley Parsons OBE profile" [ref=e603]
+                - generic:
+                  - generic: Hayley Parsons OBE
+                  - generic: Non Executive Director at Cardiff Rugby
+                  - generic: December 13, 2012 • Hayley was Sam's client
+              - generic: Sam worked with us at Gocompare.com for 9 months and added great value to our IT department. I was sad to see Sam move on and would strongly recommend Sam as a great addition to any business. A lively guy and a pleasure to work with.
+            - generic [ref=e604]:
+              - generic [ref=e606]:
+                - img "Peter Clarke profile" [ref=e608]
+                - generic:
+                  - generic: Peter Clarke
+                  - generic: Semi Retired
+                  - generic: December 22, 2011 • Peter managed Sam directly
+              - generic: Sam is a highly skilled and hard working developer and IT professional, and is the kind of person who will get on well in any team. Quick to assimilate new technologies and to share his technical expertise with the team. Never too busy to answer a question or to help others; he always gets the job done. I wouldn't hesitate in recommending Sam to any prospective employer.
+            - generic [ref=e609]:
+              - generic [ref=e611]:
+                - img "Steve Wilkes profile" [ref=e613]
+                - generic:
+                  - generic: Steve Wilkes
+                  - generic: Director and Principal Engineer at AgileObjects Ltd
+                  - generic: December 8, 2011 • Steve worked with Sam on the same team
+              - generic: Of all the developers I've worked with in my ten years of programming, Sam is the most capable. He quickly grasps new topics and complex techniques, writes well-structured, easy-to-maintain code, and can be trusted to take ownership of business-critical projects. I genuinely cannot recommend Sam highly enough.
+            - generic [ref=e614]:
+              - generic [ref=e616]:
+                - img "Martin Geddes profile" [ref=e618]
+                - generic:
+                  - generic: Martin Geddes
+                  - generic: SAP Program and Project Delivery
+                  - generic: December 8, 2011 • Martin was senior to Sam but didn't manage Sam directly
+              - generic: Sam is a highly skilled developer, with the ability to understand and solve issues quickly and efficiently. He quickly blended in with the team and with clients, being highly thought of by both. His technical competencies are highly developed and matched with his ability to interpret client requirements quickly in order to deliver quality results that match a clients needs. I would have no hesitation in recommending Sam and he was a great loss to our team when he returned to the UK.
+  - generic [ref=e620]:
+    - generic [ref=e622]:
+      - generic:
+        - heading "Sam Shiles" [level=1]
+        - heading "CTO // ARCHITECT // DEVELOPER // EXITED FOUNDER" [level=2]
+      - generic [ref=e624]:
+        - 'link "phone: +44 (0)7551545656"':
+          - /url: tel:+447551545656
+          - generic:
+            - generic: "phone:"
+            - generic: +44 (0)7551545656
+        - 'link "email: sam@recodify.co.uk"':
+          - /url: mailto:sam@recodify.co.uk
+          - generic:
+            - generic: "email:"
+            - generic: sam@recodify.co.uk
+        - generic:
+          - generic: "location:"
+          - generic: Bristol, UK
+        - 'link "stackoverflow: https://stk.so/recodify"':
+          - /url: https://stk.so/recodify
+          - generic:
+            - generic: "stackoverflow:"
+            - generic:
+              - generic: https://
+              - text: stk.so/recodify
+        - 'link "linkedin: https://mylinkd.in/sam-shiles"':
+          - /url: https://mylinkd.in/sam-shiles
+          - generic:
+            - generic: "linkedin:"
+            - generic:
+              - generic: https://
+              - text: mylinkd.in/sam-shiles
+        - 'link "github: https://github.com/recodify"':
+          - /url: https://github.com/recodify
+          - generic:
+            - generic: "github:"
+            - generic:
+              - generic: https://
+              - text: github.com/recodify
+    - generic [ref=e626]:
+      - generic:
+        - generic: ABOUT ME
+      - generic [ref=e627]:
+        - paragraph: Hands-on software engineer and architect with 20+ years’ experience building and scaling large-scale cloud systems. Deep expertise in TypeScript, C#, Python, AWS, Clickhouse and modern data platforms, with a track record of optimising cloud infrastructure for cost, performance, scale and reliability.
+        - list [ref=e628]:
+          - listitem [ref=e629]: Scaled a AWS-native startup from bootstrap to mid 8-figure acquisition. Engineering systems that processed 100M+ IoT datapoints/day while navigating the existential cost–performance balancing act of a short runway.
+          - listitem [ref=e630]: Designed APIs and distrubuted backend services for global platforms handling tens of millions of daily transactions across airline and retail loyalty sectors.
+          - listitem [ref=e631]: Built real-time data exploration tools and analytics pipelines in TypeScript/Go backed by ClickHouse and MySQL/PostgreSQL.
+    - generic [ref=e632]:
+      - heading "Experience" [level=2]
+      - article [ref=e633]:
+        - generic:
+          - generic:
+            - heading "Consultant | Maya Tyres" [level=3]
+            - paragraph: May 2024 - Jun 2024
+          - paragraph: "Technologies: Typescript, Next.js, React, Aurora, AWS"
+          - paragraph: Consultancy engagement to advise an early stage startup.
+          - list:
+            - listitem: Delivered AWS cost optimisation strategies, securing significant savings and enabling startup growth — directly relevant to DoiT's Cloud Intelligence product focus.
+            - listitem: Reviewed and advised on MVP architecture, AWS billing strategy & cost-efficient technologies aligned with the product vision.
+      - article [ref=e634]:
+        - generic:
+          - generic:
+            - heading "Developer | Speakeasy" [level=3]
+            - paragraph: Dec 2023 - Feb 2024
+          - paragraph: "Technologies: Typescript, Go, React, PostgreSQL, Clickhouse, Redpanda, Docker, GCP, Terraform"
+          - paragraph: Short-term engagement to develop a Clickhouse proof-of-concept.
+          - list:
+            - listitem: Developed a ClickHouse-based architecture for handling high-volume time-series data, optimizing analytical database performance and cloud data cost efficiency.
+            - listitem: Delivered real-time data exploration tools using React and Highcharts for large-scale analytics.
+      - article [ref=e635]:
+        - generic:
+          - generic:
+            - heading "Founding Engineer/CTO | HomeLink" [level=3]
+            - paragraph: Nov 2018 - Sep 2023
+          - paragraph: "Technologies: TypeScript, Node.js, Python, Angular, MySQL, ClickHouse, Elasticsearch, RabbitMQ, AWS, Docker, Serverless, IoT"
+          - paragraph: Bootstrapped and scaled an IoT startup from PowerPoint mock-ups to mid 8-figure exit.
+          - list:
+            - listitem: Architected and operated a platform managing 300k+ connected devices and 100M+ datapoints/day, balancing performance, resilience, and existential cost constraints.
+            - listitem: Engineered AWS infrastructure for fault tolerance and cost efficiency, optimising spend while sustaining rapid growth on a short runway.
+            - listitem: Productionised ML models for predictive maintenance and real-time analytics, reducing customer costs and improving reliability.
+            - listitem: Built a full cloud-native ecosystem — device connectivity, data ingestion pipelines, APIs, web portal, mobile app, and analytics dashboards.
+            - listitem: Grew and mentored an engineering team from 0 to 11 while remaining predominantly hands-on.
+      - article [ref=e636]:
+        - generic:
+          - generic:
+            - heading "Senior Developer | Civica" [level=3]
+            - paragraph: Sep 2017 - Nov 2018
+          - paragraph: "Technologies: C#, .NET Core, SQL Server, Azure DevOps"
+          - paragraph: Senior Developer for a large public sector financial management system, delivered as part of a AUD200M (£124M) contract.
+          - list:
+            - listitem: Lead developer of core system components, including ETL pipelines, payment processing and Court system integration.
+            - listitem: Solved cross-region technical challenges by coordinating with a distributed team of 200+ developers across three countries.
+      - article [ref=e637]:
+        - generic:
+          - generic:
+            - heading "Senior Developer | intY" [level=3]
+            - paragraph: Feb 2016 - Sep 2017
+          - paragraph: "Technologies: C#, .NET, TypeScript, React, ASP.NET, PowerBI, SQL Server, Azure"
+          - paragraph: Senior developer for repeat contract, contributed to the evolution of a SaaS cloud software provisioning platform.
+          - list:
+            - listitem: Developed an Azure provisioning platform that became the company's largest revenue stream.
+            - listitem: Boosted partner signups by 900% through a React-based customer acquisition funnel.
+            - listitem: Provided actionable data driven insights via PowerBI dashboards.
+      - article [ref=e638]:
+        - generic:
+          - generic:
+            - heading "Tech Lead/Architect | Collinson" [level=3]
+            - paragraph: Aug 2013 - Feb 2016
+          - paragraph: "Technologies: C#, .NET, Node.js, SQL Server, ElasticSearch, RabbitMQ, Redis, Azure, Docker"
+          - paragraph: Designed and implemented a multi-sector loyalty and marketing platform for major airlines and partners.
+          - list:
+            - listitem: Engineered low-latency transaction processing pipelines supporting tens of millions of transactions per day at global scale.
+            - listitem: Optimised performance of a highly configurable rules engine, ensuring reliability under heavy, variable workloads.
+            - listitem: Progressed from Tech Lead to hands-on Solution Architect, balancing day-to-day coding with long-term platform design.
+    - generic [ref=e639]:
+      - heading "Technology" [level=2]
+      - generic:
+        - generic:
+          - heading "Code" [level=3]
+          - paragraph: TypeScript, Go, Python, C#, SQL, Javascript, Bash, Powershell
+        - generic:
+          - heading "Frontend" [level=3]
+          - paragraph: HTML, CSS, Angular, React
+        - generic:
+          - heading "Database" [level=3]
+          - paragraph: Clickhouse, PostgreSQL, MySQL, Elasticsearch, SQL Server, Redis
+        - generic:
+          - heading "Messaging" [level=3]
+          - paragraph: RabbitMQ, MQTT
+        - generic:
+          - heading "Cloud & DevOps" [level=3]
+          - paragraph: AWS, GCP, Multi-cloud, Cost Optimisation, Docker, Terraform, Serverless, Azure, CI + CD, Observability, Performance, Cloudformation
+        - generic:
+          - heading "Operating Systems" [level=3]
+          - paragraph: Linux, Windows
+    - generic [ref=e640]:
+      - heading "Business" [level=2]
+      - paragraph: Start-ups, Scale-ups, Investment, Due Diligence, Compliance, Lean, Pre-sales, Sales, Acquisitions, Cost Control
+    - generic [ref=e641]:
+      - heading "Industry" [level=2]
+      - paragraph: Proptech, Housing, IoT, Marketing, Loyalty, SaaS, Public Sector, Insurance
+    - generic [ref=e642]:
+      - heading "Team" [level=2]
+      - paragraph: Building Teams, Agile / Scrum, Remote Teams, Mentoring, Process Design, Board Collaboration
+    - generic [ref=e643]:
+      - heading "Previous Experience" [level=2]
+      - generic:
+        - generic:
+          - heading "Senior Developer | intY" [level=3]
+          - paragraph: Oct 2012 - Aug 2013
+        - generic:
+          - heading "Senior Developer | GoCompare" [level=3]
+          - paragraph: Feb 2012 - Oct 2012
+        - generic:
+          - heading "Senior Developer | intY" [level=3]
+          - paragraph: May 2011 - Feb 2012
+        - generic:
+          - heading "Developer | Fujitsu" [level=3]
+          - paragraph: Jun 2010 - Jan 2011
+        - generic:
+          - heading "Developer | Tribal Group" [level=3]
+          - paragraph: Apr 2008 - Feb 2010
+        - generic:
+          - heading "Developer & Sys Admin | Grafton" [level=3]
+          - paragraph: Jun 2006 - Apr 2008
+        - generic:
+          - heading "3rd Line Support | Logica" [level=3]
+          - paragraph: Nov 2004 - Jun 2006
+```

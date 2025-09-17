@@ -1,7 +1,7 @@
 import { SkillGroup } from "@/features/cv/types/skills";
 import SkillItem from "./SkillItem";
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { InlineIcons } from '@/features/cv/utils/icons';
 
 export default function SkillGroupSection({ title, skills, subGroups, forcePageBreak }: Readonly<Omit<SkillGroup, 'category'>>) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -16,7 +16,7 @@ export default function SkillGroupSection({ title, skills, subGroups, forcePageB
         {title}
       </h3>
       <div className="md:hidden print:hidden text-slate-900 absolute right-4">
-        {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+        {isExpanded ? <InlineIcons.ChevronUp size={20} /> : <InlineIcons.ChevronDown size={20} />}
       </div>
     </>
   );

@@ -27,26 +27,26 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                 <div className="flex flex-col md:flex-row print:flex-row md:items-center print:items-center gap-1">
                     <div className="flex-1">
                         <a href={`https://${role.website}`} target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 hover:text-yellow-500">
+                            className="inline-link">
                             <h3 className="font-medium text-base">{role.title}</h3>
                             <span>|</span>
-                            <span className="text-base font-medium text-yellow-600 hover:text-yellow-500">{role.company}</span>
+                            <span className="company">{role.company}</span>
                         </a>
                     </div>
-                    <div className=" font-medium text-gray-600 md:text-base print:text-medium">{role.period.start} - {role.period.end}</div>
+                    <div className="period">{role.period.start} - {role.period.end}</div>
                 </div>
             </div>
 
-            <hr hidden={!role.technologies?.length} className="mt-2 mb-4 border-accent" />
+            <hr hidden={!role.technologies?.length} className="rule" />
 
             <div hidden={!role.technologies?.length} className="space-y-6">
-                <div className="flex flex-wrap gap-2">
+                <div className="tags">
                     {role.technologies?.map(tech => (
                         <TechnologyBadge key={`${role.id}-${tech}`} name={tech} />
                     ))}
                 </div>
-                <p hidden={!role.introduction} className="text-primary">{role.introduction}</p>
-                <ul hidden={!role.achievements?.length} className="list-disc text-primary ml-10 [&>li]:mb-2 print:[&>li]:mb-1">
+                <p hidden={!role.introduction} className="intro">{role.introduction}</p>
+                <ul hidden={!role.achievements?.length} className="bulleted">
                     {role.achievements?.filter(a => !a.hidden).map(achievement => (
                         <li key={achievement.id}>
                             {achievement.printSpacer && (

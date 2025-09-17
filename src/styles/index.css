@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind CSS has been successfully removed! */
 
 .bg-primary {
   background-color: rgba(25, 34, 53, 0.9);
@@ -16,7 +14,14 @@ html {
 }
 
 .main-content {
-  @apply mx-auto px-4 pt-4 md:pt-24;
+  margin: 0 auto;
+  padding: 1rem 1rem 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    padding-top: 6rem;
+  }
 }
 
 /* Header animations */

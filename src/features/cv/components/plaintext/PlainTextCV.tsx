@@ -9,27 +9,26 @@ function toTitleCase(str: string) {
 
 export default function PlainTextCV() {
     return (
-        <div className="w-full max-w-4xl mx-auto bg-white p-8 space-y-8 theme-plain">
+        <div className="plain-cv theme-plain">
             {/* Header */}
-            <div className="space-y-4 text-left">
+            <div className="plain-cv-section text-left">
                 <Profile />
             </div>
 
             {/* About Me */}
-            <section className="space-y-4">
+            <section className="plain-cv-section">
                 <AboutMe />
             </section>
 
             {/* Experience */}
-            <section className="space-y-6">
+            <section className="plain-cv-experience">
                 <h2 className="text-xl font-bold underline">Experience</h2>
                 {recentRoles.map(role => (
                     <article
                         key={role.id}
                         className={[
-                            'print:break-inside-avoid',
-                            role.printBreak?.plain && 'print:breakbefore print:break-margin',
-                            'mb-6'
+                            'plain-cv-experience-item print:break-inside-avoid',
+                            role.printBreak?.plain && 'print:breakbefore print:break-margin'
                         ].filter(Boolean).join(' ')}
                     >
                         <div className="space-y-2">

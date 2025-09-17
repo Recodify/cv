@@ -10,7 +10,7 @@ export default function Profile() {
           CTO // ARCHITECT // DEVELOPER // EXITED FOUNDER
         </h2>
       </div>
-      <ConnectionList items={connections} className="flex flex-wrap justify-center md:justify-start print:justify-start gap-4 md:gap-0 md:flex-col" />
+      <ConnectionList items={connections} className="connection-list" />
     </div>
   );
 };
