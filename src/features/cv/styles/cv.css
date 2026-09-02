@@ -192,9 +192,15 @@ code {
   }
 
   body.print-version-styled article.print\:break-margin {
-    padding-top: 2rem !important;
+    padding-top: 1.5rem !important;
     display: block !important; /* Ensure block formatting context */
     position: relative !important; /* Create new stacking context */
+  }
+
+  body.print-version-styled .print-page-top {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-top: 1.5rem !important;
   }
 
   body.print-version-styled

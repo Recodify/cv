@@ -2,6 +2,7 @@ export interface Achievement {
   id: string;
   text: string;
   hidden?: boolean;
+  printPageTop?: boolean;
 }
 
 export interface ExperienceRole {
@@ -17,6 +18,7 @@ export interface ExperienceRole {
   technologies?: string[];
   achievements?: Achievement[];
   bumpdown?: number;
+  allowPrintSplit?: boolean;
   printBreak?: {
     styled?: boolean;
     plain?: boolean;

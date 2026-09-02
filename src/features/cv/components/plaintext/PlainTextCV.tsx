@@ -27,7 +27,7 @@ export default function PlainTextCV() {
                     <article
                         key={role.id}
                         className={[
-                            'print:break-inside-avoid',
+                            !role.allowPrintSplit && 'print:break-inside-avoid',
                             role.printBreak?.plain && 'print:break-margin',
                             'mb-6'
                         ].filter(Boolean).join(' ')}
@@ -57,12 +57,18 @@ export default function PlainTextCV() {
 
             {/* Skills Sections */}
             {skills.map(group => (
-                <section key={group.category} className="space-y-2">
+                <section
+                    key={group.category}
+                    className={`space-y-2 ${group.subGroups ? '' : 'print:break-inside-avoid'}`}
+                >
                     <h2 className="text-lg font-bold underline">{toTitleCase(group.title)}</h2>
                     {group.subGroups ? (
                         <div className="space-y-2">
                             {group.subGroups.map(subGroup => (
-                                <div key={`${group.category}-${subGroup.title}`} className="space-y-2">
+                                <div
+                                    key={`${group.category}-${subGroup.title}`}
+                                    className="space-y-2 print:break-inside-avoid"
+                                >
                                     <h3 className="font-semibold">{toTitleCase(subGroup.title)}</h3>
                                     <p>{subGroup.skills.map(skill => skill.name).join(', ')}</p>
                                 </div>

@@ -65,15 +65,6 @@ export const recommendations: Recommendation[] = [
     relationship: "Steve worked with Sam on the same team",
     content: "Of all the developers I've worked with in my ten years of programming, Sam is the most capable. He quickly grasps new topics and complex techniques, writes well-structured, easy-to-maintain code, and can be trusted to take ownership of business-critical projects. I genuinely cannot recommend Sam highly enough.",
     image: "steve"
-  },
-  {
-    id: 8,
-    author: "Martin Geddes",
-    position: "SAP Program and Project Delivery",
-    date: "December 8, 2011",
-    relationship: "Martin was senior to Sam but didn't manage Sam directly",
-    content: "Sam is a highly skilled developer, with the ability to understand and solve issues quickly and efficiently. He quickly blended in with the team and with clients, being highly thought of by both. His technical competencies are highly developed and matched with his ability to interpret client requirements quickly in order to deliver quality results that match a clients needs. I would have no hesitation in recommending Sam and he was a great loss to our team when he returned to the UK.",
-    image: "martin"
-  },
+  }
 
 ];

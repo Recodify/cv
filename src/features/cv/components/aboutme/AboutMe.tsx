@@ -6,17 +6,17 @@ export default function AboutMe() {
             <div><Heading title="ABOUT ME" isPageTop={true} /></div>
             <div className="space-y-4 text-primary aboutme-section">
                 <p>
-                    A hands on CTO, architect, and developer with 20+ years of
+                    A hands on CTO, architect, dba and developer with 20+ years of
                     experience across startups, scale-ups, and enterprise projects.
                 </p>
                 <p>
-                    Adept at end to-end, full stack product development, from
-                    concept to scalable cloud-native solutions.
+                    Able to own delivery from concept to production, with a proven track record of delivering high quality, robust, scalable and maintainable solutions.
                 </p>
+                <p> </p>
                 <p>
-                    Proven ability to lead teams, optimise systems, and deliver
-                    impactful results in diverse industries, including IoT, SaaS,
-                    Marketing and Insurance.
+                    Proven ability to lead teams, optimise systems, build lighting fast data solutions for huge data volumes, and deliver
+                    impactful results in diverse industries, including Energy Trading, Insurance, IoT, SaaS,
+                    Marketing, Public Sector.
                 </p>
             </div>
         </div>

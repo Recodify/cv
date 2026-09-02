@@ -2,6 +2,47 @@ import { ExperienceRole } from "@/features/cv/types/experience";
 
 export const recentRoles: ExperienceRole[] = [
   {
+    id: 'edf-trading-2025',
+    title: "ClickHouse Developer / Architect",
+    company: "EDF Trading",
+    website: "www.edftrading.com",
+    allowPrintSplit: true,
+    introduction: "Contract engagement, hands-on developer and architect responsible for a large-scale energy trading time-series platform.",
+    period: {
+      start: "Dec 2025",
+      end: "Aug 2026"
+    },
+    technologies: [
+      "ClickHouse", "PostgreSQL", "C#", ".NET",
+      "Parquet", "Apache Arrow IPC",
+      "Docker", "Linux",
+      "OpenTelemetry", "Prometheus"
+    ],
+    achievements: [
+      {
+        id: 'edf-trading-1',
+        text: "{{Designed and implemented end-to-end replacement}} of a ~24bn-row SQL Server/MongoDB platform growing ~40M rows/day: ClickHouse schema, replicated cluster, ingestion, API, observability, infrastructure and deployment."
+      },
+      {
+        id: 'edf-trading-2',
+        text: "{{Built a CSV and Parquet ingestion pipeline}} to normalise, transform, ingest, verify and register data. Benchmarked using a single ingestor and single ClickHouse cluster node within a horizontally scalable architecture: the slower CSV path ingested full-day data (~23k files / 36.5M rows) in ~23s (~1.6M rows/s), including materialized-view write overhead."
+      },
+      {
+        id: 'edf-trading-3',
+         printPageTop: true,
+        text: "{{Reduced multi-minute API queries to sub 100ms}}, with benchmarked improvements exceeding 6,000×; p95 requests <100ms and p99 <500ms, including queries scanning billions of rows and returning 10s of millions of result-rows."
+      },
+      {
+        id: 'edf-trading-4',
+        text: "{{Cut application startup from ~20m to ~30s}} with no frontend changes, retaining existing historical preload and caching behaviour."
+      },
+      {
+        id: 'edf-trading-5',
+        text: "{{Implemented OpenTelemetry logs, metrics and traces}} across ingestion/API, with Prometheus and distributed tracing."
+      }
+    ]
+  },
+  {
     id: 'maya-tyres-2024',
     title: "Consultant",
     company: "Maya Tyres",
@@ -81,27 +122,27 @@ export const recentRoles: ExperienceRole[] = [
     achievements: [
       {
         id: 'homelink-0',
-        text: "{{Core contributor}} in scaling the business from pre-revenue through product-market fit to multi-£M acquisition."
+        text: "{{Designed and scaled a ClickHouse-backed IoT data platform}} to 12bn+ readings and 230M+ events across 634k devices, processing ~18M new readings per day."
       },
       {
         id: 'homelink-1',
-        text: "{{Principal developer}} transforming the product from PowerPoint mockups, to a scalable enterprise-grade solution managing over 300k IoT devices and processing 100M+ daily data points."
+        text: "{{Core contributor}} in scaling the business from pre-revenue through product-market fit to multi-£M acquisition."
       },
       {
         id: 'homelink-2',
-        text: "{{Developed a comprehensive cloud native platform}}: web portal, mobile app, ML insights, API integrations, data ingress pipelines, IoT hardware and device connectivity."
+        text: "{{Developed the platform end-to-end}}, including data ingestion, APIs, web and mobile applications, ML insights, integrations, IoT hardware and device connectivity."
       },
       {
         id: 'homelink-3',
-        text: "{{Productionised and deployed machine learning models}}, enabling predictive maintenance and real-time analytics, reducing maintenance costs for customers."
+        text: "{{Productionised and deployed machine-learning models}}, enabling predictive maintenance and real-time analytics and reducing maintenance costs for customers."
       },
       {
         id: 'homelink-4',
-        text: "{{Scaled cloud infrastructure with AWS}} for cost efficiency, fault tolerance, and high availability."
+        text: "{{Scaled AWS infrastructure}} for cost efficiency, fault tolerance and high availability."
       },
       {
         id: 'homelink-5',
-        text: "{{Mentored and expanded the engineering team}} to 11 developers while, remaining predominantly hands-on."
+        text: "{{Built and mentored an engineering team}} of 11 developers, while remaining predominantly hands-on."
       }
     ]
   },

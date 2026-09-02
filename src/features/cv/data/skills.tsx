@@ -47,7 +47,7 @@ export const skills: SkillGroup[] = [
         skills: [
           { name: 'TypeScript', icon: <Code2 /> },
           { name: 'Javascript', icon: <Code2 /> },
-          { name: 'C#', icon: <Code2 /> },
+          { name: 'C# / .NET', icon: <Code2 /> },
           { name: 'Python', icon: <Code2 /> },
           { name: 'Go', icon: <Code2 /> },
           { name: 'SQL', icon: <Code /> },
@@ -67,17 +67,27 @@ export const skills: SkillGroup[] = [
       {
         title: 'Database',
         skills: [
+          { name: 'ClickHouse', icon: <Database /> },
+          { name: 'PostgreSQL', icon: <Database /> },
           { name: 'MySQL', icon: <Database /> },
           { name: 'SQL Server', icon: <Database /> },
-          { name: 'PostgreSQL', icon: <Database /> },
-          { name: 'Clickhouse', icon: <Database /> },
           { name: 'Elasticsearch', icon: <Database /> },
-          { name: 'Redis', icon: <Database /> },
+        ]
+      },
+      {
+        title: 'Data & Observability',
+        skills: [
+          { name: 'Parquet', icon: <Database /> },
+          { name: 'OpenTelemetry', icon: <CloudAlert /> },
+          { name: 'Prometheus', icon: <Monitor /> },
+          { name: 'Performance', icon: <Zap /> },
         ]
       },
       {
         title: 'Messaging',
         skills: [
+          { name: 'Kafka', icon: <MessageSquare /> },
+          { name: 'RedPanda', icon: <MessageSquare /> },
           { name: 'RabbitMQ', icon: <MessageSquare /> },
           { name: 'MQTT', icon: <MessageSquare /> },
         ]
@@ -90,8 +100,6 @@ export const skills: SkillGroup[] = [
           { name: 'CI + CD', icon: <CloudCog /> },
           { name: 'Docker', icon: <SiDocker size={24} /> },
           { name: 'Serverless', icon: <Cloud /> },
-          { name: 'Observability', icon: <CloudAlert /> },
-          { name: 'Performance', icon: <Zap /> },
           { name: 'Terraform', icon: <Cloudy /> },
           { name: 'Cloudformation', icon: <Cloudy /> },
         ]
@@ -127,14 +135,16 @@ export const skills: SkillGroup[] = [
     category: 'industry',
     title: 'Industry',
     skills: [
+      { name: 'Energy Trading', icon: <Zap /> },
+
+      { name: 'Insurance', icon: <Shield /> },
+      { name: 'Public Sector', icon: <Building /> },
       { name: 'Proptech', icon: <FaLaptopHouse size={24} /> },
       { name: 'Housing', icon: <FaHouse size={24} /> },
       { name: 'IoT', icon: <RiRemoteControlLine size={24} /> },
       { name: 'Marketing', icon: <Target /> },
       { name: 'Loyalty', icon: <Heart /> },
       { name: 'SaaS', icon: <Cloud /> },
-      { name: 'Public Sector', icon: <Building /> },
-      { name: 'Insurance', icon: <Shield /> },
 
     ]
   },
