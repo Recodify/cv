@@ -23,8 +23,7 @@ import {
   ChevronLast,
   Zap,
   Lightbulb,
-  Heart,
-  Map
+  Heart
 } from "lucide-react";
 
 import { FiDollarSign } from "react-icons/fi";
