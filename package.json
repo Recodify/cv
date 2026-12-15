@@ -23,7 +23,10 @@
     "tree": "tree -d -I node_modules",
     "host": "HOST=0.0.0.0 npm start",
     "start": "craco start",
-    "build": "craco build",
+    "build": "craco build && npm run blog:build",
+    "blog:build": "tsx scripts/blog/build.tsx",
+    "preview": "node scripts/blog/preview.mjs",
+    "test:blog": "tsx --test scripts/blog/blog.test.ts",
     "test": "craco test",
     "eject": "react-scripts eject"
   },
@@ -48,7 +51,17 @@
   "devDependencies": {
     "@craco/craco": "^7.1.0",
     "autoprefixer": "^10.4.20",
+    "highlight.js": "^11.13.0",
+    "mermaid": "^11.17.2",
     "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.15"
+    "prettier": "^3.10.3",
+    "react-markdown": "^10.1.0",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "serve-handler": "^6.1.8",
+    "tailwindcss": "^3.4.15",
+    "tsx": "^4.23.16",
+    "yaml": "^2.9.1"
   }
 }
