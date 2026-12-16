@@ -1,15 +1,11 @@
 ---
 title: The Day OpenAI Threw it All Away 
-subtitle: "from ubitious substrate to metered utility"
+subtitle: "from ubiquitous substrate to metered utility"
 date: 2026-12-15
 description: " OpenAI is rolling out a shared usage model in which advanced ChatGPT usage and Codex draw from the same allowance. OpenAI want to be THE substrate upon which work is done, why teach us to ration it?? \n\nToday I opened Codex to do some work. One prompt later? I had hit my usage limit, but the thing that had consumed the allowance wasn't Codex. It was ChatGPT..."
 tags: [OpenAI, ChatGPT]
 draft: false
 ---
-
-# The Day OpenAI threw it away 
-
-##  OpenAI wants to be a substrate. So why is it teaching me to ration it?
 
 Today I opened Codex to do some work. One prompt later? I had hit my usage limit, but the thing that had consumed the allowance wasn't Codex. It was ChatGPT.
 
