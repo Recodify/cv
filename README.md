@@ -44,6 +44,15 @@ Remove `draft: true` or set it to `false`. Include the source and images in your
 Vercel runs `npm run build`, which builds React and then runs the published-only conversion.
 The date sorts the index newest first and does not schedule publication. Drafts remain visible in Git.
 
+### Comments
+
+Published articles embed [Hyvor Talk](https://hyvor.com/talk/docs/comments) below the article body. The module loads
+asynchronously and the discussion loads when it scrolls into view. Drafts and the blog index omit the embed.
+Local previews of published articles use the same thread IDs as production.
+
+The filename without `.md` identifies the discussion. Changing a title keeps the thread. Renaming the file starts a
+new thread unless you migrate it in Hyvor. Manage guest commenting, moderation and reactions in the Hyvor console.
+
 ### Edit the article body as React
 
 Set `detached: true` in the frontmatter and run the local conversion, including `--drafts` if needed. The first

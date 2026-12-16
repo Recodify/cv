@@ -83,7 +83,25 @@ test('article links default to new tabs while navigation and index links stay in
   assert.doesNotMatch(site.html(), /<base |target="_blank"/)
 })
 
-test('technical Markdown renders safely and only diagrams require browser scripts', async t => {
+test('published posts have distinct lazy Hyvor threads and drafts and the index omit Hyvor', async t => {
+  const site = fixture(t)
+  site.post('one', 'Article body')
+  site.post('two', 'Article body')
+  site.post('draft', '', 'draft: true')
+  await site.build(true)
+  assert.doesNotMatch(site.html(), /hyvor/)
+  assert.doesNotMatch(site.html('draft'), /hyvor/)
+  for (const slug of ['one', 'two']) {
+    const html = site.html(slug)
+    assert.match(html, /Article body.*<hyvor-talk-comments.*<\/hyvor-talk-comments>.*<footer>/s)
+    assert.ok(html.includes('website-id="17003" page-id="' + slug + '" loading="lazy"'))
+    assert.equal(html.match(/<hyvor-talk-comments/g)?.length, 1)
+    assert.equal(html.match(/https:\/\/talk\.hyvor\.com\/embed\/embed\.js/g)?.length, 1)
+    assert.match(html, /<script async="" type="module" src="https:\/\/talk\.hyvor\.com\/embed\/embed\.js"><\/script><\/body>/)
+  }
+})
+
+test('technical Markdown renders safely and only diagrams require Mermaid', async t => {
   const site = fixture(t)
   site.post('technical', [
     '## Section', '', '| A | B |', '|---|---|', '| 1 | 2 |', '',
@@ -96,7 +114,8 @@ test('technical Markdown renders safely and only diagrams require browser script
   for (const value of ['href="#section"', '<table', 'Reference', 'hljs-keyword', '/images/blog/plot.png']) {
     assert.ok(html.includes(value), value)
   }
-  assert.doesNotMatch(html, /javascript:|<script/)
+  assert.doesNotMatch(html, /javascript:|mermaid\.min\.js|alert\(2\)/)
+  assert.doesNotMatch(html.split('</article>')[0], /<script/)
   assert.match(site.html('diagram'), /mermaid.min.js/)
   assert.ok(existsSync(join(site.output, 'mermaid.min.js')))
 })
@@ -124,6 +143,7 @@ test('detachment creates editable JSX once, respects edits and allows switching 
   await site.build(false, true)
   assert.match(site.html('edited'), /Title &amp; edited.*<aside>Custom<\/aside>.*All articles/s)
   assert.doesNotMatch(site.html('edited'), /Ignored/)
+  assert.match(site.html('edited'), /<hyvor-talk-comments [^>]*page-id="edited"/)
 })
 
 test('invalid metadata identifies the source', async t => {
