@@ -52,6 +52,8 @@ header .subtitle { color: #526174; font-size: clamp(1.25rem, 3vw, 1.6rem); margi
 blockquote { border-left: .2rem solid #0891b2; padding-left: 1.2em; margin-inline: 0; color: #40516a }
 img, svg { max-width: 100%; height: auto }
 figure { margin: 2rem 0; text-align: center }
+.comments { margin-top: 3rem }
+.comments hyvor-talk-comments { display: block }
 code { font-size: .9em }
 :not(pre) > code { background: #e9eff4; border-radius: .25rem; padding: .1em .3em }
 pre, table, figure {

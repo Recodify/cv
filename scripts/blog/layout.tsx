@@ -36,6 +36,13 @@ export function ArticleLayout({ post, children }: { post: Post, children: ReactN
       {post.subtitle && <p className="subtitle">{post.subtitle}</p>}
     </header>
     {children}
+    {!post.draft && <section className="comments" aria-label="Comments">
+      {React.createElement('hyvor-talk-comments', {
+        'website-id': '17003',
+        'page-id': post.slug,
+        loading: 'lazy'
+      })}
+    </section>}
     <footer><a href="/blog" target="_self">← All articles</a></footer>
   </article></main>
 }
@@ -74,6 +81,7 @@ export function page(content: ReactNode, post?: Post) {
         <a href="mailto:shilessam@gmail.com" target="_self">Contact</a>
       </nav>
       <div dangerouslySetInnerHTML={{ __html: body }} />
+      {post && !post.draft && <script async type="module" src="https://talk.hyvor.com/embed/embed.js" />}
     </body>
   </html>)
   return { html: '<!doctype html>' + html, diagrams }
