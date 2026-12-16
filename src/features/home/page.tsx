@@ -22,7 +22,7 @@ export default function Home() {
             subtitle: "Tech Insights",
             description: "Read my thoughts",
             action: "Read More",
-            onClick: async () => await navigate('/blog'),
+            href: '/blog',
             bgColor: "from-pink-900 to-slate-900",
             bgImage: "/images/blog.png",
             hoverBgImage: "/images/blog-zoom.png"

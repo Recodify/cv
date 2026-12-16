@@ -2,8 +2,9 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('opens the static blog with a document link', () => {
+  const scroll = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  scroll.mockRestore();
+  expect(screen.getByRole('link', { name: /blog/i })).toHaveAttribute('href', '/blog');
 });

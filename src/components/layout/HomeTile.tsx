@@ -1,28 +1,19 @@
-interface TileProps {
-  title: string
-  subtitle: string
-  description: string
-  action: string
-  onClick: () => void
-  bgImage?: string
-  hoverBgImage?: string
-  bgColor?: string
-}
+import type { Tile as TileProps } from '../../types/tiles'
 
 export default function Tile({
   title,
   subtitle,
   description,
   action,
+  href,
   onClick,
   bgImage,
   hoverBgImage,
   bgColor = 'from-slate-800 to-slate-900'
 }: Readonly<TileProps>) {
-  return (
-    <button
-      onClick={onClick}
-      className={`relative aspect-[4/5] rounded-xl cursor-pointer overflow-hidden group bg-cyan-900`}>
+  const className = 'relative aspect-[4/5] rounded-xl cursor-pointer overflow-hidden group bg-cyan-900 text-center'
+  const content = (
+    <>
       {/* Default background */}
       <div
         className={`absolute inset-0 bg-gradient-to-b ${bgColor} transition-opacity duration-300 ease-in-out opacity-100 group-hover:opacity-0`}
@@ -63,6 +54,9 @@ export default function Tile({
           </div>
         </div>
       </div>
-    </button>
+    </>
   )
+  return href
+    ? <a className={className} href={href}>{content}</a>
+    : <button className={className} onClick={onClick}>{content}</button>
 }
