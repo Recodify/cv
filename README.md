@@ -41,7 +41,7 @@ Use `npm run build` before previewing the rest of the site. The React developmen
 ### Publish
 
 Remove `draft: true` or set it to `false`. Include the source and images in your changes to `master`.
-Vercel runs `npm run build`, which builds React and then runs the published-only conversion.
+Vercel runs `npm run build`, which builds React and then generates published blog and research pages.
 The date sorts the index newest first and does not schedule publication. Drafts remain visible in Git.
 
 ### Comments
@@ -65,3 +65,45 @@ the Markdown body again. The component stays on disk and will be reused if you d
 updated Markdown, move the existing component aside first.
 
 Run `npm run test:blog` for publishing tests and `CI=true npm test -- --watchAll=false` for the React suite.
+
+## Publish research
+
+Add Markdown files anywhere under [content/research](content/research/). The directory tree determines the navigation
+and URLs. Every directory gets a page listing its immediate children. Add a `README.md` to introduce a directory above
+that list. The README shares the directory URL. Other Markdown files get their own URLs without the `.md` extension.
+
+For example, `content/research/notes/README.md` appears at `/research/notes` and `content/research/notes/results.md`
+at `/research/notes/results`. Avoid a file and directory with the same URL, such as `notes.md` and `notes/`.
+Moving or renaming a file changes its URL. Update links to it and rebuild. No route registration is needed.
+
+Plain Markdown works. Reserve an opening `---` line for frontmatter. A leading level-one heading supplies the title.
+Otherwise the page uses the file stem or directory name. Optional YAML frontmatter can override the title and set the
+summary, date or position in the listing.
+
+```markdown
+---
+title: Results
+description: How the measurements changed over time.
+date: 2026-12-17
+order: 1
+---
+
+See the [method](method.md#sampling) and the [full collection](../README.md).
+```
+
+Numbered entries appear first in ascending order. Ties and unnumbered entries sort by title. Set a directory's order
+in its README. Relative links to Markdown files and directories work on GitHub and are converted to website URLs.
+Use `/images/research/` for images stored in `public/images/research/`. Research supports the blog's technical Markdown
+features. Comments and detached React bodies are exclusive to the blog.
+
+**Keep private work outside this public repository.** Set `draft: true` to exclude a file from the published site.
+A draft README hides its introduction and metadata only. The directory and its published children remain visible.
+
+```sh
+npm run research:build -- --drafts
+npm run preview
+```
+
+Open [the research index](http://127.0.0.1:4173/research). Rerun the conversion after edits and refresh.
+Use `npm run research:build` for published research only, `npm run build` for the whole site and
+`npm run test:research` for the research integration suite.

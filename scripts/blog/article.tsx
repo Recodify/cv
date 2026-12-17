@@ -1,35 +1,10 @@
 import React, { ReactNode } from 'react'
 import { existsSync, writeFileSync } from 'node:fs'
-import Markdown from 'react-markdown'
-import gfm from 'remark-gfm'
-import slug from 'rehype-slug'
-import autolink from 'rehype-autolink-headings'
 import { format } from 'prettier'
-import hljs from 'highlight.js'
+import { Code, markdown } from '../markdown'
 import type { Post } from './posts'
 
-export function Code({ className, children }: React.ComponentProps<'code'>) {
-  const language = className?.match(/\blanguage-(\S+)/)?.[1]
-  if (language && language !== 'mermaid' && hljs.getLanguage(language)) {
-    const html = hljs.highlight(String(children), { language }).value
-    return <code className="hljs" dangerouslySetInnerHTML={{ __html: html }} />
-  }
-  return <code className={className}>{children}</code>
-}
-
-function markdown(body: string) {
-  return Markdown({
-    children: body,
-    skipHtml: true,
-    remarkPlugins: [gfm],
-    rehypePlugins: [slug, [autolink, {
-      behavior: 'append',
-      properties: { className: 'anchor', ariaLabel: 'Link to section' },
-      content: { type: 'text', value: '#' }
-    }]],
-    components: { code: Code }
-  })
-}
+export { Code }
 
 // Only serialise the Markdown renderer's intrinsic elements and our Code component.
 // String expressions preserve whitespace, braces and literal entities in author text.

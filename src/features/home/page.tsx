@@ -9,7 +9,7 @@ export default function Home() {
     const tiles: Tile[] = [
         {
             title: "Personal CV",
-            subtitle: "Professional Experience",
+            subtitle: "Professional experience",
             description: "View my detailed professional background, skills, and achievements.",
             action: "View CV",
             onClick: async () => await navigate('/cv'),
@@ -19,34 +19,31 @@ export default function Home() {
         },
         {
             title: "Blog",
-            subtitle: "Tech Insights",
+            subtitle: "Thoughts and perspectives",
             description: "Read my thoughts",
-            action: "Read More",
+            action: "Read articles",
             href: '/blog',
             bgColor: "from-pink-900 to-slate-900",
             bgImage: "/images/blog.png",
             hoverBgImage: "/images/blog-zoom.png"
         },
         {
-            title: "Projects",
-            subtitle: "Portfolio",
+            title: "Research",
+            subtitle: "Investigations and analysis",
+            description: "Browse research notes, findings and evaluations.",
+            action: "Explore research",
+            href: '/research',
+            bgColor: "from-teal-700 to-slate-900"
+        },
+        {
+            title: "Repositories",
+            subtitle: "Open-source software",
             description: "Explore my work",
-            action: "View Projects",
+            action: "Explore projects",
             onClick: async () => await navigate('/projects'),
             bgColor: "from-purple-900 to-slate-900",
             bgImage: "/images/projects.png",
             hoverBgImage: "/images/projects-zoom.png"
-        },
-
-        {
-            title: "With my Hands",
-            subtitle: "More than a geek",
-            description: "Because there's a big wide world out there",
-            action: "Dig Deeper",
-            onClick: async () => await navigate('/hobby'),
-            bgColor: "from-green-900 to-slate-900",
-            bgImage: "/images/hobby.png",
-            hoverBgImage: "/images/hobby-zoom.png"
         }
     ]
 

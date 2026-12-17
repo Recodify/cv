@@ -68,3 +68,8 @@ table { display: block; border-collapse: collapse }
 td, th { border: 1px solid #cbd5e1; padding: .45em 1em }
 th { background: #e9eff4 }
 footer, .footnotes { margin-top: 3em; border-top: 1px solid #d6dce3; padding-top: 1em; font-size: 1rem }
+.breadcrumbs { font-size: .9rem; color: #526174 }
+.contents { list-style: none; padding: 0 }
+.contents li { border-top: 1px solid #d6dce3; padding: .85rem 0 }
+.contents a { font-weight: 600 }
+.contents small, .contents div { color: #526174; font-size: .95rem }
