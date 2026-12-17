@@ -19,11 +19,12 @@ What started as a relatively straightforward exercise in getting Loom running an
 
 The following is a lightly adapted version of the feedback I submitted to the team.
 
-## Update — 17 December 2026
-
-Since publishing this article, the Loom team has responded to much of the feedback, with several of the issues raised already addressed. I've documented their response, the progress made and the implications for my original evaluation in a follow-up article.
 
 # ClickHouse Loom — Initial Product and Technical Feedback
+
+> **Update — 17 December 2026
+Since publishing this article, the Loom team has responded to much of the feedback, with several of the issues raised already addressed. I've documented their response, the progress made and the implications for my >> original evaluation in a follow-up article.
+
 
 ## Executive summary
 
