@@ -1,18 +1,65 @@
 import React, { ReactNode } from 'react'
 import { join, posix } from 'node:path'
+import { FileText, Folder } from 'lucide-react'
 import { markdown } from '../markdown'
+import SectionIndex, { IndexAction } from '../../src/components/layout/SectionIndex'
 import ShellPrompt from '../../src/components/layout/ShellPrompt'
 import { buildOptions, renderPage, writePages } from '../publishing'
 import { discover, encodePath, type Entry } from './tree'
 
-function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry[], children: ReactNode }) {
-  const { title, content, source } = page
+function ResearchSource({ page: { content, source } }: { page: Entry }) {
   const kind = content ? 'blob' : 'tree'
   const github = 'https://github.com/Recodify/cv/' + kind + '/master/content/research'
+  return <footer><a href={github + (source ? '/' + encodePath(source) : '')}>View source on GitHub</a></footer>
+}
+
+function ResearchMetadata({ content }: { content: Entry['content'] }) {
+  return <>
+    {content?.draft && <strong>Draft</strong>}
+    {content?.date && <p className="byline"><time dateTime={content.date}>{content.date}</time></p>}
+  </>
+}
+
+function ResearchIndex({ page, children }: { page: Entry, children: ReactNode }) {
+  const entries = page.children ?? []
+  return <SectionIndex section="research" title={page.title} count={entries.length}
+    description="Independent research into human–AI collaboration, grounded in commercial AI-assisted software engineering."
+    fields="id, title, description, overview, topics"
+    afterResults={<div className="reading">
+      <ResearchMetadata content={page.content} />
+      {children}
+    </div>}>
+    {!entries.length && <p className="empty-results">No entries yet.</p>}
+    {entries.map(entry => {
+      const Icon = entry.children ? Folder : FileText
+      const action = !entry.children ? 'Read document' : entry.content ? 'Read the overview' : 'Browse directory'
+      const title = entry.children && entry.title === page.title ? posix.basename(entry.path) : entry.title
+      return <article className="panel card index-card" key={entry.url}>
+        <header>
+          <h2>{title}</h2>
+          <Icon size={22} aria-hidden="true" />
+        </header>
+        <ResearchMetadata content={entry.content} />
+        {entry.content?.description && <p className="description">{entry.content.description}</p>}
+        {entry.children && entry.children.length > 0 && <div className="topics">
+          <h3>Topics</h3>
+          <ul>
+            {entry.children.map(topic => <li key={topic.url}>
+              <a href={topic.url}>{topic.title}</a>{topic.content?.draft && <strong> · Draft</strong>}
+            </li>)}
+          </ul>
+        </div>}
+        <IndexAction href={entry.url} action={action} title={title} />
+      </article>
+    })}
+  </SectionIndex>
+}
+
+function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry[], children: ReactNode }) {
+  const { title, content } = page
   return <main className="reading">
     <header>
-      {!parents.length && <ShellPrompt>cd research</ShellPrompt>}
-      {parents.length > 0 && <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
         <a href="/" aria-label="Home">~</a>
         {parents.map(parent => <React.Fragment key={parent.url}>
           <span aria-hidden="true">/</span>
@@ -20,14 +67,13 @@ function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry
         </React.Fragment>)}
         <span aria-hidden="true">/</span>
         <span aria-current="page">{posix.basename(page.path)}</span>
-      </nav>}
+      </nav>
       <h1>{title}</h1>
-      {content?.draft && <strong>Draft</strong>}
-      {content?.date && <p className="byline"><time dateTime={content.date}>{content.date}</time></p>}
+      <ResearchMetadata content={content} />
     </header>
     {children}
     {page.children && <section aria-label="Contents">
-      <ShellPrompt directory={page.path ? 'research/' + page.path : 'research'}>ls -la</ShellPrompt>
+      <ShellPrompt directory={'research/' + page.path}>ls -la</ShellPrompt>
       {!page.children.length && <p>No entries yet.</p>}
       <ul className="contents">
         {page.children.map(child => <li key={child.url}>
@@ -38,7 +84,7 @@ function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry
         </li>)}
       </ul>
     </section>}
-    <footer><a href={github + (source ? '/' + encodePath(source) : '')}>View source on GitHub</a></footer>
+    <ResearchSource page={page} />
   </main>
 }
 
@@ -49,7 +95,10 @@ export function buildResearch(root: string, drafts = false) {
 
   function render(page: Entry, parents: Entry[]) {
     const body = page.content && markdown(page.content.body, href => resolveLink(page.source, href))
-    const result = renderPage(<ResearchPage page={page} parents={parents}>{body}</ResearchPage>, {
+    const layout = page.path
+      ? <ResearchPage page={page} parents={parents}>{body}</ResearchPage>
+      : <ResearchIndex page={page}>{body}</ResearchIndex>
+    const result = renderPage(layout, {
       title: page.title,
       description: page.content?.description ?? page.title,
       path: page.url,

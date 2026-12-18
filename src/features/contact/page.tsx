@@ -22,7 +22,7 @@ export default function Contact() {
   return <main className="contact">
     <section className="intro">
       <p className="prompt" aria-hidden="true">$ cd contact</p>
-      <div className="contact-heading">
+      <div className="section-heading">
         <h1>Contact</h1>
         <p>Three ways to reach me. Pick whichever suits.</p>
       </div>

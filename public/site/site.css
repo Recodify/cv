@@ -17,7 +17,6 @@ body.published { margin: 0 }
   --background: #0a0c0f;
   --text: #e8ecf1;
   --panel: #10141a;
-  --panel-hover: #151a21;
   --line: 1px solid #222a34;
   --text-secondary: #d1d5dc;
   --text-description: #a8b2bf;
@@ -89,7 +88,7 @@ body.published { margin: 0 }
 }
 .site-footer { margin-top: var(--section-gap); padding-top: 24px; border-top: var(--line) }
 .site-footer > a { font-size: 1.125rem; font-weight: 600 }
-.site .panel, .site .preview { background: var(--panel); border: var(--line); border-radius: 4px }
+.site .panel { background: var(--panel); border: var(--line); border-radius: 4px }
 .site .button {
   display: inline-flex;
   align-items: center;
@@ -110,9 +109,12 @@ body.published { margin: 0 }
 .site-header nav span, .site .prompt { color: var(--accent) }
 .site .prompt { margin-bottom: 16px; font: .875rem/1.5 var(--mono) }
 
-/* Homepage and contact */
+/* Shared panels and headings */
 .site .query code span, .site .card h2 span { color: var(--accent) }
 .site .intro { padding: clamp(32px, 6vw, 64px) 0 40px }
+.section-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px }
+.site .section-heading h1 { margin: 0 }
+.section-heading p { flex: 0 1 460px; font-size: 1.1875rem; line-height: 1.6; color: var(--muted) }
 .site .intro-columns { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between }
 .site .intro-columns > :first-child { flex: 1 1 560px; min-width: 0 }
 .site .intro-columns > :first-child p {
@@ -170,51 +172,66 @@ body.published { margin: 0 }
   .site .card dl div { grid-template-columns: 1fr; padding: 12px 0 }
 }
 
+.site :is(.contact, .section-index) .query code { font-size: clamp(.8125rem, 1.7vw, 1.1875rem); line-height: 1.8; color: var(--text) }
+.site :is(.contact, .section-index) .results-label { gap: 16px; margin-top: 32px }
+.contact .card header, .index-card header { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px }
+.contact .card header svg, .index-card header svg { flex: none; width: 44px; height: 44px; padding: 10px; border: var(--line); border-radius: 4px }
+.contact .card dl, .index-card dl { border-bottom: var(--line) }
+.contact .card dl div, .index-card dl div { grid-template-columns: 1fr; min-height: 68px; line-height: 1.3 }
+.contact .card .button.primary:hover, .index-card .button.primary:hover { background: #ffc24d; border-color: #ffc24d }
+
 /* Contact */
-.contact-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px }
-.site .contact-heading h1 { margin: 0 }
-.contact-heading p { flex: 0 1 460px; font-size: 1.1875rem; line-height: 1.6; color: var(--muted) }
-.contact .query code { font-size: clamp(.8125rem, 1.7vw, 1.1875rem); line-height: 1.8; color: var(--text) }
-.contact .results-label { gap: 16px; margin-top: 32px }
 .contact .cards { display: flex; flex-wrap: wrap }
 .contact .card { flex: 1 1 360px; min-width: 0 }
-.contact .card header { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px }
 .contact .card h2 { min-height: 0; font-size: clamp(1.625rem, 8vw, 2.25rem) }
-.contact .card header svg { flex: none; width: 44px; height: 44px; padding: 10px; border: var(--line); border-radius: 4px }
 .contact .card p { color: var(--muted) }
-.contact .card dl { border-bottom: var(--line) }
-.contact .card dl div { grid-template-columns: 1fr; min-height: 68px; line-height: 1.3 }
 .contact .card dt { font-size: .75rem; font-weight: 400; letter-spacing: .08em; color: var(--muted) }
 .contact .card dd { color: var(--text) }
 .contact .card code { font-size: .9375rem }
 .contact .actions { margin-top: auto }
 .contact .actions a { padding-inline: 20px }
-.contact .primary:hover { background: #ffc24d; border-color: #ffc24d }
 .contact button[hidden] { display: none }
 .contact button.secondary { background: transparent; cursor: pointer }
 .contact button.secondary:hover { background: var(--accent); border-color: var(--accent) }
 .contact [role="status"]:not(:empty) { margin-top: 12px; font-size: .9375rem }
 
-/* Listings and long-form reading */
-.site .index, .site .reading { max-width: 52rem; margin: var(--section-gap) auto; font-size: 1.125rem; line-height: 1.7 }
-.site .index h1, .site .reading h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin-bottom: .65em }
-.site .index article + article { margin-top: 20px }
-.site .preview { display: block; padding: var(--inset) }
-.site .preview:is(:hover, :focus-visible) { background: var(--panel-hover); color: var(--text) }
-.site .preview h2 { font-size: clamp(1.375rem, 3vw, 1.75rem); margin-bottom: .5em }
-.site .preview p, .site .subtitle, .site .contents :is(small, div) { color: var(--muted) }
-.site .description { white-space: pre-line }
-.site .subtitle { font-size: clamp(1.25rem, 3vw, 1.5rem); line-height: 1.4; margin-bottom: 1em }
-.site .byline, .site .read-more, .site .breadcrumbs { font: .9rem/1.6 var(--mono); color: var(--accent); margin-bottom: 1em }
-.site .read-more { display: inline-block; margin: 1em 0 0; font-weight: 600 }
-.site .preview:is(:hover, :focus-visible) .read-more { color: #fff }
-@media (prefers-reduced-motion: no-preference) {
-  .site .preview { transition: background-color 160ms ease-out }
-  .site .read-more { transition: color 160ms ease-out }
-  .site .read-more span { display: inline-block; transition: transform 160ms ease-out }
-  .site .preview:is(:hover, :focus-visible) .read-more span { transform: translateX(4px) }
+/* Section indexes */
+.site .section-index .section-heading p { flex-basis: 520px }
+.site .section-index .cards { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.section-index .empty-results { grid-column: 1 / -1; color: var(--muted) }
+.site .index-card h2 { display: block; min-height: 0; font-size: 1.75rem }
+.site .index-card p { color: var(--muted) }
+.site .index-card .description { white-space: pre-line }
+.site .index-card dl div { grid-template-columns: minmax(0, 1fr) }
+.site .index-card dd { color: var(--text) }
+.site .index-card :is(dt, .topics h3) { font: .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.site .index-card .button { max-width: 100% }
+.index-card .button svg { flex: none }
+.section-index:not(.research-index) .index-card header { justify-content: flex-end; margin-bottom: 12px }
+.site .blog-index .index-card h2 { font-size: 1.5rem }
+.site .research-index .index-card h2 { font-size: clamp(1.625rem, 4vw, 2.25rem) }
+.research-index .index-card { row-gap: 12px }
+.site .research-index .index-card p { min-height: 0; margin: 0 }
+.research-index .topics { margin-top: 8px; padding-top: 12px; border-top: var(--line) }
+.research-index .topics ul { margin: 8px 0 0; padding-inline-start: 1.25rem }
+.research-index .topics a { text-decoration: underline }
+@media (min-width: 681px) {
+  .site .blog-index .index-card h2 { min-height: 2.4em }
+  .site .blog-index .index-card .description { min-height: 4.5em }
 }
-.site .reading { max-width: 68ch }
+@media (max-width: 1050px) {
+  .site .section-index .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 680px) {
+  .site .section-index .cards { grid-template-columns: minmax(0, 1fr) }
+}
+
+/* Long-form reading */
+.site .reading { max-width: 68ch; margin: var(--section-gap) auto; font-size: 1.125rem; line-height: 1.7 }
+.site .reading h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin-bottom: .65em }
+.site .subtitle, .site .contents :is(small, div) { color: var(--muted) }
+.site .subtitle { font-size: clamp(1.25rem, 3vw, 1.5rem); line-height: 1.4; margin-bottom: 1em }
+.site :is(.byline, .breadcrumbs) { font: .9rem/1.6 var(--mono); color: var(--accent); margin-bottom: 1em }
 .reading header { border-bottom: var(--line); margin-bottom: 2rem }
 .reading :is(h2, h3, h4, h5, h6) { margin: 1.8em 0 .6em }
 .reading h2 { font-size: 1.65rem }

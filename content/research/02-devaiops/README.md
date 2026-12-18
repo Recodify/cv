@@ -1,5 +1,6 @@
 # Research
 
+# Test
 An ongoing programme of independent research into human–AI collaboration, the engineering of AI-assisted development environments, and the nature of collaborative intelligence.
 
 Much of this work originated from practical experience using AI extensively in commercial software engineering. What began as an investigation into the limitations of existing development tooling has evolved into a broader exploration of how humans and AI acquire knowledge, develop understanding and solve problems together.

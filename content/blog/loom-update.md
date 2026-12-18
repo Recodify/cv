@@ -4,10 +4,10 @@ subtitle: "From evaluation to iteration"
 date: 2026-12-17
 description: "A review of the Loom team's response to the initial evaluation, covering technical improvements, resolved issues, architectural clarifications and their implications for the project."
 tags: [ClickHouse, Loom, Codex, Claude Code, Human–AI Collaboration]
-draft: true
+draft: false
 ---
 
-**Update — 17 December 2026**
+> Update — 17 December 2026
 
 I submitted this evaluation to the Loom team at 14:34 on Tuesday, 15 December. The response deserves some recognition, both for its speed and its substance.
 

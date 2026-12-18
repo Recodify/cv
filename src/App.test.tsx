@@ -77,10 +77,17 @@ test('copy address reports success and explains how to copy manually if clipboar
   }
 })
 
-test('the projects listing uses the projects directory prompt', () => {
+test('the projects listing shows the query and three repository cards', () => {
   render(<Projects />)
   expect(screen.getByText('sam:~$ cd projects')).toBeInTheDocument()
-  expect(screen.getByText('sam:projects$ ls -la')).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Query' })).getByText(/recodify\.projects/)).toBeInTheDocument()
+  const results = within(screen.getByRole('group', { name: 'Results 3 rows' }))
+  expect(results.getAllByRole('article')).toHaveLength(3)
+  expect(results.getByText('Docker, DeepSeek R1')).toBeInTheDocument()
+  for (const link of results.getAllByRole('link', { name: /^View on GitHub: / })) {
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  }
 })
 
 test.each(['/', '/projects'])('%s marks its current link and features the same three repositories', path => {

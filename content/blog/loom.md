@@ -4,7 +4,7 @@ subtitle: "A context plane for coding agents"
 date: 2026-12-16
 description: "ClickHouse Loom is an open-source, self-hosted memory server that a team's coding agents share: memory linked to code, a code index, document search, decision records, and run history.\n\n "
 tags: [ClickHouse, Codex, ClaudeCode]
-draft: true
+draft: false
 ---
 
 One of the things I've become increasingly interested in whilst working with AI coding agents is how we move beyond their effectiveness at individual tasks towards something resembling sustained intellectual collaboration.

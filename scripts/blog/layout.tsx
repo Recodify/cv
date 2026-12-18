@@ -1,9 +1,11 @@
 import React, { ReactNode } from 'react'
+import { FileText } from 'lucide-react'
 import { renderPage } from '../publishing'
-import ShellPrompt from '../../src/components/layout/ShellPrompt'
+import SectionIndex, { IndexAction } from '../../src/components/layout/SectionIndex'
 import type { Post } from './posts'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
+const indexDateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
 
 function Byline({ post }: { post: Post }) {
   return <div className="byline">
@@ -14,21 +16,23 @@ function Byline({ post }: { post: Post }) {
 }
 
 export function Index({ posts }: { posts: Post[] }) {
-  return <main className="index">
-    <ShellPrompt>cd blog</ShellPrompt>
-    <h1>Blog</h1>
-    <ShellPrompt directory="blog">ls -la</ShellPrompt>
-    {!posts.length && <p>No published articles yet.</p>}
-    {posts.map(post => <article key={post.slug}>
-      <a className="preview" href={'/blog/' + post.slug} aria-labelledby={'title-' + post.slug}>
-        <Byline post={post} />
-        <h2 id={'title-' + post.slug}>{post.title}</h2>
-        {post.subtitle && <p className="subtitle">{post.subtitle}</p>}
-        <p className="description">{post.description}</p>
-        <span className="read-more">Read article <span aria-hidden="true">→</span></span>
-      </a>
+  return <SectionIndex section="blog" title="Blog" count={posts.length}
+    description="Opinion and commentary on engineering and AI."
+    fields="id, title, subtitle, excerpt, published, tags" orderBy="published DESC">
+    {!posts.length && <p className="empty-results">No published articles yet.</p>}
+    {posts.map(post => <article className="panel card index-card" key={post.slug}>
+      <header><FileText size={22} aria-hidden="true" /></header>
+      <h2>{post.title}</h2>
+      <p className="description">{post.description}</p>
+      <dl>
+        <div><dt>{post.draft ? 'Draft' : 'Published'}</dt>
+          <dd><time dateTime={post.date}>{indexDateFormat.format(new Date(post.date))}</time></dd></div>
+        {post.tags.length > 0 && <div><dt>Tags</dt><dd>{post.tags.join(', ')}</dd></div>}
+        {post.subtitle && <div><dt>Subtitle</dt><dd>{post.subtitle}</dd></div>}
+      </dl>
+      <IndexAction href={'/blog/' + post.slug} action="Read article" title={post.title} />
     </article>)}
-  </main>
+  </SectionIndex>
 }
 
 export function ArticleLayout({ post, children }: { post: Post, children: ReactNode }) {
