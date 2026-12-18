@@ -8,15 +8,16 @@ export const sections = [
 ] as const
 
 const navigation = [{ id: '00', title: 'Home', href: '/' }, ...sections]
-const email = 'sam@recodify.co.uk'
-export const contact = 'mailto:' + email
+export const email = 'sam@recodify.co.uk'
+export const github = 'https://github.com/recodify'
+export const linkedin = 'https://linkedin.com/in/samshiles'
 
 export default function SiteLayout({ path, children }: { path: string, children: React.ReactNode }) {
   return <div className="site">
     <div className="site-frame">
       <header className="site-header">
-        <a className="brand" href="/" target="_self">
-          <img src="/site/recodify.png" alt="" width="34" height="32" />recodify
+        <a className="brand" href="/" target="_self" aria-label="Recodify home" aria-current={path === '/' ? 'page' : undefined}>
+          <img src="/site/recodify.png" alt="" width="34" height="32" /><span>recodify</span>
         </a>
         <nav aria-label="Primary">
           {navigation.map(({ id, title, href }) => {
@@ -25,15 +26,14 @@ export default function SiteLayout({ path, children }: { path: string, children:
               <span aria-hidden="true">{id}</span>{title}
             </a>
           })}
-          <a href={contact} target="_self">Contact</a>
         </nav>
       </header>
       {children}
       <footer className="site-footer">
-        <a href={contact} target="_self">{email}</a>
+        <a href={'mailto:' + email} target="_self">{email}</a>
         <div>
-          <a href="https://github.com/recodify" target="_self">GitHub</a>
-          <a href="https://www.linkedin.com/in/sam-shiles-8494577/" target="_self">LinkedIn</a>
+          <a href={github} target="_self">GitHub</a>
+          <a href={linkedin} target="_self">LinkedIn</a>
           <span>Bristol, UK</span>
         </div>
       </footer>

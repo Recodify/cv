@@ -1,24 +1,26 @@
 import React, { ReactNode } from 'react'
-import { join } from 'node:path'
+import { join, posix } from 'node:path'
 import { markdown } from '../markdown'
 import ShellPrompt from '../../src/components/layout/ShellPrompt'
-import BackLink from '../../src/components/layout/BackLink'
 import { buildOptions, renderPage, writePages } from '../publishing'
 import { discover, encodePath, type Entry } from './tree'
 
 function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry[], children: ReactNode }) {
   const { title, content, source } = page
-  const parent = parents[parents.length - 1]
   const kind = content ? 'blob' : 'tree'
   const github = 'https://github.com/Recodify/cv/' + kind + '/master/content/research'
   return <main className="reading">
     <header>
-      {parent && !page.children && <BackLink href={parent.url} title={parent.title} />}
       {!parents.length && <ShellPrompt>cd research</ShellPrompt>}
-      {parents.length > 0 && <div className="breadcrumbs" role="navigation" aria-label="Breadcrumb">
-        {parents.map(parent => <span key={parent.url}><a href={parent.url}>{parent.title}</a> / </span>)}
-        <span aria-current="page">{title}</span>
-      </div>}
+      {parents.length > 0 && <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/" aria-label="Home">~</a>
+        {parents.map(parent => <React.Fragment key={parent.url}>
+          <span aria-hidden="true">/</span>
+          <a href={parent.url}>{posix.basename(parent.path) || 'research'}</a>
+        </React.Fragment>)}
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{posix.basename(page.path)}</span>
+      </nav>}
       <h1>{title}</h1>
       {content?.draft && <strong>Draft</strong>}
       {content?.date && <p className="byline"><time dateTime={content.date}>{content.date}</time></p>}

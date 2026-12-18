@@ -5,9 +5,9 @@
 ## Work on the site
 
 Use Node.js 22.13+ and install dependencies with `npm ci`. Run `npm start` for local development. Home, Projects,
-Blog and Research are generated HTML. Only the CV runs React in the browser.
+Blog, Research and Contact are generated HTML. Only the CV runs React in the browser.
 
-- Run `npm run site:build` after changing Home or Projects.
+- Run `npm run site:build` after changing Home, Projects or Contact.
 - Run `npm run blog:build` or `npm run research:build` after editing that section. Startup preserves existing
   section builds, including local draft previews.
 - After changing a shared layout, stop the development server and run `npm run build` to refresh every section.

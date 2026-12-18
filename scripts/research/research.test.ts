@@ -38,9 +38,19 @@ test('directories render optional introductions, breadcrumbs and ordered immedia
   assert.match(site.html('notes/sub'), /tree\/master\/content\/research\/notes\/sub"/)
   assert.match(site.html('alpha'), /<time dateTime="2026-01-02"/)
   const nested = site.html('notes/sub/first')
-  assert.match(nested, /class="back-link" href="\/research\/notes\/sub" target="_self">.*Back to sub<\/a>/)
-  assert.match(site.html('alpha'), /class="back-link" href="\/research" target="_self">.*Back to Library<\/a>/)
-  assert.doesNotMatch(site.html(), /class="back-link"/)
+  assert.doesNotMatch(site.html(), /aria-label="Breadcrumb"/)
+  for (const path of ['alpha', 'notes', 'notes/sub', 'notes/sub/first']) {
+    const html = site.html(path)
+    assert.doesNotMatch(html, /class="back-link"|cd \.\./)
+    const trail = html.match(/<nav class="breadcrumbs" aria-label="Breadcrumb">(.*?)<\/nav>/s)
+    assert.ok(trail)
+    assert.equal(trail[1].replace(/<[^>]+>/g, ''), '~/research/' + path)
+    assert.ok(trail[1].includes('<a href="/" aria-label="Home">~</a>'))
+    assert.ok(trail[1].endsWith('<span aria-current="page">' + path.split('/').pop() + '</span>'))
+  }
+  const breadcrumb = nested.split('aria-label="Breadcrumb">')[1].split('</nav>')[0]
+  assert.deepEqual(Array.from(breadcrumb.matchAll(/href="([^"]+)"/g), match => match[1]),
+    ['/', '/research', '/research/notes', '/research/notes/sub'])
   assert.ok(site.html().includes('href="/research" target="_self" aria-current="page"'))
   assert.ok(nested.includes('href="/research" target="_self" aria-current="location"'))
   assert.match(site.html(), /sam:~\$ cd research.*Welcome.*sam:research\$ ls -la.*<ul/s)
@@ -51,9 +61,17 @@ test('directories render optional introductions, breadcrumbs and ordered immedia
     assert.match(page, /<nav aria-label="Primary">.*href="\/research".*<\/nav>/s)
     assert.ok(page.includes('href="mailto:sam@recodify.co.uk"'))
   }
-  assert.match(nested, /Breadcrumb.*>Library<.*>Zeta<.*>sub<.*<h1>first<\/h1>/s)
   assert.ok(nested.includes('rel="canonical" href="https://recodify.co.uk/research/notes/sub/first"'))
   assert.ok(nested.includes('https://github.com/Recodify/cv/blob/master/content/research/notes/sub/first.md'))
+})
+
+test('breadcrumb labels preserve path names while ancestor links are encoded', t => {
+  const site = fixture(t)
+  site.write('My notes/idea #1.md', '# A different title')
+  site.build()
+  const html = site.html('My notes/idea #1')
+  assert.ok(html.includes('<a href="/research/My%20notes">My notes</a>'))
+  assert.match(html, /<span aria-current="page">idea #1<\/span><\/nav><h1>A different title<\/h1>/)
 })
 
 test('relative links follow the source tree and preserve query strings and fragments', t => {

@@ -1,7 +1,6 @@
 import React, { ReactNode } from 'react'
 import { renderPage } from '../publishing'
 import ShellPrompt from '../../src/components/layout/ShellPrompt'
-import BackLink from '../../src/components/layout/BackLink'
 import type { Post } from './posts'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
@@ -35,7 +34,9 @@ export function Index({ posts }: { posts: Post[] }) {
 export function ArticleLayout({ post, children }: { post: Post, children: ReactNode }) {
   return <main className="reading"><article>
     <header>
-      <BackLink href="/blog" title="Blog" />
+      <a className="back-link" href="/blog" target="_self">
+        <span aria-hidden="true">cd ..</span> All articles
+      </a>
       <Byline post={post} />
       <h1>{post.title}</h1>
       {post.subtitle && <p className="subtitle">{post.subtitle}</p>}
