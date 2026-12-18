@@ -1,5 +1,7 @@
 import React, { ReactNode } from 'react'
 import { renderPage } from '../publishing'
+import ShellPrompt from '../../src/components/layout/ShellPrompt'
+import BackLink from '../../src/components/layout/BackLink'
 import type { Post } from './posts'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
@@ -14,7 +16,9 @@ function Byline({ post }: { post: Post }) {
 
 export function Index({ posts }: { posts: Post[] }) {
   return <main className="index">
+    <ShellPrompt>cd blog</ShellPrompt>
     <h1>Blog</h1>
+    <ShellPrompt directory="blog">ls -la</ShellPrompt>
     {!posts.length && <p>No published articles yet.</p>}
     {posts.map(post => <article key={post.slug}>
       <a className="preview" href={'/blog/' + post.slug} aria-labelledby={'title-' + post.slug}>
@@ -22,15 +26,16 @@ export function Index({ posts }: { posts: Post[] }) {
         <h2 id={'title-' + post.slug}>{post.title}</h2>
         {post.subtitle && <p className="subtitle">{post.subtitle}</p>}
         <p className="description">{post.description}</p>
-        <span className="read-more">Read article →</span>
+        <span className="read-more">Read article <span aria-hidden="true">→</span></span>
       </a>
     </article>)}
   </main>
 }
 
 export function ArticleLayout({ post, children }: { post: Post, children: ReactNode }) {
-  return <main><article>
+  return <main className="reading"><article>
     <header>
+      <BackLink href="/blog" title="Blog" />
       <Byline post={post} />
       <h1>{post.title}</h1>
       {post.subtitle && <p className="subtitle">{post.subtitle}</p>}

@@ -1,27 +1,20 @@
-import { useNavigate } from 'react-router-dom'
-import Header from '../../components/layout/Header'
-import { Tile } from '../../types/tiles'
-import TileLayout from '../../components/layout/TileLayout'
+import React from 'react'
+import ShellPrompt from '../../components/layout/ShellPrompt'
+import { projects } from './projects'
 
 export default function Projects() {
-    const navigate = useNavigate()
-
-    const tiles: Tile[] = [{
-        title: "Clarity",
-        subtitle: "Better docs for better devX",
-        description: "Better docs for better devX",
-        action: "View",
-        onClick: async () => await navigate('/projects/clarity'),
-        bgColor: "from-blue-900 to-slate-900",
-        bgImage: "/images/cv-bg.jpg"
-    }]
-
-    return (
-        <div className="min-h-screen bg-slate-900 text-white">
-            <Header title="Projects" tagline="Portfolio" showBackNav={true} />
-            <div className="container main-content">
-                <TileLayout tiles={tiles} />
-            </div>
-        </div>
-    )
+  return <main className="index">
+    <ShellPrompt>cd projects</ShellPrompt>
+    <h1>Projects</h1>
+    <ShellPrompt directory="projects">ls -la</ShellPrompt>
+    {projects.map(({ name, description, href }) =>
+      <article key={href}>
+        <a className="preview" href={href}>
+          <h2>{name}</h2>
+          <p>{description}</p>
+          <span className="read-more">View on GitHub <span aria-hidden="true">→</span></span>
+        </a>
+      </article>
+    )}
+  </main>
 }

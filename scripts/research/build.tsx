@@ -1,15 +1,20 @@
 import React, { ReactNode } from 'react'
 import { join } from 'node:path'
 import { markdown } from '../markdown'
+import ShellPrompt from '../../src/components/layout/ShellPrompt'
+import BackLink from '../../src/components/layout/BackLink'
 import { buildOptions, renderPage, writePages } from '../publishing'
 import { discover, encodePath, type Entry } from './tree'
 
 function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry[], children: ReactNode }) {
   const { title, content, source } = page
+  const parent = parents[parents.length - 1]
   const kind = content ? 'blob' : 'tree'
   const github = 'https://github.com/Recodify/cv/' + kind + '/master/content/research'
-  return <main>
+  return <main className="reading">
     <header>
+      {parent && !page.children && <BackLink href={parent.url} title={parent.title} />}
+      {!parents.length && <ShellPrompt>cd research</ShellPrompt>}
       {parents.length > 0 && <div className="breadcrumbs" role="navigation" aria-label="Breadcrumb">
         {parents.map(parent => <span key={parent.url}><a href={parent.url}>{parent.title}</a> / </span>)}
         <span aria-current="page">{title}</span>
@@ -19,8 +24,9 @@ function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry
       {content?.date && <p className="byline"><time dateTime={content.date}>{content.date}</time></p>}
     </header>
     {children}
-    {page.children && page.children.length > 0 && <section aria-label="Contents">
-      <h2>Contents</h2>
+    {page.children && <section aria-label="Contents">
+      <ShellPrompt directory={page.path ? 'research/' + page.path : 'research'}>ls -la</ShellPrompt>
+      {!page.children.length && <p>No entries yet.</p>}
       <ul className="contents">
         {page.children.map(child => <li key={child.url}>
           <a href={child.url}>{child.title}</a>

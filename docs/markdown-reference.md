@@ -261,7 +261,7 @@ npm run preview
 # Browse http://127.0.0.1:4173/blog
 ```
 
-After editing a post, rerun the conversion and refresh. Running `npm run blog:build` **without** `--drafts` excludes drafts. `npm run build` builds the React site and then generates published blog pages. Conversion replaces `build/blog/`. `--drafts` is prohibited in CI. `npm run test:blog` runs the blog pipeline tests.
+After editing a post, rerun the conversion and refresh. Running `npm run blog:build` **without** `--drafts` excludes drafts. `npm run build` bundles the CV and generates all published HTML pages. Conversion replaces `build/blog/`. `--drafts` is prohibited in CI. `npm run test:blog` runs the blog pipeline tests.
 
 Published posts embed Hyvor Talk comments; drafts and the blog index do not. Discussion IDs are derived from the **filename slug**, so renaming an article changes its discussion ID unless migrated.
 
@@ -273,7 +273,7 @@ Published posts embed Hyvor Talk comments; drafts and the blog index do not. Dis
 - [`scripts/blog/build.tsx`](https://github.com/Recodify/cv/blob/master/scripts/blog/build.tsx) — `.md` discovery, output and conditional scripts.
 - [`scripts/blog/layout.tsx`](https://github.com/Recodify/cv/blob/master/scripts/blog/layout.tsx) — article layout, default link targets, titles, comments.
 - [`scripts/blog/diagrams.js`](https://github.com/Recodify/cv/blob/master/scripts/blog/diagrams.js) — browser-side Mermaid handling.
-- [`scripts/blog/blog.css`](https://github.com/Recodify/cv/blob/master/scripts/blog/blog.css) — actual presentation.
+- [`public/site/site.css`](https://github.com/Recodify/cv/blob/master/public/site/site.css) — actual presentation.
 - [`scripts/blog/blog.test.ts`](https://github.com/Recodify/cv/blob/master/scripts/blog/blog.test.ts) — executable behaviour checks for links, diagrams, tables, footnotes, security and detachment.
 
 *Scope: repository's default branch as inspected; this is code inspection, not a browser render test.*

@@ -2,9 +2,20 @@
 
 [https://recodify.co.uk/](https://recodify.co.uk/)
 
+## Work on the site
+
+Use Node.js 22.13+ and install dependencies with `npm ci`. Run `npm start` for local development. Home, Projects,
+Blog and Research are generated HTML. Only the CV runs React in the browser.
+
+- Run `npm run site:build` after changing Home or Projects.
+- Run `npm run blog:build` or `npm run research:build` after editing that section. Startup preserves existing
+  section builds, including local draft previews.
+- After changing a shared layout, stop the development server and run `npm run build` to refresh every section.
+  Run `npm run preview` to inspect the complete build at [localhost](http://127.0.0.1:4173/).
+
 ## Publish an article
 
-Use Node.js 22.13+ and install dependencies with `npm ci`. Create a file such as `content/blog/ordering-events.md`.
+Create a file such as `content/blog/ordering-events.md`.
 Use lowercase letters, digits and hyphens. The filename sets the URL, so keep it stable when editing the title.
 
 ```markdown
@@ -36,12 +47,11 @@ npm run preview
 
 Open [the local blog](http://127.0.0.1:4173/blog). After editing, rerun the conversion in a second terminal and refresh.
 Use `npm run blog:build` for published articles only. Each conversion replaces `build/blog/`, including old previews.
-Use `npm run build` before previewing the rest of the site. The React development server alone does not serve the blog.
 
 ### Publish
 
 Remove `draft: true` or set it to `false`. Include the source and images in your changes to `master`.
-Vercel runs `npm run build`, which builds React and then generates published blog and research pages.
+Vercel runs `npm run build`, which bundles the CV and generates the public HTML pages.
 The date sorts the index newest first and does not schedule publication. Drafts remain visible in Git.
 
 ### Comments

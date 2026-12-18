@@ -1,4 +1,4 @@
-mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true })
+mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict', suppressErrorRendering: true })
 
 async function renderDiagrams() {
   const blocks = document.querySelectorAll('pre > code.language-mermaid')

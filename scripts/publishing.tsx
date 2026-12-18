@@ -2,12 +2,13 @@ import React, { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import SiteLayout from '../src/components/layout/SiteLayout'
 
 interface Page {
   title: string
   description: string
   path: string
-  assets: string
+  assets?: string
   draft?: boolean
   kind: 'index' | 'post' | 'document' | 'directory'
 }
@@ -26,6 +27,8 @@ export function renderPage(content: ReactNode, page: Page) {
       {post && <base target="_blank" />}
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>{title}</title>
+      <link rel="icon" href="/favicon.ico" />
+      <meta name="theme-color" content="#0a0c0f" />
       <meta name="description" content={description} />
       {draft && <meta name="robots" content="noindex" />}
       <link rel="canonical" href={url} />
@@ -33,37 +36,35 @@ export function renderPage(content: ReactNode, page: Page) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <link rel="stylesheet" href={assets + '/blog.css'} />
-      {body.includes('class="hljs"') && <link rel="stylesheet" href={assets + '/highlight.css'} />}
-      {diagrams && <>
+      <link rel="stylesheet" href="/site/site.css" />
+      {assets && body.includes('class="hljs"') && <link rel="stylesheet" href={assets + '/highlight.css'} />}
+      {assets && diagrams && <>
         <script defer src={assets + '/mermaid.min.js'} />
         <script defer src={assets + '/diagrams.js'} />
       </>}
     </head>
-    <body className={kind === 'index' ? 'listing' : 'reading'}>
-      <nav>
-        <a href={post ? '/blog' : '/'} target="_self">← {post ? 'Blog' : 'Home'}</a>
-        <a href="https://github.com/recodify" target="_self">GitHub</a>
-        <a href="https://www.linkedin.com/in/sam-shiles/" target="_self">LinkedIn</a>
-        <a href="mailto:shilessam@gmail.com" target="_self">Contact</a>
-      </nav>
-      <div dangerouslySetInnerHTML={{ __html: body }} />
+    <body className="published">
+      <SiteLayout path={page.path}>
+        <div dangerouslySetInnerHTML={{ __html: body }} />
+      </SiteLayout>
       {post && !draft && <script async type="module" src="https://talk.hyvor.com/embed/embed.js" />}
     </body>
   </html>)
   return { html: '<!doctype html>' + html, diagrams }
 }
 
+export function writePage(directory: string, html: string) {
+  mkdirSync(directory, { recursive: true })
+  writeFileSync(join(directory, 'index.html'), html)
+}
+
 export function writePages(output: string, pages: Map<string, string>, diagrams: boolean, assets = output) {
   rmSync(output, { recursive: true, force: true })
   for (const [slug, html] of pages) {
-    const directory = join(output, slug)
-    mkdirSync(directory, { recursive: true })
-    writeFileSync(join(directory, 'index.html'), html)
+    writePage(join(output, slug), html)
   }
   if (assets !== output) rmSync(assets, { recursive: true, force: true })
   mkdirSync(assets, { recursive: true })
-  copyFileSync(join(__dirname, 'blog/blog.css'), join(assets, 'blog.css'))
   copyFileSync(require.resolve('highlight.js/styles/github-dark.css'), join(assets, 'highlight.css'))
   if (diagrams) {
     copyFileSync(require.resolve('mermaid/dist/mermaid.min.js'), join(assets, 'mermaid.min.js'))
