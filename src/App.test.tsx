@@ -1,5 +1,6 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import SiteLayout from './components/layout/SiteLayout'
+import Contact from './features/contact/page'
 import CurriculumVitae from './features/cv/page'
 import Home from './features/home/page'
 import Projects from './features/projects/page'
@@ -8,7 +9,12 @@ test('the homepage links to each section and shows static blog and research prev
   render(<SiteLayout path="/"><Home /></SiteLayout>)
   const nav = within(screen.getByRole('navigation', { name: 'Primary' }))
   const main = within(screen.getByRole('main'))
+  const rocket = screen.getByRole('link', { name: 'Recodify home', current: 'page' })
+  expect(rocket).toHaveAttribute('href', '/')
+  expect(rocket).toHaveAttribute('target', '_self')
   expect(nav.getByRole('link', { name: 'Home' })).toHaveTextContent(/00\s*Home/)
+  expect(nav.queryByRole('link', { name: 'Contact' })).not.toBeInTheDocument()
+  expect(main.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '/contact')
   expect(main.getByText('sam:~$ whoami')).toBeInTheDocument()
   expect(main.getByText('sam:~$ clickhouse-client --host recodify.co.uk --user sam')).toBeInTheDocument()
   const results = within(main.getByRole('group', { name: 'Results 4 rows' }))
@@ -26,6 +32,48 @@ test('the homepage links to each section and shows static blog and research prev
     'How we work together.', 'How we engineer the environment in which we work together.', 'How we think together.'
   ]) {
     expect(main.getByText(title)).toBeInTheDocument()
+  }
+})
+
+test('contact offers the same destinations as the footer without adding a navigation item', () => {
+  render(<SiteLayout path="/contact"><Contact /></SiteLayout>)
+  const nav = within(screen.getByRole('navigation', { name: 'Primary' }))
+  expect(nav.getAllByRole('link')).toHaveLength(5)
+  expect(nav.queryByRole('link', { current: 'page' })).not.toBeInTheDocument()
+  const cards = within(screen.getByRole('group', { name: 'Results 3 rows' }))
+  const footer = within(screen.getByRole('contentinfo'))
+  for (const [name, url] of [
+    ['GitHub', 'https://github.com/recodify'],
+    ['LinkedIn', 'https://linkedin.com/in/samshiles']
+  ]) {
+    expect(cards.getByText(url)).toBeVisible()
+    const link = cards.getByRole('link', { name: 'Open ' + name })
+    expect(link).toHaveAttribute('href', url)
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(footer.getByRole('link', { name })).toHaveAttribute('href', url)
+  }
+  expect(cards.getByText('sam@recodify.co.uk')).toBeVisible()
+  expect(cards.getByRole('link', { name: 'Send email' })).toHaveAttribute('href', 'mailto:sam@recodify.co.uk')
+  expect(footer.getByRole('link', { name: 'sam@recodify.co.uk' })).toHaveAttribute('href', 'mailto:sam@recodify.co.uk')
+})
+
+test('copy address reports success and explains how to copy manually if clipboard access fails', async () => {
+  render(<Contact />)
+  const writeText = jest.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('Denied'))
+  const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  try {
+    jest.isolateModules(() => require('../public/site/contact.js'))
+    const copy = screen.getByRole('button', { name: /Copy address/ })
+    const status = within(screen.getByRole('status'))
+    fireEvent.click(copy)
+    expect(await status.findByText('Email address copied.')).toBeVisible()
+    expect(writeText).toHaveBeenCalledWith('sam@recodify.co.uk')
+    fireEvent.click(copy)
+    expect(await status.findByText(/copy it manually/)).toBeVisible()
+  } finally {
+    if (original) Object.defineProperty(navigator, 'clipboard', original)
+    else Reflect.deleteProperty(navigator, 'clipboard')
   }
 })
 

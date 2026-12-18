@@ -1,6 +1,6 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
-import { contact, sections } from '../../components/layout/SiteLayout'
+import { sections } from '../../components/layout/SiteLayout'
 import ShellPrompt from '../../components/layout/ShellPrompt'
 import { projects } from '../projects/projects'
 
@@ -57,7 +57,7 @@ function Introduction() {
         <p>Hands-on for twenty years across startups, scale-ups and enterprise, based in Bristol. I build data platforms that stay fast at billions of rows.</p>
         <div className="actions">
           <a className="button primary" href="/cv">View CV</a>
-          <a className="button secondary" href={contact}>Get in touch</a>
+          <a className="button secondary" href="/contact">Get in touch</a>
         </div>
       </div>
     </div>

@@ -38,6 +38,11 @@ test('development startup creates missing sections and preserves existing draft 
     assert.match(page, /<main.*<h1>.*<\/h1>.*<\/main>/s)
     assert.doesNotMatch(page, /<script|id="root"/)
   }
+  const contact = readFileSync(join(site.root, 'build/contact/index.html'), 'utf8')
+  assert.ok(contact.includes('rel="canonical" href="https://recodify.co.uk/contact"'))
+  assert.ok(contact.includes('<h1>Contact</h1>'))
+  assert.ok(contact.includes('src="/site/contact.js"'))
+  assert.doesNotMatch(contact, /aria-current|id="root"/)
   assert.match(site.html(), /href="\/blog\/published"/)
   assert.doesNotMatch(site.html(), /private/)
   const research = join(site.root, 'build/research')
@@ -111,8 +116,8 @@ test('article links default to new tabs while navigation and index links stay in
   assert.ok(site.html().includes('href="/blog" target="_self" aria-current="page"'))
   assert.ok(html.includes('href="/blog" target="_self" aria-current="location"'))
   assert.match(site.html(), /sam:~\$ cd blog.*<h1>Blog<\/h1>.*sam:blog\$ ls -la.*<article>/s)
-  assert.match(html, /<footer><a href="\/blog" target="_self"/)
-  assert.match(html, /<article><header><a class="back-link" href="\/blog" target="_self">.*Back to Blog<\/a>.*<h1>/s)
+  assert.match(html, /<footer><a href="\/blog" target="_self">← All articles<\/a>/)
+  assert.match(html, /<article><header><a class="back-link" href="\/blog" target="_self"><span aria-hidden="true">cd \.\.<\/span> All articles<\/a>.*<h1>/s)
   const body = html.split('<article>')[1].split('</header>')[1].split('<footer>')[0]
   for (const href of ['https://example.org', '/cv', '#section']) assert.ok(body.includes('href="' + href + '"'))
   assert.doesNotMatch(body, /target="_self"/)
