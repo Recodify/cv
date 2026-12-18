@@ -32,7 +32,7 @@ test('directories render optional introductions, breadcrumbs and ordered immedia
   site.write('notes/sub/first.md', 'Details')
   assert.equal(site.build(), 6)
   assert.match(site.html(), /Welcome.*href="\/research\/notes">Zeta.*Alpha.*Overview/s)
-  assert.doesNotMatch(site.html(), /notes\/first|hyvor|\/research\/README/)
+  assert.doesNotMatch(site.html(), /notes\/first|hyvor|href="\/research\/README/)
   assert.match(site.html('notes'), /<h1>Zeta<\/h1>.*Intro.*First.*sub/s)
   assert.match(site.html('notes'), /blob\/master\/content\/research\/notes\/README.md/)
   assert.match(site.html('notes/sub'), /tree\/master\/content\/research\/notes\/sub"/)

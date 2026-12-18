@@ -7,11 +7,12 @@
 Use Node.js 22.13+ and install dependencies with `npm ci`. Run `npm start` for local development. Home, Projects,
 Blog, Research and Contact are generated HTML. Only the CV runs React in the browser.
 
-- Run `npm run site:build` after changing Home, Projects or Contact.
-- Run `npm run blog:build` or `npm run research:build` after editing that section. Startup preserves existing
-  section builds, including local draft previews.
-- After changing a shared layout, stop the development server and run `npm run build` to refresh every section.
-  Run `npm run preview` to inspect the complete build at [localhost](http://127.0.0.1:4173/).
+- **Local edits:** Leave `npm start` running. Startup generates all static pages. Changes to Home, Projects,
+  Contact, Blog or Research rebuild the affected pages, and shared layout changes rebuild all static pages.
+  Refresh the browser after a rebuild. Normal startup and watched rebuilds exclude drafts.
+- **Drafts:** Use the section's standalone draft build and `npm run preview` with the development server stopped.
+- **Production preview:** Stop the development server, run `npm run build`, then run `npm run preview`
+  and open [localhost](http://127.0.0.1:4173/).
 
 ## Publish an article
 

@@ -1,9 +1,11 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { buildBlog } from './build'
 import { prepareDevelopment } from '../prepare-development'
+const { watchContent } = require('../watch-content.cjs')
 
 function fixture(t: TestContext) {
   const root = mkdtempSync(join(process.cwd(), '.blog-test-'))
@@ -26,7 +28,7 @@ function fixture(t: TestContext) {
   }
 }
 
-test('development startup creates missing sections and preserves existing draft previews', async t => {
+test('development startup refreshes existing sections and excludes drafts', async t => {
   const site = fixture(t)
   site.post('published')
   site.post('private', 'Draft preview', 'draft: true')
@@ -49,10 +51,59 @@ test('development startup creates missing sections and preserves existing draft 
   assert.ok(existsSync(join(research, 'index.html')))
 
   await site.build(true)
-  rmSync(research, { recursive: true })
+  site.post('published', 'Updated blog text')
+  mkdirSync(join(site.root, 'content/research'), { recursive: true })
+  writeFileSync(join(site.root, 'content/research/README.md'), 'Updated research text')
   await prepareDevelopment(site.root, false)
-  assert.match(site.html('private'), /Draft preview/)
-  assert.ok(existsSync(join(research, 'index.html')))
+  assert.match(site.html('published'), /Updated blog text/)
+  assert.equal(existsSync(join(site.output, 'private')), false)
+  assert.match(readFileSync(join(research, 'index.html'), 'utf8'), /Updated research text/)
+})
+
+test('development watcher rebuilds changed content without restarting', async t => {
+  const site = fixture(t)
+  unlinkSync(join(site.root, 'scripts'))
+  for (const dir of ['scripts', 'src']) {
+    cpSync(dir, join(site.root, dir), { recursive: true })
+  }
+  site.post('published', 'Original blog text')
+  const research = join(site.root, 'content/research')
+  mkdirSync(research, { recursive: true })
+  const note = join(research, 'note.md')
+  const output = join(site.root, 'build/research/note/index.html')
+  await prepareDevelopment(site.root, false)
+
+  async function waitFor(check: () => boolean, description: string) {
+    const deadline = Date.now() + 10000
+    while (!check()) {
+      assert.ok(Date.now() < deadline, description)
+      await delay(50)
+    }
+  }
+
+  const stop = watchContent(site.root)
+  try {
+    site.post('published', 'Updated blog text')
+    writeFileSync(note, 'New research note')
+    await waitFor(() => site.html('published').includes('Updated blog text'), 'Blog should reflect the edit')
+    await waitFor(() => existsSync(output) && readFileSync(output, 'utf8').includes('New research note'),
+      'Research should include the new note')
+    rmSync(note)
+    await waitFor(() => !existsSync(output), 'Research should remove the deleted note')
+    const homepage = () => readFileSync(join(site.root, 'build/index.html'), 'utf8')
+    const homeSource = join(site.root, 'src/features/home/page.tsx')
+    writeFileSync(homeSource, readFileSync(homeSource, 'utf8').replace('<h1>Sam Shiles</h1>', '<h1>Updated Home</h1>'))
+    await waitFor(() => homepage().includes('Updated Home'), 'Home should reflect the TSX edit')
+
+    const layout = join(site.root, 'src/components/layout/SiteLayout.tsx')
+    writeFileSync(layout, readFileSync(layout, 'utf8').replace('recodify.png', 'updated-logo.png'))
+    const hasUpdatedLayout = (file: string) =>
+      existsSync(file) && readFileSync(file, 'utf8').includes('updated-logo.png')
+    await waitFor(() => ['index.html', 'blog/index.html', 'research/index.html'].every(file =>
+      hasUpdatedLayout(join(site.root, 'build', file))), 'All static sections should reflect the layout edit')
+  } finally {
+    stop()
+  }
 })
 
 test('preview and production replace only blog files and exclude drafts before component loading', async t => {
