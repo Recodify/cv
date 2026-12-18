@@ -1,6 +1,7 @@
 import React from 'react'
 import { join } from 'node:path'
 import Home from '../src/features/home/page'
+import Contact from '../src/features/contact/page'
 import Projects from '../src/features/projects/page'
 import { renderPage, writePage } from './publishing'
 
@@ -18,7 +19,14 @@ export function buildSite(root: string) {
     path: '/projects',
     kind: 'index'
   })
+  const contact = renderPage(<Contact />, {
+    title: 'Contact',
+    description: 'Get in touch with Sam Shiles by email, LinkedIn or GitHub.',
+    path: '/contact',
+    kind: 'index'
+  })
   writePage(output, home.html)
+  writePage(join(output, 'contact'), contact.html)
   writePage(join(output, 'projects'), projects.html)
 }
 
