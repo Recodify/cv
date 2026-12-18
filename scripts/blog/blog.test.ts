@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildBlog } from './build'
+import { prepareDevelopment } from '../prepare-development'
 
 function fixture(t: TestContext) {
   const root = mkdtempSync(join(process.cwd(), '.blog-test-'))
@@ -24,6 +25,30 @@ function fixture(t: TestContext) {
     }
   }
 }
+
+test('development startup creates missing sections and preserves existing draft previews', async t => {
+  const site = fixture(t)
+  site.post('published')
+  site.post('private', 'Draft preview', 'draft: true')
+  await prepareDevelopment(site.root, false)
+  for (const path of ['', 'projects']) {
+    const page = readFileSync(join(site.root, 'build', path, 'index.html'), 'utf8')
+    assert.ok(page.includes('rel="canonical" href="https://recodify.co.uk/' + path + '"'))
+    assert.ok(page.includes('href="/' + path + '" target="_self" aria-current="page"'))
+    assert.match(page, /<main.*<h1>.*<\/h1>.*<\/main>/s)
+    assert.doesNotMatch(page, /<script|id="root"/)
+  }
+  assert.match(site.html(), /href="\/blog\/published"/)
+  assert.doesNotMatch(site.html(), /private/)
+  const research = join(site.root, 'build/research')
+  assert.ok(existsSync(join(research, 'index.html')))
+
+  await site.build(true)
+  rmSync(research, { recursive: true })
+  await prepareDevelopment(site.root, false)
+  assert.match(site.html('private'), /Draft preview/)
+  assert.ok(existsSync(join(research, 'index.html')))
+})
 
 test('preview and production replace only blog files and exclude drafts before component loading', async t => {
   const site = fixture(t)
@@ -61,7 +86,7 @@ test('subtitles appear in both layouts and multiline descriptions stay readable 
   assert.match(preview[0], /aria-labelledby="title-essay"/)
   assert.match(preview[1], /class="byline".*<h2 id="title-essay">Essay<\/h2>/s)
   assert.ok(preview[1].includes(subtitle))
-  assert.match(preview[1], /Read article →/)
+  assert.ok(preview[1].includes('Read article <span aria-hidden="true">→</span>'))
   assert.doesNotMatch(preview[1], /<a /)
   assert.ok(site.html('essay').includes(subtitle))
   assert.doesNotMatch(site.html('plain'), /class="subtitle"/)
@@ -75,9 +100,20 @@ test('article links default to new tabs while navigation and index links stay in
   await site.build()
   const html = site.html('links')
   assert.match(html, /<base target="_blank"/)
-  assert.match(html, /<nav><a href="\/blog" target="_self"/)
+  for (const page of [site.html(), html]) {
+    assert.match(page, /href="\/site\/site.css"/)
+    const nav = page.match(/<nav aria-label="Primary">(.*?)<\/nav>/s)
+    assert.ok(nav)
+    for (const path of ['/', '/cv', '/blog', '/projects', '/research']) {
+      assert.ok(nav[1].includes('href="' + path + '" target="_self"'))
+    }
+  }
+  assert.ok(site.html().includes('href="/blog" target="_self" aria-current="page"'))
+  assert.ok(html.includes('href="/blog" target="_self" aria-current="location"'))
+  assert.match(site.html(), /sam:~\$ cd blog.*<h1>Blog<\/h1>.*sam:blog\$ ls -la.*<article>/s)
   assert.match(html, /<footer><a href="\/blog" target="_self"/)
-  const body = html.split('</header>')[1].split('<footer>')[0]
+  assert.match(html, /<article><header><a class="back-link" href="\/blog" target="_self">.*Back to Blog<\/a>.*<h1>/s)
+  const body = html.split('<article>')[1].split('</header>')[1].split('<footer>')[0]
   for (const href of ['https://example.org', '/cv', '#section']) assert.ok(body.includes('href="' + href + '"'))
   assert.doesNotMatch(body, /target="_self"/)
   assert.doesNotMatch(site.html(), /<base |target="_blank"/)

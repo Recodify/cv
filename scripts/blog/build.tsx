@@ -1,6 +1,7 @@
 import React from 'react'
-import { copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { buildOptions, writePages } from '../publishing'
 import { article } from './article'
 import { ArticleLayout, Index, page } from './layout'
 import { readPost, Post } from './posts'
@@ -29,26 +30,12 @@ export async function buildBlog(root: string, drafts: boolean, ci: boolean) {
   pages.set('', page(<Index posts={posts} />).html)
 
   // Replace only the generated blog, after all articles have rendered successfully.
-  rmSync(output, { recursive: true, force: true })
-  for (const [slug, html] of pages) {
-    const directory = join(output, slug)
-    mkdirSync(directory, { recursive: true })
-    writeFileSync(join(directory, 'index.html'), html)
-  }
-  copyFileSync(join(__dirname, 'blog.css'), join(output, 'blog.css'))
-  copyFileSync(require.resolve('highlight.js/styles/github-dark.css'), join(output, 'highlight.css'))
-  if (diagrams) {
-    copyFileSync(require.resolve('mermaid/dist/mermaid.min.js'), join(output, 'mermaid.min.js'))
-    copyFileSync(join(__dirname, 'diagrams.js'), join(output, 'diagrams.js'))
-  }
+  writePages(output, pages, diagrams)
   return posts.length
 }
 
 if (require.main === module) {
-  const args = process.argv.slice(2)
-  if (args.some(arg => arg !== '--drafts')) throw Error('Usage: npm run blog:build -- [--drafts]')
-  const ci = process.env.CI === 'true' || process.env.CI === '1' || process.env.VERCEL === '1'
-  if (ci && args.includes('--drafts')) throw Error('Draft previews are local only')
-  buildBlog(process.cwd(), args.includes('--drafts'), ci)
+  const { drafts, ci } = buildOptions('blog')
+  buildBlog(process.cwd(), drafts, ci)
     .then(count => console.log('Generated build/blog with ' + count + ' articles'))
 }
