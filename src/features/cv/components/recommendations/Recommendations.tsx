@@ -1,22 +1,8 @@
 import { recommendations } from '../../data/recommendations';
-import { chrisImg, harveyImg, amandaImg, peterImg, hayleyImg, martinImg, richardImg, sabrinaImg, steveImg, mikeImg } from '@/features/cv/assets/assets';
 import { ImageMap } from '@/features/cv/types/recommendations';
 import Heading from '../heading/Heading';
 
-const imageMap: ImageMap = {
-    chris: chrisImg,
-    harvey: harveyImg,
-    amanda: amandaImg,
-    peter: peterImg,
-    hayley: hayleyImg,
-    martin: martinImg,
-    richard: richardImg,
-    sabrina: sabrinaImg,
-    steve: steveImg,
-    mike: mikeImg
-};
-
-export default function LinkedInRecommendations() {
+export default function LinkedInRecommendations({ images }: { images: ImageMap }) {
     const classNames = "pl-2 hover:bg-gray-50 print:break-inside-avoid pt-6 pb-2";
     return (
 
@@ -29,14 +15,9 @@ export default function LinkedInRecommendations() {
                             <div className="flex gap-3">
                                 <div className="w-12 h-12 rounded-full overflow-hidden">
                                     <img
-                                        src={imageMap[rec.image]}
+                                        src={images[rec.image]}
                                         alt={`${rec.author} profile`}
                                         className="w-full h-full object-cover"
-                                        onError={(e) => {
-                                            const target = e.target as HTMLImageElement;
-                                            target.src = `${process.env.PUBLIC_URL}/avatars/default-avatar.jpg`;
-                                            target.onerror = null; // Prevent infinite loop if default image also fails
-                                        }}
                                     />
                                 </div>
                                 <div>

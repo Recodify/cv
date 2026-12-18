@@ -102,8 +102,20 @@ test.each(['/', '/projects'])('%s marks its current link and features the same t
   ])
 })
 
-test('the CV retains its standalone layout', () => {
-  render(<CurriculumVitae />)
-  expect(screen.getByText('Download me!')).toBeInTheDocument()
-  expect(screen.queryByRole('navigation', { name: 'Primary' })).not.toBeInTheDocument()
+test('the CV shares primary navigation and links directly to each PDF', () => {
+  render(<SiteLayout path="/cv"><CurriculumVitae /></SiteLayout>)
+  const nav = within(screen.getByRole('navigation', { name: 'Primary' }))
+  expect(nav.getByRole('link', { name: 'CV', current: 'page' })).toHaveAttribute('href', '/cv')
+  expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+  const main = within(screen.getByRole('main'))
+  expect(main.getByRole('heading', { name: 'Sam Shiles', level: 1 })).toBeInTheDocument()
+  for (const [label, file] of [
+    ['Styled with recommendations PDF', 'sam-shiles_cv_full.pdf'],
+    ['Styled without recommendations PDF', 'sam-shiles_cv.pdf'],
+    ['Plain text (ATS-friendly) PDF', 'sam-shiles_cv_ats.pdf']
+  ]) {
+    const link = main.getByRole('link', { name: label })
+    expect(link).toHaveAttribute('href', '/cv/downloads/' + file)
+    expect(link).toHaveAttribute('download', file)
+  }
 })

@@ -33,7 +33,7 @@ test('development startup refreshes existing sections and excludes drafts', asyn
   site.post('published')
   site.post('private', 'Draft preview', 'draft: true')
   await prepareDevelopment(site.root, false)
-  for (const path of ['', 'projects']) {
+  for (const path of ['', 'cv', 'projects']) {
     const page = readFileSync(join(site.root, 'build', path, 'index.html'), 'utf8')
     assert.ok(page.includes('rel="canonical" href="https://recodify.co.uk/' + path + '"'))
     assert.ok(page.includes('href="/' + path + '" target="_self" aria-current="page"'))
@@ -63,7 +63,7 @@ test('development startup refreshes existing sections and excludes drafts', asyn
 test('development watcher rebuilds changed content without restarting', async t => {
   const site = fixture(t)
   unlinkSync(join(site.root, 'scripts'))
-  for (const dir of ['scripts', 'src']) {
+  for (const dir of ['scripts', 'src', 'tsconfig.json']) {
     cpSync(dir, join(site.root, dir), { recursive: true })
   }
   site.post('published', 'Original blog text')
@@ -99,7 +99,7 @@ test('development watcher rebuilds changed content without restarting', async t 
     writeFileSync(layout, readFileSync(layout, 'utf8').replace('recodify.png', 'updated-logo.png'))
     const hasUpdatedLayout = (file: string) =>
       existsSync(file) && readFileSync(file, 'utf8').includes('updated-logo.png')
-    await waitFor(() => ['index.html', 'blog/index.html', 'research/index.html'].every(file =>
+    await waitFor(() => ['index.html', 'blog/index.html', 'cv/index.html', 'research/index.html'].every(file =>
       hasUpdatedLayout(join(site.root, 'build', file))), 'All static sections should reflect the layout edit')
   } finally {
     stop()

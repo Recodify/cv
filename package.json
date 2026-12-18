@@ -21,9 +21,8 @@
   "scripts": {
     "tree": "tree -d -I node_modules",
     "host": "HOST=0.0.0.0 npm start",
-    "prestart": "tsx scripts/prepare-development.ts",
-    "start": "craco start",
-    "build": "craco build && npm run site:build && npm run blog:build && npm run research:build",
+    "start": "tsx scripts/start.ts",
+    "build": "tsx scripts/build.ts",
     "site:build": "tsx scripts/site.tsx",
     "blog:build": "tsx scripts/blog/build.tsx",
     "research:build": "tsx scripts/research/build.tsx",
@@ -31,7 +30,8 @@
     "preview": "node scripts/blog/preview.mjs",
     "test:blog": "tsx --test scripts/blog/blog.test.ts",
     "test": "craco test",
-    "eject": "react-scripts eject"
+    "cv:pdf": "tsx scripts/cv/pdf.ts",
+    "test:cv": "tsx --test scripts/cv/cv.test.ts"
   },
   "eslintConfig": {
     "extends": [
