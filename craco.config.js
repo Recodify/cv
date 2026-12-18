@@ -8,6 +8,10 @@ module.exports = {
             { directory: path.resolve(__dirname, 'build'), serveIndex: false }
         ];
         config.historyApiFallback = false;
+        config.onListening = ({ server }) => {
+            const { watchContent } = require('./scripts/watch-content.cjs');
+            server.once('close', watchContent(__dirname));
+        };
         return config;
     },
     jest: {

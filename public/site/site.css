@@ -42,7 +42,13 @@ body.published { margin: 0 }
 .site a { color: inherit; text-decoration: none; text-underline-offset: .2em }
 .site a:hover { color: var(--accent) }
 .site :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
-.site-frame { max-width: 1344px; margin: auto; padding: 0 var(--gutter) var(--gutter) }
+.site-frame {
+  --header-padding: 8px;
+  --link-height: 44px;
+  max-width: 1344px;
+  margin: auto;
+  padding: 0 var(--gutter) var(--gutter);
+}
 .site-header, .site-footer, .site-header nav, .site-footer div, .site .actions {
   display: flex;
   flex-wrap: wrap;
@@ -55,12 +61,32 @@ body.published { margin: 0 }
   font: .875rem/1.4 var(--mono);
   color: var(--muted);
 }
-.site-header { padding: 16px 0; border-bottom: var(--line) }
-.site-header a, .site-footer a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px }
+.site-header {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--header-padding) var(--gutter);
+  background: var(--background);
+  border-bottom: var(--line);
+}
+.site-header a, .site-footer a { display: inline-flex; align-items: center; min-height: var(--link-height); gap: 8px }
 .site-header .brand { gap: 12px; font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em }
-.site-header .brand, .site-header nav :where(a:last-child), .site-footer > a { color: var(--text) }
+.site-header .brand, .site-footer > a { color: var(--text) }
 .site-header .brand img { width: 34px; height: auto }
 .site-header nav a[aria-current] { color: #fff; box-shadow: inset 0 -2px var(--accent) }
+@media (width < 56em) {
+  .site-frame { --header-padding: 4px }
+  .site-header { gap: 4px 8px }
+  .site-header .brand { min-width: 44px; justify-content: center }
+  .site-header .brand[aria-current] { box-shadow: inset 0 -2px var(--accent) }
+  .site-header span, .site-header nav a[href="/"] { display: none }
+  .site-header nav { flex: 1; justify-content: space-between; column-gap: 8px }
+  .site-header nav a { min-width: 36px; justify-content: center; white-space: nowrap }
+}
+@media screen and (min-width: 22em) and (min-height: 40em) {
+  .site-header { position: sticky; top: 0; z-index: 1 }
+  .site-frame :is([id], :focus) {
+    scroll-margin-top: calc(var(--link-height) + 2 * var(--header-padding) + 1px + .75rem);
+  }
+}
 .site-footer { margin-top: var(--section-gap); padding-top: 24px; border-top: var(--line) }
 .site-footer > a { font-size: 1.125rem; font-weight: 600 }
 .site .panel, .site .preview { background: var(--panel); border: var(--line); border-radius: 4px }
@@ -84,7 +110,7 @@ body.published { margin: 0 }
 .site-header nav span, .site .prompt { color: var(--accent) }
 .site .prompt { margin-bottom: 16px; font: .875rem/1.5 var(--mono) }
 
-/* Homepage */
+/* Homepage and contact */
 .site .query code span, .site .card h2 span { color: var(--accent) }
 .site .intro { padding: clamp(32px, 6vw, 64px) 0 40px }
 .site .intro-columns { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between }
@@ -139,10 +165,35 @@ body.published { margin: 0 }
   .site .intro h1 { font-size: clamp(2.5rem, 15vw, 3.5rem) }
 }
 @media (max-width: 600px) {
-  .site-header nav, .site-footer div { column-gap: 16px }
+  .site-footer div { column-gap: 16px }
   .site .card p { min-height: 0 }
   .site .card dl div { grid-template-columns: 1fr; padding: 12px 0 }
 }
+
+/* Contact */
+.contact-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px }
+.site .contact-heading h1 { margin: 0 }
+.contact-heading p { flex: 0 1 460px; font-size: 1.1875rem; line-height: 1.6; color: var(--muted) }
+.contact .query code { font-size: clamp(.8125rem, 1.7vw, 1.1875rem); line-height: 1.8; color: var(--text) }
+.contact .results-label { gap: 16px; margin-top: 32px }
+.contact .cards { display: flex; flex-wrap: wrap }
+.contact .card { flex: 1 1 360px; min-width: 0 }
+.contact .card header { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px }
+.contact .card h2 { min-height: 0; font-size: clamp(1.625rem, 8vw, 2.25rem) }
+.contact .card header svg { flex: none; width: 44px; height: 44px; padding: 10px; border: var(--line); border-radius: 4px }
+.contact .card p { color: var(--muted) }
+.contact .card dl { border-bottom: var(--line) }
+.contact .card dl div { grid-template-columns: 1fr; min-height: 68px; line-height: 1.3 }
+.contact .card dt { font-size: .75rem; font-weight: 400; letter-spacing: .08em; color: var(--muted) }
+.contact .card dd { color: var(--text) }
+.contact .card code { font-size: .9375rem }
+.contact .actions { margin-top: auto }
+.contact .actions a { padding-inline: 20px }
+.contact .primary:hover { background: #ffc24d; border-color: #ffc24d }
+.contact button[hidden] { display: none }
+.contact button.secondary { background: transparent; cursor: pointer }
+.contact button.secondary:hover { background: var(--accent); border-color: var(--accent) }
+.contact [role="status"]:not(:empty) { margin-top: 12px; font-size: .9375rem }
 
 /* Listings and long-form reading */
 .site .index, .site .reading { max-width: 52rem; margin: var(--section-gap) auto; font-size: 1.125rem; line-height: 1.7 }
@@ -170,6 +221,8 @@ body.published { margin: 0 }
 .reading p { margin-bottom: 1.2em }
 .reading a { color: var(--accent); text-decoration: underline }
 .reading a:hover { text-decoration-thickness: .15em }
+.reading .breadcrumbs { line-height: 2; color: var(--muted) }
+.reading .breadcrumbs [aria-current] { color: var(--text) }
 .reading .back-link {
   display: inline-flex;
   align-items: center;

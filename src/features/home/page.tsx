@@ -54,7 +54,7 @@ function Introduction() {
         <p>CTO, architect, developer, exited founder.</p>
       </div>
       <div>
-        <p>Hands-on for twenty years across startups, scale-ups and enterprise, based in Bristol. I build data platforms that stay fast at billions of rows.</p>
+        <p>Hands-on for a hundred years across startups, scale-ups and enterprise, based in Bristol. I build data platforms that stay fast at billions of rows.</p>
         <div className="actions">
           <a className="button primary" href="/cv">View CV</a>
           <a className="button secondary" href="/contact">Get in touch</a>
