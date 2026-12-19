@@ -1,3 +1,4 @@
+import { sectionLabels } from '../../sectionLabels';
 import { recommendations } from '../../data/recommendations';
 import { ImageMap } from '@/features/cv/types/recommendations';
 import Heading from '../heading/Heading';
@@ -7,7 +8,7 @@ export default function LinkedInRecommendations({ images }: { images: ImageMap }
     return (
 
         <div id="recommendations" className="recommandations print:break-margin max-w-2xl gap-y-2 bg-white print-version-styled-no-recommendations:hidden">
-            <Heading title="RECOMMENDATIONS"></Heading>
+            <Heading title={sectionLabels.recommendations}></Heading>
             <div className="divide-y divide-gray-200  ">
                 {recommendations.map((rec) => (
                     <div key={rec.id} className={rec.printPageTop ? classNames + " .printPageTop .print:break-margin" : classNames}>

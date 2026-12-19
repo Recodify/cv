@@ -48,6 +48,12 @@ test('the static CV serves three current PDF downloads', async t => {
   await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
   writeFileSync(pdf, bytes)
 
+  const font = join(root, 'public/site/jetbrains-mono.woff2')
+  const fontBytes = readFileSync(font)
+  writeFileSync(font, Buffer.concat([fontBytes, Buffer.from('altered')]))
+  await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
+  writeFileSync(font, fontBytes)
+
   const stylesheet = join(root, 'src/features/cv/styles/cv.css')
   writeFileSync(stylesheet, readFileSync(stylesheet, 'utf8') + '\n@media print { .me { letter-spacing: 1px } }\n')
   await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)

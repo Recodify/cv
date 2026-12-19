@@ -3,9 +3,7 @@ import { recentRoles, previousRoles } from '../../data/roles';
 import AboutMe from '../aboutme/AboutMe';
 import Profile from '../profile/Profile';
 
-function toTitleCase(str: string) {
-    return str.replace(/\b\w/g, char => char.toUpperCase());
-}
+import { sectionLabels } from '../../sectionLabels';
 
 export default function PlainTextCV() {
     return (
@@ -22,7 +20,7 @@ export default function PlainTextCV() {
 
             {/* Experience */}
             <section className="space-y-6">
-                <h2 className="text-xl font-bold underline">Experience</h2>
+                <h2 className="text-xl font-bold underline">{sectionLabels.experience}</h2>
                 {recentRoles.map(role => (
                     <article
                         key={role.id}
@@ -61,7 +59,7 @@ export default function PlainTextCV() {
                     key={group.category}
                     className={`space-y-2 ${group.subGroups ? '' : 'print:break-inside-avoid'}`}
                 >
-                    <h2 className="text-lg font-bold underline">{toTitleCase(group.title)}</h2>
+                    <h2 className="text-lg font-bold underline">{group.title}</h2>
                     {group.subGroups ? (
                         <div className="space-y-2">
                             {group.subGroups.map(subGroup => (
@@ -69,7 +67,7 @@ export default function PlainTextCV() {
                                     key={`${group.category}-${subGroup.title}`}
                                     className="space-y-2 print:break-inside-avoid"
                                 >
-                                    <h3 className="font-semibold">{toTitleCase(subGroup.title)}</h3>
+                                    <h3 className="font-semibold">{subGroup.title}</h3>
                                     <p>{subGroup.skills.map(skill => skill.name).join(', ')}</p>
                                 </div>
                             ))}
@@ -82,12 +80,15 @@ export default function PlainTextCV() {
 
             {/* Previous Experience */}
             <section>
-                <h2 className="text-xl font-bold py-4 underline">Previous Experience</h2>
+                <h2 className="text-xl font-bold py-4 underline">{sectionLabels.previous}</h2>
                 <div className="space-y-2">
                     {previousRoles.map(role => (
                         <div key={`previous-${role.id}`}>
                             <h3 className="font-semibold">{role.title} | {role.company}</h3>
-                            <p className="text-sm">{role.period.start} - {role.period.end}</p>
+                            <p className="text-sm">
+                                {role.period.start} - {role.period.end}
+                                {role.technologies?.length ? ` · Technologies: ${role.technologies.join(', ')}` : null}
+                            </p>
                         </div>
                     ))}
                 </div>

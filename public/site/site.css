@@ -273,10 +273,10 @@ body.published { margin: 0 }
 /* CV */
 .cv-page .intro { padding-bottom: 28px }
 .site .cv-page h1 { word-spacing: -.08em }
-.cv-title { color: var(--text-secondary); font: 600 clamp(.9375rem, 2vw, 1.25rem)/1.6 var(--mono) }
+.cv-title { color: var(--accent); font: 600 clamp(.9375rem, 2vw, 1.25rem)/1.6 var(--mono) }
 .cv-page h2 { font-size: clamp(1.375rem, 3vw, 2rem) }
 
-.cv-contacts, .cv-downloads ul, .cv-skill-list {
+.cv-contacts, .cv-downloads ul, .cv-tags {
   display: flex;
   flex-wrap: wrap;
   list-style: none;
@@ -296,21 +296,23 @@ body.published { margin: 0 }
   margin-top: var(--section-gap);
 }
 .cv-content > section + section, .cv-recommendations { margin-top: var(--section-gap) }
-.cv-summary p, .cv-role > p, .cv-role ul, .cv-role header p { margin-top: .75rem }
+.cv-summary p, .cv-role > p, .cv-role .cv-achievements, .cv-role header p { margin-top: .75rem }
 .cv-summary p, .cv-role > p, .cv-role li { max-width: 75ch }
 .cv-role { padding: 20px 0; border-bottom: var(--line) }
 .cv-role h3 { font-size: 1.0625rem }
-.cv-role ul { margin-bottom: 0; padding-left: 1.3em }
-.cv-role li + li { margin-top: .4em }
+.cv-achievements { margin-bottom: 0; padding-left: 1.3em }
+.cv-achievements li + li { margin-top: .4em }
+.cv-achievements strong { font-weight: 600 }
 .cv-company { display: inline-block; color: var(--accent); font-weight: 600 }
+.cv-company-separator { color: var(--text-metadata) }
 .cv-company a { text-decoration: underline }
 .cv-meta { color: var(--text-metadata); font: .8125rem/1.6 var(--mono) }
 
 .cv-skill-group { margin-top: 12px; padding: var(--inset) }
 .cv-skill-group h3 { font-size: 1rem }
 .cv-skill-group h4 { margin-top: 12px; color: var(--text-secondary); font-size: .875rem }
-.cv-skill-list { gap: 4px 8px; margin: 8px 0 0; color: var(--text-description); font-size: .9375rem }
-.cv-skill-list li { padding: 2px 6px; border: var(--line); border-radius: 3px }
+.cv-tags { gap: 4px 8px; margin: 8px 0 0; color: var(--text-description); font-size: .9375rem }
+.cv-tags li { padding: 2px 6px; border: var(--line); border-radius: 3px }
 .cv-quotes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));

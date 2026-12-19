@@ -1,5 +1,6 @@
 import React from 'react'
 import { Download } from 'lucide-react'
+import AchievementText from './components/experience/AchievementText'
 import { recommendationImages } from './assets/assets'
 import { connection } from './data/connections'
 import { downloads, downloadPath } from './data/downloads'
@@ -7,6 +8,7 @@ import { profile } from './data/profile'
 import { recommendations } from './data/recommendations'
 import { previousRoles, recentRoles } from './data/roles'
 import { skills } from './data/skills'
+import { sectionLabels } from './sectionLabels'
 import type { ExperienceRole } from './types/experience'
 import type { Skill } from './types/skills'
 
@@ -21,22 +23,23 @@ function Role({ role }: { role: ExperienceRole }) {
   return <article className="cv-role">
     <header>
       <h3>{role.title} <span className="cv-company">
+        <span className="cv-company-separator" aria-hidden="true">| </span>
         {role.website ? <a href={'https://' + role.website}>{role.company}</a> : role.company}
       </span></h3>
       <p className="cv-meta">{role.period.start} – {role.period.end}</p>
     </header>
+    {role.technologies?.length ? <ul className="cv-tags" aria-label="Technologies">
+      {role.technologies.map(name => <li key={name}>{name}</li>)}
+    </ul> : null}
     {role.introduction && <p>{role.introduction}</p>}
-    {achievements && achievements.length > 0 && <ul>
-      {achievements.map(({ id, text }) => <li key={id}>{text.split(/(\{\{.*?\}\})/).map((part, index) =>
-        index % 2 ? <strong key={index}>{part.slice(2, -2)}</strong> : part
-      )}</li>)}
+    {achievements && achievements.length > 0 && <ul className="cv-achievements">
+      {achievements.map(({ id, text }) => <li key={id}><AchievementText text={text} /></li>)}
     </ul>}
-    {role.technologies && role.technologies.length > 0 && <p className="cv-meta">{role.technologies.join(' · ')}</p>}
   </article>
 }
 
 function SkillList({ items }: { items: Skill[] }) {
-  return <ul className="cv-skill-list">{items.map(({ name }) => <li key={name}>{name}</li>)}</ul>
+  return <ul className="cv-tags">{items.map(({ name }) => <li key={name}>{name}</li>)}</ul>
 }
 
 export default function CurriculumVitae() {
@@ -63,20 +66,20 @@ export default function CurriculumVitae() {
     <div className="cv-columns">
       <div className="cv-content">
         <section className="cv-summary" aria-labelledby="cv-about">
-          <h2 id="cv-about">About me</h2>
+          <h2 id="cv-about">{sectionLabels.about}</h2>
           {profile.summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </section>
         <section aria-labelledby="cv-experience">
-          <h2 id="cv-experience">Experience</h2>
+          <h2 id="cv-experience">{sectionLabels.experience}</h2>
           {recentRoles.map(role => <Role key={role.id} role={role} />)}
         </section>
         <section aria-labelledby="cv-previous">
-          <h2 id="cv-previous">Previous experience</h2>
+          <h2 id="cv-previous">{sectionLabels.previous}</h2>
           {previousRoles.map(role => <Role key={role.id} role={role} />)}
         </section>
       </div>
       <aside className="cv-skills" aria-labelledby="cv-skills">
-        <h2 id="cv-skills">Skills</h2>
+        <h2 id="cv-skills">{sectionLabels.skills}</h2>
         {skills.map(group => <section className="panel cv-skill-group" key={group.category}>
           <h3>{group.title}</h3>
           {group.skills && <SkillList items={group.skills} />}
@@ -89,7 +92,7 @@ export default function CurriculumVitae() {
     </div>
 
     <section className="cv-recommendations" aria-labelledby="cv-recommendations">
-      <h2 id="cv-recommendations">Recommendations</h2>
+      <h2 id="cv-recommendations">{sectionLabels.recommendations}</h2>
       <div className="cv-quotes">
         {recommendations.map(rec => <figure className="panel" key={rec.id}>
           <figcaption>

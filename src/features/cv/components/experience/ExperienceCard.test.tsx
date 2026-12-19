@@ -38,4 +38,16 @@ test('renders a complete role with its link, technologies and achievements', () 
     expect(screen.getByText('Improved query performance')).toBeInTheDocument();
     expect(screen.getByText('Improved query performance').closest('li')).toHaveClass('print-page-top');
     expect(screen.getByText(/across high-volume workloads/)).toBeInTheDocument();
+
+    const fields = [
+        screen.getByRole('heading', { name: role.title }),
+        screen.getByText('Dec 2025 - Aug 2026'),
+        screen.getByText('ClickHouse'),
+        screen.getByText(role.introduction!),
+        screen.getByText('Improved query performance')
+    ];
+    fields.slice(1).forEach((field, i) => {
+        expect(fields[i].compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+    expect(fields[4].tagName).toBe('STRONG');
 });
