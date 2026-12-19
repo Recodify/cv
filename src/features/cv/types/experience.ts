@@ -10,6 +10,7 @@ export interface ExperienceRole {
   title: string;
   company: string;
   website?: string;
+  industry?: string;
   period: {
     start: string;
     end: string;

@@ -23,7 +23,9 @@ import {
   ChevronLast,
   Zap,
   Lightbulb,
-  Heart
+  Heart,
+  CarFront,
+  Wrench
 } from "lucide-react";
 
 import { FiDollarSign } from "react-icons/fi";
@@ -32,7 +34,6 @@ import { RiRemoteControlLine, RiUserVoiceLine } from "react-icons/ri";
 import { RxExit } from "react-icons/rx";
 import { IoPricetagOutline, IoPricetagsOutline } from "react-icons/io5";
 import { SiDocker, SiWindows, SiMlflow } from 'react-icons/si';
-import { FaHouse } from "react-icons/fa6";
 import { TbCloudDollar } from "react-icons/tb";
 
 export const skills: SkillGroup[] = [
@@ -45,13 +46,13 @@ export const skills: SkillGroup[] = [
         title: 'Code',
         skills: [
           { name: 'TypeScript', icon: <Code2 /> },
-          { name: 'Javascript', icon: <Code2 /> },
+          { name: 'JavaScript', icon: <Code2 /> },
           { name: 'C# / .NET', icon: <Code2 /> },
           { name: 'Python', icon: <Code2 /> },
           { name: 'Go', icon: <Code2 /> },
           { name: 'SQL', icon: <Code /> },
           { name: 'Bash', icon: <ChevronLast /> },
-          { name: 'Powershell', icon: <ChevronLast /> },
+          { name: 'PowerShell', icon: <ChevronLast /> },
         ]
       },
       {
@@ -86,7 +87,7 @@ export const skills: SkillGroup[] = [
         title: 'Messaging',
         skills: [
           { name: 'Kafka', icon: <MessageSquare /> },
-          { name: 'RedPanda', icon: <MessageSquare /> },
+          { name: 'Redpanda', icon: <MessageSquare /> },
           { name: 'RabbitMQ', icon: <MessageSquare /> },
           { name: 'MQTT', icon: <MessageSquare /> },
         ]
@@ -100,7 +101,7 @@ export const skills: SkillGroup[] = [
           { name: 'Docker', icon: <SiDocker size={24} /> },
           { name: 'Serverless', icon: <Cloud /> },
           { name: 'Terraform', icon: <Cloudy /> },
-          { name: 'Cloudformation', icon: <Cloudy /> },
+          { name: 'CloudFormation', icon: <Cloudy /> },
         ]
       },
       {
@@ -139,11 +140,12 @@ export const skills: SkillGroup[] = [
       { name: 'Insurance', icon: <Shield /> },
       { name: 'Public Sector', icon: <Building /> },
       { name: 'Proptech', icon: <FaLaptopHouse size={24} /> },
-      { name: 'Housing', icon: <FaHouse size={24} /> },
       { name: 'IoT', icon: <RiRemoteControlLine size={24} /> },
       { name: 'Marketing', icon: <Target /> },
       { name: 'Loyalty', icon: <Heart /> },
       { name: 'SaaS', icon: <Cloud /> },
+      { name: 'Automotive', icon: <CarFront /> },
+      { name: 'Developer Tools', icon: <Wrench /> },
 
     ]
   },
