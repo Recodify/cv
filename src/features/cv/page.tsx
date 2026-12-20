@@ -93,11 +93,13 @@ export default function CurriculumVitae() {
       </section>
       <div className="cv-sidebar">
         <CapabilityPanels />
-        <section className="cv-downloads" aria-labelledby="cv-downloads">
-          <h2 id="cv-downloads">Download CV</h2>
-          <DownloadList sidebar />
-        </section>
-        <SkillsInventory id="cv-skills" />
+        <div className="cv-sidebar-rest">
+          <section className="cv-downloads" aria-labelledby="cv-downloads">
+            <h2 id="cv-downloads">Download CV</h2>
+            <DownloadList sidebar />
+          </section>
+          <SkillsInventory id="cv-skills" />
+        </div>
       </div>
       <Feature kind="research" />
       <section className="cv-previous" aria-labelledby="cv-previous">

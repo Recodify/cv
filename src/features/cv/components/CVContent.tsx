@@ -1,5 +1,4 @@
 import React from 'react'
-import { ArrowRight } from 'lucide-react'
 import { cvSite, featuredProject, profile, research } from '../data/profile'
 import { capabilityGroups, skills } from '../data/skills'
 import { sectionLabels } from '../sectionLabels'
@@ -30,11 +29,11 @@ export function Feature({ kind, print = false }: { kind: 'project' | 'research',
       {kind === 'project' && <span className="cv-meta">{featuredProject.label}</span>}
     </header>
     <p>{feature.description}</p>
-    <a href={print ? cvSite + feature.href : feature.href}>
-      {feature.action}{print
-        ? <span className="cv-meta">{' @ ' + new URL(cvSite).host + feature.href}</span>
-        : <ArrowRight size={15} aria-hidden="true" />}
-    </a>
+    {print
+      ? <a href={cvSite + feature.href}>
+          {feature.action}<span className="cv-meta">{' @ ' + new URL(cvSite).host + feature.href}</span>
+        </a>
+      : <p className="cv-feature-link"><a href={feature.href}>{feature.action}</a><span aria-hidden="true"> →</span></p>}
   </section>
 }
 

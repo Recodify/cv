@@ -113,6 +113,11 @@ disclosure.addEventListener('keydown', event => {
     disclosure.open = false
     disclosure.querySelector('summary').focus()
   }
+  if (event.key === 'Tab') {
+    setTimeout(() => {
+      if (disclosure.open && !disclosure.contains(document.activeElement)) disclosure.open = false
+    }, 0)
+  }
 })
 document.addEventListener('click', event => {
   if (disclosure.open && !disclosure.closest('.cv-split').contains(event.target)) disclosure.open = false
