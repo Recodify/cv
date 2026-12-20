@@ -1,139 +1,120 @@
 import React from 'react'
-import { Download } from 'lucide-react'
-import AchievementText from './components/experience/AchievementText'
-import { recommendationImages } from './assets/assets'
+import { ChevronDown, Download } from 'lucide-react'
+import { CapabilityPanels, Feature, RecommendationCard, SkillsInventory, Summary } from './components/CVContent'
+import ExperienceCard from './components/experience/ExperienceCard'
 import { connection } from './data/connections'
 import { downloads, downloadPath } from './data/downloads'
 import { profile } from './data/profile'
 import { recommendations } from './data/recommendations'
 import { previousRoles, recentRoles } from './data/roles'
-import { skills } from './data/skills'
 import { sectionLabels } from './sectionLabels'
-import type { ExperienceRole } from './types/experience'
-import type { Skill } from './types/skills'
 
-const contactLabels: Partial<Record<(typeof connection)[number]['type'], string>> = {
+const socialLabels: Partial<Record<(typeof connection)[number]['type'], string>> = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
   stackoverflow: 'Stack Overflow'
 }
 
-function Role({ role }: { role: ExperienceRole }) {
-  const achievements = role.achievements?.filter(achievement => !achievement.hidden)
-  return <article className="cv-role">
-    <header>
-      <h3><span>{role.title}</span> <span className="cv-company">
-        <span className="cv-company-separator" aria-hidden="true">| </span>
-        {role.website ? <a href={'https://' + role.website}>{role.company}</a> : role.company}
-      </span></h3>
-      <p className="cv-meta">{role.period.start} – {role.period.end}</p>
-    </header>
-    {(role.industry || role.technologies?.length) ? <dl className="cv-role-details">
-      {role.industry && <>
-        <dt className="cv-role-industry">Industry</dt>
-        <dd className="cv-role-industry">{role.industry}</dd>
-      </>}
-      {role.technologies?.length ? <>
-        <dt>Stack</dt>
-        <dd><ul className="cv-tags" aria-label="Technologies">
-          {role.technologies.map(name => <li key={name}>{name}</li>)}
-        </ul></dd>
-      </> : null}
-    </dl> : null}
-    {role.introduction && <p>{role.introduction}</p>}
-    {achievements && achievements.length > 0 && <ul className="cv-achievements">
-      {achievements.map(({ id, text }) => <li key={id}><AchievementText text={text} /></li>)}
-    </ul>}
-  </article>
+const [location, phone, email, ...socialProfiles] = connection
+const contactGroups = [[location], [phone, email], socialProfiles]
+
+const sectionLinks = [
+  ['cv-about', 'About'],
+  ['cv-experience', 'Experience'],
+  ['cv-skills', 'Skills'],
+  ['cv-previous', 'Previous'],
+  ['cv-recommendations', 'Recommendations']
+] as const
+
+function DownloadList({ sidebar = false }: { sidebar?: boolean }) {
+  return <ul>{downloads.map(({ file, label }) => <li key={file}>
+    <a href={downloadPath + file} download={file}>
+      {sidebar && <Download size={16} aria-hidden="true" />}
+      <span>{label}</span>
+      {sidebar ? <span className="cv-meta">PDF</span> : <Download size={16} aria-hidden="true" />}
+    </a>
+  </li>)}</ul>
 }
 
-function SkillList({ items }: { items: Skill[] }) {
-  return <ul className="cv-tags">{items.map(({ name }) => <li key={name}>{name}</li>)}</ul>
-}
-
-function ProfileHeader() {
-  return <div className="cv-hero">
-    <header className="intro">
-      <h1>{profile.name}</h1>
-      <p className="cv-title">{profile.title}</p>
-      <ul className="cv-contacts">
-        {connection.map(({ type, text, href, icon }) => <li key={type}>
-          <span className="cv-contact-icon" aria-hidden="true">{icon}</span>
-          {href ? <a href={href}>{contactLabels[type] ?? text}</a> : text}
-        </li>)}
-      </ul>
-    </header>
-    <section className="panel cv-downloads" aria-labelledby="cv-downloads">
-      <h2 id="cv-downloads">Download CV</h2>
-      <ul>
-        {downloads.map(({ file, label }) => <li key={file}>
-          <a className="button secondary" href={downloadPath + file} download={file}>
-            <Download size={18} strokeWidth={1.75} aria-hidden="true" />
-            <span>{label}</span> <span className="cv-format">PDF</span>
-          </a>
-        </li>)}
-      </ul>
-    </section>
+function SplitDownload() {
+  const primary = downloads[0]
+  return <div className="cv-split">
+    <a className="cv-download-primary" href={downloadPath + primary.file} download={primary.file}>
+      <Download size={18} aria-hidden="true" />
+      <span><strong>Download CV</strong><small>{primary.label}</small></span>
+    </a>
+    <details className="cv-download-disclosure">
+      <summary aria-label="CV download options"><ChevronDown size={20} aria-hidden="true" /></summary>
+      <DownloadList />
+    </details>
   </div>
 }
 
-function Recommendations() {
-  return <section className="cv-recommendations" aria-labelledby="cv-recommendations">
-    <h2 id="cv-recommendations">{sectionLabels.recommendations}</h2>
-    <div className="cv-quotes">
-      {recommendations.map(rec => <figure className="panel" key={rec.id}>
-        <figcaption>
-          <img src={recommendationImages[rec.image]} alt="" width="48" height="48" loading="lazy" />
-          <span className="cv-initials" aria-hidden="true">
-            {rec.author.split(' ').slice(0, 2).map(name => name[0]).join('')}
-          </span>
-          <div><strong>{rec.author}</strong><p className="cv-quote-position">{rec.position}</p></div>
-        </figcaption>
-        <blockquote>{rec.content}</blockquote>
-        <p className="cv-quote-meta">
-          <span className="cv-meta">{rec.date}</span><span>{rec.relationship}</span>
-        </p>
-      </figure>)}
+function ProfileHeader() {
+  return <header className="cv-hero">
+    <h1>{profile.name}</h1>
+    <p className="cv-title">{profile.title}</p>
+    <div className="cv-hero-row">
+      <div className="cv-contacts" role="group" aria-label="Contact details">
+        {contactGroups.map(group => <ul key={group[0].type}>
+          {group.map(({ type, text, href, icon }) => <li key={type} className={'cv-contact-' + type}>
+            <span className="cv-contact-icon" aria-hidden="true">{icon}</span>
+            {type === 'email' || type === 'phone' ? <>
+              <a className="cv-contact-link" href={href}>{text}</a>
+              <span className="cv-contact-copy" data-copy-contact={type}>{text}</span>
+              <span className="cv-copy-status" role="status" />
+            </> : href
+              ? <a href={href} target="_blank" rel="noopener noreferrer">{socialLabels[type] ?? text}</a>
+              : text}
+          </li>)}
+        </ul>)}
+      </div>
+      <SplitDownload />
     </div>
-  </section>
+  </header>
 }
 
 export default function CurriculumVitae() {
   return <main className="cv-page">
+    <nav className="cv-section-nav" aria-label="On this page">
+      {sectionLinks.map(([id, label]) => <a key={id} href={'#' + id}
+        aria-current={id === 'cv-about' ? 'location' : undefined}>{label}</a>)}
+    </nav>
     <ProfileHeader />
 
-    <div className="cv-columns">
-      <div className="cv-content">
-        <section className="cv-summary" aria-labelledby="cv-about">
-          <h2 id="cv-about">About me</h2>
-          {profile.summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        </section>
-        <section className="cv-experience" aria-labelledby="cv-experience">
-          <h2 id="cv-experience">{sectionLabels.experience}</h2>
-          {recentRoles.map(role => <Role key={role.id} role={role} />)}
-        </section>
-        <section className="cv-previous" aria-labelledby="cv-previous">
-          <h2 id="cv-previous">Previous experience</h2>
-          <div className="cv-previous-roles">
-            {previousRoles.map(role => <Role key={role.id} role={role} />)}
-          </div>
-        </section>
+    <div className="cv-grid">
+      <div className="cv-about">
+        <Summary id="cv-about" />
+        <Feature kind="project" />
       </div>
-      <aside className="cv-skills" aria-labelledby="cv-skills">
-        <h2 id="cv-skills">{sectionLabels.skills}</h2>
-        {skills.map(group => <section className="panel cv-skill-group" key={group.category}>
-          <h3>{group.title}</h3>
-          <div className="cv-skill-content">
-            {group.skills && <SkillList items={group.skills} />}
-            {group.subGroups?.map(subgroup => <div className="cv-skill-subgroup" key={subgroup.title}>
-              <h4>{subgroup.title}</h4>
-              <SkillList items={subgroup.skills} />
-            </div>)}
-          </div>
-        </section>)}
-      </aside>
+      <section className="cv-experience" aria-labelledby="cv-experience">
+        <h2 id="cv-experience">{sectionLabels.experience}</h2>
+        {recentRoles.map(role => <ExperienceCard key={role.id} role={role} />)}
+      </section>
+      <div className="cv-sidebar">
+        <CapabilityPanels />
+        <div className="cv-sidebar-rest">
+          <section className="cv-downloads" aria-labelledby="cv-downloads">
+            <h2 id="cv-downloads">Download CV</h2>
+            <DownloadList sidebar />
+          </section>
+          <SkillsInventory id="cv-skills" />
+        </div>
+      </div>
+      <Feature kind="research" />
+      <section className="cv-previous" aria-labelledby="cv-previous">
+        <h2 id="cv-previous">{sectionLabels.previous}</h2>
+        <div className="cv-previous-roles">
+          {previousRoles.map(role => <ExperienceCard key={role.id} role={role} compact />)}
+        </div>
+      </section>
+      <section className="cv-recommendations" aria-labelledby="cv-recommendations">
+        <h2 id="cv-recommendations">{sectionLabels.recommendations}</h2>
+        <div className="cv-quotes">
+          {recommendations.map(recommendation => <RecommendationCard key={recommendation.id} recommendation={recommendation} />)}
+        </div>
+      </section>
     </div>
-
-    <Recommendations />
+    <script defer src="/site/cv.js" />
   </main>
 }

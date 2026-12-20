@@ -50,7 +50,7 @@ function Introduction() {
     <ShellPrompt>whoami</ShellPrompt>
     <div className="intro-columns">
       <div>
-        <h1>Sam Shiles</h1>
+        <h1>recodify</h1>
         <p>CTO, architect, developer, exited founder.</p>
       </div>
       <div>

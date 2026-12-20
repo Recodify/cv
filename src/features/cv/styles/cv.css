@@ -1,389 +1,132 @@
-/* Base Styles */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@page styled { size: A4; margin: 0 }
+@page ats { size: A4; margin: 16mm 18mm }
 
-/* Base theme variables */
-:root {
-  --primary: #475569; /* slate-600 */
-  --secondary: #e5e7eb; /* grey-300 */
-  --tertiary: #9ca3af; /* slate-500 */
-  --accent: #ffb224;
-  --accent-on-white: #805000;
-  --highlight: #ffffff; /* white */
+* { box-sizing: border-box }
+body { margin: 0; background: #fff; color: #11151b; font: 12.667px/1.5 'IBM Plex Sans', sans-serif }
+h1, h2, h3, p, dl, dd, ul, figure, blockquote { margin: 0 }
+h1, h2, h3 { break-after: avoid }
+a { color: inherit }
+svg { display: block }
+
+.print-styled {
+  --print-muted: #4f5a68;
+  --print-copy: #3a4350;
+  --print-rule: 1px solid #aab3bf;
+  --print-accent: #a85a00;
+  --print-mono: 'JetBrains Mono', monospace;
+  --print-inset: 60px;
+  page: styled;
 }
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
+.print-styled a { text-decoration: none }
+.print-page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  break-after: page;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+.print-page:last-child { break-after: auto }
+.print-body { position: absolute; inset: 52px var(--print-inset) 70px }
+.print-running + .print-body { top: 89px }
+.print-footer, .print-running {
+  position: absolute; inset-inline: var(--print-inset); display: flex; justify-content: space-between;
+  align-items: baseline; color: var(--print-muted); font-family: var(--print-mono);
 }
+.print-running { top: 30px; padding-bottom: 5px; border-bottom: var(--print-rule); font-size: 12.667px; font-weight: 800; line-height: 1 }
+.print-footer { bottom: 34px; padding-top: 9px; border-top: var(--print-rule); font-size: 10.667px; line-height: 1; letter-spacing: .04em }
+.print-brand { display: inline-flex; align-items: center; gap: 0; font: 800 17px/1 var(--print-mono); letter-spacing: -.02em }
+.print-brand span { color: var(--print-accent) }
+.print-brand img { margin-inline-start: 10px; height: auto }
+.print-running .print-brand { font-size: 10.667px }
+.print-name { display: flex; justify-content: space-between; align-items: center; gap: 24px }
+.print-name h1 { font: 800 41px/.98 var(--print-mono); letter-spacing: -.05em }
+.print-hero > p { margin-top: 12px; font: 14.667px/1.5 var(--print-mono); letter-spacing: .03em }
+.print-contacts { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 6px 12px; padding: 0; margin-top: 15px; list-style: none; font-size: 12px; line-height: 1.3 }
+.print-contacts li { display: flex; align-items: center; gap: 7px }
+.print-contacts svg { width: 14px; height: 14px; flex: none; color: var(--print-muted) }
 
-/* Screen-specific styles */
-@media screen {
-  .w-96 {
-    width: 24rem;
-  }
+.print-styled h2 { font: 800 24px/1.1 var(--print-mono); letter-spacing: -.03em }
+.print-styled h3 { font: 800 16px/1.3 var(--print-mono); letter-spacing: -.02em }
+.print-overview { display: grid; grid-template-columns: 1.8fr 1fr; gap: 24px; margin: 25px 0 30px }
+.cv-summary p { margin-top: 10px }
+.print-styled .cv-summary h2 { margin-bottom: 14px }
+.print-styled .cv-capabilities { display: grid; grid-template-rows: 6.25fr 5.25fr; gap: 12px }
+.print-styled .cv-capability { display: flex; flex-direction: column; border: var(--print-rule); border-radius: 4px }
+.print-styled .cv-capability h2 {
+  padding: 8px 12px 7px; border-bottom: var(--print-rule); text-transform: uppercase;
+  font: 800 10.667px/1 var(--print-mono); letter-spacing: .12em;
 }
+.print-styled .cv-capability ul { display: flex; flex-direction: column; flex: 1; padding: 0; list-style: none }
+.print-styled .cv-capability li { flex: 1; display: flex; align-items: center; padding: 3px 12px; font-weight: 500; line-height: 1.3 }
+.print-styled .cv-feature-project { margin-top: 16px; border: var(--print-rule); border-radius: 4px; padding: 9px 12px 10px }
+.print-styled .cv-feature header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+.print-styled .cv-feature h3 { font-size: 14.667px }
+.print-styled .cv-feature header .cv-meta { color: var(--print-muted); text-transform: uppercase; font: 800 10.667px/1.4 var(--print-mono); letter-spacing: .12em }
+.print-styled .cv-feature p { margin-top: 4px; color: var(--print-copy) }
+.print-styled .cv-feature a { display: inline-block; margin-top: 7px; color: var(--print-accent); font: 600 11.5px/1.4 var(--print-mono) }
+.print-styled .cv-feature a .cv-meta { color: var(--print-muted); font-weight: 400 }
+.print-styled .cv-feature-research { margin-top: 26px }
+.print-styled .cv-feature-research h2 { margin-bottom: 14px }
+.print-styled .cv-feature-research p { margin-top: 10px }
 
-/* Print Styles */
-@page {
-  size: A4;
-  margin: 0;
+.print-heading { margin-bottom: 18px }
+.print-styled .cv-role h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 11px }
+.print-styled .cv-company { padding-inline-start: 11px; border-left: 1px solid #7c8794; color: var(--print-accent); line-height: 1.1 }
+.print-styled .cv-role-details { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; margin-top: 11px; font: 11.5px/1.5 var(--print-mono) }
+.print-styled .cv-role-details dt, .print-styled .cv-skill-row dt, .print-styled .cv-quote-meta .cv-meta {
+  color: var(--print-muted); font: 10.667px/1.35 var(--print-mono); text-transform: uppercase; letter-spacing: .1em;
 }
+.print-styled .cv-role-details ul { display: flex; flex-wrap: wrap; gap: 1px 13px; list-style: none; padding: 0 }
+.print-styled .cv-role > p { margin-top: 13px; color: var(--print-copy) }
+.print-styled .cv-achievements { list-style: none; padding: 0; margin-top: 11px }
+.print-styled .cv-achievements li { position: relative; padding-inline-start: 16px }
+.print-styled .cv-achievements li::before { content: ''; position: absolute; left: 4px; top: .62em; border: 2px solid #7c8794; border-radius: 50% }
+.print-styled .cv-achievements li + li { margin-top: 5px }
+.print-styled .cv-achievements strong { font-weight: 600 }
+.print-roles .cv-role + .cv-role { margin-top: 22px; padding-top: 18px; border-top: var(--print-rule) }
 
-@media print {
-  html,
-  body {
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+.print-styled .cv-skill-group { margin-top: 16px }
+.print-styled .cv-skill-group h3 { padding-bottom: 8px; border-bottom: 1px solid #11151b; font: 800 11.5px/1.3 var(--print-mono); letter-spacing: .12em; text-transform: uppercase }
+.print-styled .cv-skill-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: var(--print-rule) }
+.print-styled .cv-skill-row dt { padding-top: 2px }
+.print-previous { margin-top: 24px }
+.print-previous h2 { margin-bottom: 14px }
+.print-previous-roles { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: var(--print-rule) }
+.print-previous-roles .cv-role { padding: 10px 0; border-bottom: var(--print-rule) }
+.print-previous-roles .cv-role:nth-child(n+4) { padding-inline-start: 20px; border-inline-start: var(--print-rule) }
+.print-previous-roles .cv-role h3 { font-size: 13.333px; gap: 9px }
+.print-previous-roles .cv-role .cv-meta { color: var(--print-muted); font: 11.5px/1.4 var(--print-mono) }
 
-  #root {
-    height: 100%;
-  }
+.print-quotes { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch }
+.print-quotes .cv-quote:nth-child(3):last-child { grid-column: 1 / -1 }
+.print-styled .cv-quote { display: flex; flex-direction: column; padding: 14px; border: var(--print-rule); border-radius: 4px }
+.print-styled .cv-quote figcaption { display: flex; align-items: flex-start; gap: 10px; line-height: 1.3; font-size: 13.333px }
+.print-styled .cv-quote figcaption strong { font-weight: 600 }
+.print-styled .cv-quote figcaption p { margin-top: 1px; color: var(--print-muted); font-size: 11.5px; line-height: 1.35 }
+.print-styled .cv-initials { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border: 1px solid #7c8794; border-radius: 50%; font: 800 10.667px/1 var(--print-mono) }
+.print-styled .cv-quote blockquote { margin: 10px 0 12px }
+.print-styled .cv-quote-meta { display: grid; gap: 1px; margin-top: auto; padding-top: 9px; border-top: var(--print-rule); color: var(--print-muted); font-size: 11.5px }
 
-  /* Print Layout Classes */
-  .print\:fixed {
-    position: fixed !important;
-    top: 0;
-    bottom: 0;
-    z-index: -1;
-  }
-
-  .print\:space-y-1 {
-    margin-top: 0.25rem !important;
-  }
-
-  .print\:space-y-2 {
-    margin-top: 0.5rem !important;
-  }
-
-
-  .print\:force-background {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    forced-color-adjust: none !important;
-  }
-
-  /* Print Spacing */
-  .print\:mt-5 {
-    margin-top: 1.25rem !important;
-  }
-  .print\:mt-10 {
-    margin-top: 4rem !important;
-  }
-
-  .print\:pl-0 {
-    padding-left: 1rem !important;
-  }
-  .print\:pl-5 {
-    padding-left: 1.25rem !important;
-  }
-  .print\:pl-6 {
-    padding-left: 1.5rem !important;
-  }
-
-  .print\:gap-1 {
-    gap: 0.25rem !important;
-  }
-  .print\:space-y-5 {
-    margin-top: 1.25rem !important;
-  }
-
-  /* Print Layout Control */
-  .print\:flex-row {
-    flex-direction: row !important;
-  }
-  .print\:break-before-auto {
-    break-before: auto;
-    page-break-before: auto;
-  }
-  .print\:break-after-auto {
-    break-after: auto;
-    page-break-after: auto;
-  }
-
-  .print\:breakbefore {
-    break-before: page !important;
-    page-break-before: page !important;
-  }
-
-  .print\:nobreak {
-    margin-top: 10rem !important;
-  }
-
-  /* Print Color Adjustments */
-  .bg-slate-900 {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-    forced-color-adjust: none;
-  }
-
-  .text-gray-300 {
-    color: rgb(229, 231, 235) !important;
-  }
-
-  /* Print Version Controls */
-  body.print-version-plain .print-version-plain\:block {
-    display: block !important;
-  }
-
-  body.print-version-plain .print-version-plain\:hidden {
-    display: none !important;
-  }
-
-  body.print-version-styled.print-version-styled-no-recommendations
-    .print-version-styled-no-recommendations\:hidden {
-    display: none !important;
-  }
-
-  body.print-version-styled .print-version-styled\:block {
-    display: block !important;
-  }
-
-  body.print-version-styled .print-version-styled\:hidden {
-    display: none !important;
-  }
-
-  /* Mobile Print Styles */
-  @media screen and (max-width: 768px) {
-    body.print-version-plain {
-      background-color: white;
-    }
-
-    body.print-version-plain .print-version-plain\:block {
-      padding: 1rem;
-    }
-  }
-
-  /* Basic break control */
-  .print\:break-inside-avoid {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-    display: block !important;
-  }
-
-  /* Updated margin for page breaks with more specific selector and print units */
-  body.print-version-plain article.print\:break-margin {
-    padding-top: 1rem !important;
-    display: block !important; /* Ensure block formatting context */
-    position: relative !important; /* Create new stacking context */
-  }
-
-  body.print-version-styled article.print\:break-margin {
-    padding-top: 1.5rem !important;
-    display: block !important; /* Ensure block formatting context */
-    position: relative !important; /* Create new stacking context */
-  }
-
-  body.print-version-styled .print-page-top {
-    break-before: page !important;
-    page-break-before: always !important;
-    padding-top: 1.5rem !important;
-  }
-
-  body.print-version-styled
-  #recommendations {
-    break-before: page;
-    padding-top: 0.1mm !important;
-
-  }
-
-  body.print-version-styled
-  #recommendations .printPageTop.print\:break-margin {
-    padding-top: 25rem !important;
-    display: block !important; /* Ensure block formatting context */
-    position: relative !important; /* Create new stacking context */
-  }
-
-  body.print-version-styled .previous-experience.print\:break-margin {
-    padding-top: 1mm !important;
-    display: block !important; /* Ensure block formatting context */
-    position: relative !important; /* Create new stacking context */
-  }
-
-  .print\:hidden {
-    display: none !important;
-  }
-}
-
-/* Add this to your existing CSS */
-.theme-plain .theme-plain\:inline {
-  display: inline;
-}
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-}
-
-/* Add this to your existing CSS */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Base styles */
-.connection-list {
-  @apply space-y-3;
-}
-
-.print-version-styled :is(.me, .section-header, .print-skill-heading) {
-  font-family: 'JetBrains Mono', monospace;
-}
-
-.print-version-styled .me {
-  letter-spacing: -.035em;
-}
-
-.print-skill-heading {
-  color: var(--highlight);
-}
-
-.print-company {
-  color: var(--accent-on-white);
-}
-
-.print-technology {
-  color: var(--primary);
-  border: 1px solid #c5ced8;
-  padding: calc(.25rem - 1px) calc(.75rem - 1px);
-}
-
-.previous-experience .section-header {
-  margin-bottom: .75rem;
-}
-
-.print-previous-role,
-.print-previous-role h3 {
-  line-height: 1.25;
-}
-
-.print-previous-technologies {
-  margin-top: .25rem;
-}
-
-.print-previous-technologies .print-technology {
-  padding-block: 0;
-}
-
-.me {
-  @apply text-4xl font-bold text-highlight;
-}
-
-.print-version-styled article li strong {
-  font-weight: 600;
-}
-
-/* Print styles */
-@media print {
-  /* Add color control for the default theme */
-  :root {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    forced-color-adjust: none;
-  }
-
-  .theme-plain {
-    --primary: #000000;
-    --secondary: #000000;
-    --accent: #000000;
-    --highlight: #000000;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    forced-color-adjust: none;
-  }
-
-  .theme-plain .me {
-    @apply text-3xl font-bold text-highlight;
-  }
-
-  .theme-plain .icon {
-    display: none;
-  }
-
-  .theme-plain .connection-type {
-    display: block;
-  }
-
-  .theme-plain .profile-section {
-    padding: 0;
-    margin: 0;
-    text-align: left !important;
-  }
-
-  .theme-plain .profile-section > div {
-    text-align: left !important;
-  }
-
-  .theme-plain .connection-list {
-    @apply gap-1;
-  }
-
-  .theme-plain .aboutme-section {
-    padding: 0;
-    margin: 0;
-  }
-
-  .theme-plain .section-header {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .theme-plain [class*="text-"],
-  .theme-plain [class*="bg-"] {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    forced-color-adjust: none !important;
-  }
-
-  .theme-plain .connection-list,
-  .theme-plain .connection-list > div {
-    text-align: left !important;
-    justify-content: start !important;
-  }
-
-  .theme-plain .connection-list > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr !important;
-    column-gap: 1rem !important;
-    row-gap: 0.25rem !important;
-  }
-
-  .theme-plain .connection-list a,
-  .theme-plain .connection-list div {
-    text-align: left !important;
-    justify-content: start !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-}
+.print-ats { page: ats; color: #111; font-size: 10.5pt; line-height: 1.4 }
+.print-ats h1 { font-size: 22pt }
+.print-ats h2 { margin: 15px 0 5px; font-size: 14pt }
+.print-ats h3 { margin: 8px 0 3px; font-size: 11pt }
+.print-ats a { text-decoration: none }
+.print-ats .ats-contacts { padding: 0; margin-top: 8px; list-style: none }
+.print-ats .cv-role { margin-top: 10px }
+.print-ats .cv-role :is(header, dl) { break-inside: avoid; break-after: avoid }
+.print-ats .cv-achievements li { break-inside: avoid }
+.print-ats .cv-role h3 { display: block }
+.print-ats .cv-company::before { content: ' | ' }
+.print-ats .cv-role-details { margin: 4px 0 }
+.print-ats .cv-role-details dt, .print-ats .cv-skill-row dt { font-weight: 600; break-after: avoid }
+.print-ats :is(.cv-role-details, .cv-skill-row) :is(dt, dd) { display: inline }
+.print-ats :is(.cv-role-details, .cv-skill-row) dt::after { content: ': ' }
+.print-ats .cv-role-details dd::after { content: ''; display: block }
+.print-ats .cv-role-details ul { display: inline; padding: 0; list-style: none }
+.print-ats .cv-role-details li { display: inline }
+.print-ats .cv-role-details li + li::before { content: ', ' }
+.print-ats .cv-achievements, .print-ats .cv-capability ul { padding-inline-start: 20px }
+.print-ats .cv-achievements { margin-top: 4px }
+.print-ats .cv-skill-row { margin: 3px 0; break-inside: avoid }
+.print-ats .cv-feature-project { margin-top: 12px }
+.print-ats .cv-feature a { text-decoration: underline }

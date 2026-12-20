@@ -1,45 +1,112 @@
-import AboutMe from './components/aboutme/AboutMe'
-import Experience from './components/experience/Experience'
-import PreviousExperience from './components/experience/PreviousExperience'
-import Profile from './components/profile/Profile'
-import Skills from './components/skills/Skills'
+import React, { type ReactNode } from 'react'
+import { CapabilityPanels, Feature, RecommendationCard, SkillsInventory, Summary } from './components/CVContent'
+import ExperienceCard from './components/experience/ExperienceCard'
 import PlainTextCV from './components/plaintext/PlainTextCV'
-import LinkedInRecommendations from './components/recommendations/Recommendations'
-import type { ImageMap } from './types/recommendations'
+import { connection } from './data/connections'
+import { cvSite, profile } from './data/profile'
+import { recommendations } from './data/recommendations'
+import { previousRoles, recentRoles } from './data/roles'
+import { sectionLabels } from './sectionLabels'
+import type { ExperienceRole } from './types/experience'
+import type { Recommendation } from './types/recommendations'
 
-export default function PrintCV({ images }: { images: ImageMap }) {
-  return (
-    <div className="min-h-screen bg-slate-100 flex justify-center print:p-0 print:bg-white print:min-h-0 relative">
+const experiencePages = [
+  ['edf-trading-2025'],
+  ['maya-tyres-2024', 'speakeasy-2023', 'homelink-2008'],
+  ['civica-2017', 'inty-2016', 'collinson-2013']
+]
 
-      {/* Styled Version */}
-      <div className="block print-version-plain:hidden md:p-4">
+const recommendationPages = [[0, 1, 2, 3], [4, 6, 7]]
 
-        <div className="w-full max-w-7xl bg-white shadow-lg print:shadow-none print:w-[21cm]">
-          <div className="flex flex-col md:flex-row min-h-screen print:flex-row print:min-h-0">
-            <aside className="w-full md:w-76 bg-slate-900 border-b md:border-b-0 md:border-r border-slate-900 print:w-72 shrink-0 print:bg-slate-900 print:force-background relative">
-              <div className="p-4 md:p-8">
-                <Profile />
-              </div>
-              <Skills />
-              <div className="absolute inset-0 -z-10 bg-slate-900 print:fixed print:w-72"></div>
-            </aside>
+function paginate<T extends { id: K }, K extends string | number>(
+  entries: readonly T[], pageIds: readonly (readonly K[])[], section: string
+): T[][] {
+  const byId = new Map(entries.map(entry => [entry.id, entry]))
+  const pages = pageIds.map(ids => ids.map(id => {
+    const entry = byId.get(id)
+    if (!entry) throw new Error(`Invalid ${section} print pagination: unknown or repeated ID ${id}.`)
+    byId.delete(id)
+    return entry
+  }))
+  if (byId.size) throw new Error(`Invalid ${section} print pagination: unassigned IDs ${Array.from(byId.keys()).join(', ')}.`)
+  return pages
+}
 
-            <main className="flex-1 bg-white px-5 pb-5 sm:p-6 md:pl-8 md:pr-8 print:pt-0">
-              <div className="print:break-before-auto">
-                <AboutMe />
-                <Experience />
-                <PreviousExperience />
-                <LinkedInRecommendations images={images} />
-              </div>
-            </main>
-          </div>
-        </div>
-      </div>
+function Brand({ logo }: { logo: string }) {
+  return <a className="print-brand" href={cvSite}>recodify<span>.co.uk</span><img src={logo} alt="" width="26" /></a>
+}
 
-      {/* Plain Text Version */}
-      <div className="hidden print-version-plain:block w-full max-w-4xl mx-auto p-4 print:p-8">
-        <PlainTextCV />
-      </div>
+function PrintPage({ page, total, logo, children }: { page: number, total: number, logo: string, children: ReactNode }) {
+  return <section className="print-page" data-print-page={page}>
+    {page > 1 && <header className="print-running"><span>{profile.name}</span><Brand logo={logo} /></header>}
+    <div className="print-body"><div className="print-content">{children}</div></div>
+    <footer className="print-footer">
+      <span>{page === 1 ? profile.name + ' · CV' : 'CV'}</span>
+      {page === 1 && <a href={cvSite}>recodify.co.uk</a>}
+      <span>Page {page} of {total}</span>
+    </footer>
+  </section>
+}
+
+function PrintProfile({ logo }: { logo: string }) {
+  return <header className="print-hero">
+    <div className="print-name"><h1>{profile.name}</h1><Brand logo={logo} /></div>
+    <p>{profile.title}</p>
+    <ul className="print-contacts">
+      {connection.map(({ type, text, href, icon }) => <li key={type}>
+        {icon}{href ? <a href={href}>{text}</a> : text}
+      </li>)}
+    </ul>
+  </header>
+}
+
+function Roles({ roles }: { roles: ExperienceRole[] }) {
+  return <div className="print-roles">{roles.map(role => <ExperienceCard key={role.id} role={role} showDatesLabel />)}</div>
+}
+
+function Quotes({ entries, heading = false }: { entries: Recommendation[], heading?: boolean }) {
+  return <>
+    {heading && <h2 className="print-heading">{sectionLabels.recommendations}</h2>}
+    <div className="print-quotes">
+      {entries.map(recommendation => <RecommendationCard key={recommendation.id} recommendation={recommendation} />)}
     </div>
-  )
+  </>
+}
+
+export default function PrintCV({ version, logo }: { version: 'styled' | 'styled-no-recommendations' | 'ats', logo: string }) {
+  if (version === 'ats') return <PlainTextCV />
+
+  const [firstRoles, secondRoles, thirdRoles] = paginate(recentRoles, experiencePages, 'experience')
+  const quotes = version === 'styled' ? paginate(recommendations, recommendationPages, 'recommendation') : []
+  const total = 4 + quotes.length
+  return <main className="print-styled">
+    <PrintPage page={1} total={total} logo={logo}>
+      <PrintProfile logo={logo} />
+      <div className="print-overview">
+        <div><Summary /><Feature kind="project" print /></div>
+        <CapabilityPanels />
+      </div>
+      <h2 className="print-heading">{sectionLabels.experience}</h2>
+      <Roles roles={firstRoles} />
+    </PrintPage>
+    <PrintPage page={2} total={total} logo={logo}>
+      <Roles roles={secondRoles} />
+    </PrintPage>
+    <PrintPage page={3} total={total} logo={logo}>
+      <Roles roles={thirdRoles} />
+      <Feature kind="research" print />
+    </PrintPage>
+    <PrintPage page={4} total={total} logo={logo}>
+      <SkillsInventory linear />
+      <section className="print-previous">
+        <h2>{sectionLabels.previous}</h2>
+        <div className="print-previous-roles">
+          {previousRoles.map(role => <ExperienceCard key={role.id} role={role} compact />)}
+        </div>
+      </section>
+    </PrintPage>
+    {quotes.map((entries, index) => <PrintPage key={index} page={5 + index} total={total} logo={logo}>
+      <Quotes entries={entries} heading={index === 0} />
+    </PrintPage>)}
+  </main>
 }
