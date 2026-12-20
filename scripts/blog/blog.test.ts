@@ -38,7 +38,8 @@ test('development startup refreshes existing sections and excludes drafts', asyn
     assert.ok(page.includes('rel="canonical" href="https://recodify.co.uk/' + path + '"'))
     assert.ok(page.includes('href="/' + path + '" target="_self" aria-current="page"'))
     assert.match(page, /<main.*<h1>.*<\/h1>.*<\/main>/s)
-    assert.doesNotMatch(page, /<script|id="root"/)
+    assert.doesNotMatch(page, /id="root"/)
+    assert.deepEqual(page.match(/<script[^>]*>/g) ?? [], path === 'cv' ? ['<script defer="" src="/site/cv.js">'] : [])
   }
   const contact = readFileSync(join(site.root, 'build/contact/index.html'), 'utf8')
   assert.ok(contact.includes('rel="canonical" href="https://recodify.co.uk/contact"'))

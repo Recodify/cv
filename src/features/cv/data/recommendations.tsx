@@ -26,8 +26,7 @@ export const recommendations: Recommendation[] = [
     date: "21 Aug 2017",
     relationship: "Managed Sam directly",
     content: "Sam is a leader, thinker, innovator and deliverer of high quality, robust, contemporary technology solutions. Sam is passionate, intelligent and determined to really understand the business problem in order to plan and build the optimal technology that delivers results above and beyond expectations.",
-    image: "harvey",
-    printPageTop: true
+    image: "harvey"
   },
   {
     id: 3,
@@ -45,8 +44,7 @@ export const recommendations: Recommendation[] = [
     date: "13 Dec 2012",
     relationship: "Was Sam's client",
     content: "Sam worked with us at Gocompare.com for 9 months and added great value to our IT department. I was sad to see Sam move on and would strongly recommend Sam as a great addition to any business. A lively guy and a pleasure to work with.",
-    image: "hayley",
-    printPageTop: true
+    image: "hayley"
   },
   {
     id: 6,

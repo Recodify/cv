@@ -12,19 +12,19 @@ export const recentRoles: ExperienceRole[] = [
     },
     industry: "Energy Trading",
     introduction: "Contract engagement, hands-on developer and architect responsible for a large-scale energy trading time-series platform.",
-    technologies: ["ClickHouse", "PostgreSQL", "MSSQL", "C#", "Bash", "Docker", "Linux", "OpenTelemetry Parquet"],
+    technologies: ["ClickHouse", "PostgreSQL", "MSSQL", "C#", "Bash", "Docker", "Linux", "OpenTelemetry", "Parquet"],
     achievements: [
       {
         id: "edf-trading-1",
-        text: "{{Designed and implemented end-to-end replacement}} of a ~24bn-row SQL Server/MongoDB platform growing ~40M rows/day: ClickHouse schema, replicated cluster, ingestion, API, observability, infrastructure and deployment."
+        text: "{{Designed and implemented end-to-end replacement}} of a ~24bn-row SQL Server/MongoDB platform growing ~40m rows/day: ClickHouse schema, replicated cluster, ingestion, API, observability, infrastructure and deployment."
       },
       {
         id: "edf-trading-2",
-        text: "{{Built a CSV and Parquet ingestion pipeline}} to normalise, transform, ingest, verify and register data. Benchmarked using a single ingestor and single ClickHouse cluster node within a horizontally scalable architecture: the slower CSV path ingested full-day data (~23k files / 36.5M rows) in ~23s (~1.6M rows/s), including materialized-view write overhead."
+        text: "{{Built a CSV and Parquet ingestion pipeline}} to normalise, transform, ingest, verify and register data. Benchmarked using a single ingestor and single ClickHouse cluster node within a horizontally scalable architecture: the slower CSV path ingested full-day data (~23k files / 36.5m rows) in ~23s (~1.6m rows/s), including materialized-view write overhead."
       },
       {
         id: "edf-trading-3",
-        printPageTop: true,
+
         text: "{{Reduced multi-minute API queries to sub 100ms}}, with benchmarked improvements exceeding 6,000×; p95 requests <100ms and p99 <500ms, including queries scanning billions of rows and returning 10s of millions of result-rows."
       },
       {
@@ -35,8 +35,7 @@ export const recentRoles: ExperienceRole[] = [
         id: "edf-trading-5",
         text: "{{Implemented OpenTelemetry logs, metrics and traces}} across ingestion/API, with Prometheus and distributed tracing."
       }
-    ],
-    allowPrintSplit: true
+    ]
   },
   {
     id: "maya-tyres-2024",
@@ -82,13 +81,12 @@ export const recentRoles: ExperienceRole[] = [
         id: "speakeasy-2",
         text: "{{Delivered real-time data exploration tools}} using React and Highcharts."
       }
-    ],
-    bumpdown: 5
+    ]
   },
   {
     id: "homelink-2008",
     title: "Founder / CTO / Developer",
-    company: "HomeLink",
+    company: "HomeLINK",
     website: "homelink.co",
     period: {
       start: "Nov 2018",
@@ -100,11 +98,11 @@ export const recentRoles: ExperienceRole[] = [
     achievements: [
       {
         id: "homelink-0",
-        text: "{{Designed and scaled a ClickHouse-backed IoT data platform}} to 12bn+ readings and 230M+ events across 634k devices, processing ~18M new readings per day."
+        text: "{{Designed and scaled a ClickHouse-backed IoT data platform}} to 12bn+ readings and 230m+ events across 634k devices, processing ~18m new readings per day."
       },
       {
         id: "homelink-1",
-        text: "{{Core contributor}} in scaling the business from pre-revenue through product-market fit to multi-£M acquisition."
+        text: "{{Core contributor}} in scaling the business from pre-revenue through product-market fit to multi-£m acquisition."
       },
       {
         id: "homelink-2",
@@ -122,11 +120,7 @@ export const recentRoles: ExperienceRole[] = [
         id: "homelink-5",
         text: "{{Built and mentored an engineering team}} of 11 developers, while remaining predominantly hands-on."
       }
-    ],
-    printBreak: {
-      styled: true,
-      plain: true
-    }
+    ]
   },
   {
     id: "civica-2017",
@@ -138,7 +132,7 @@ export const recentRoles: ExperienceRole[] = [
       end: "Nov 2018"
     },
     industry: "Public Sector / GovTech",
-    introduction: "Senior Developer for a large public sector financial management system, delivered as part of a AUD200M (£124M) contract.",
+    introduction: "Senior Developer for a large public sector financial management system, delivered as part of a AUD200m (£124m) contract.",
     technologies: ["C#", ".NET Core", "SQL Server", "Azure DevOps"],
     achievements: [
       {
@@ -176,12 +170,7 @@ export const recentRoles: ExperienceRole[] = [
         id: "inty-3",
         text: "{{Provided actionable data driven insights}} via PowerBI dashboards."
       }
-    ],
-    printBreak: {
-      styled: true,
-      plain: true
-    },
-    bumpdown: 5
+    ]
   },
   {
     id: "collinson-2013",
@@ -198,17 +187,13 @@ export const recentRoles: ExperienceRole[] = [
     achievements: [
       {
         id: "collinson-1",
-        text: "{{Designed and implemented a global loyalty platform}} handling 25M+ daily transactions and 50m active users."
+        text: "{{Designed and implemented a global loyalty platform}} handling 25m+ daily transactions and 50m active users."
       },
       {
         id: "collinson-3",
         text: "{{Achieved low-latency transaction processing}} while overcoming the significant performance challenges posed by a user-configurable rules engine."
       }
-    ],
-    printBreak: {
-      styled: false,
-      plain: true
-    }
+    ]
   }
 ];
 

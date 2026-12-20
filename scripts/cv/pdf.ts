@@ -9,13 +9,43 @@ const printFlags = ['--headless', '--no-pdf-header-footer']
 const pdfFlag = '--print-to-pdf'
 const manifest = 'scripts/cv/exports.json'
 
+const measurePages = `<script>
+document.fonts.ready.then(() => {
+  for (const page of document.querySelectorAll('[data-print-page]')) {
+    const body = page.querySelector('.print-body')
+    const content = page.querySelector('.print-content')
+    page.dataset.printOverflow = [
+      page.dataset.printPage,
+      content.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom,
+      content.scrollWidth - body.clientWidth
+    ].join(',')
+  }
+  document.body.dataset.printMeasured = 'true'
+})
+</script>`
+
+function checkPageFit(version: string, result: string, expectedPages: number) {
+  const pages = Array.from(result.matchAll(/data-print-overflow="(\d+),(-?[\d.]+),(-?[\d.]+)"/g))
+  if (!result.includes('data-print-measured="true"') || pages.length !== expectedPages) {
+    throw new Error(`Chrome could not measure all ${expectedPages} CV pages for ${version}.`)
+  }
+  for (const [, page, vertical, horizontal] of pages) {
+    const overflow = [
+      Number(vertical) > 0.5 ? `${Number(vertical).toFixed(2)} CSS px vertical` : '',
+      Number(horizontal) > 0.5 ? `${Number(horizontal).toFixed(2)} CSS px horizontal` : ''
+    ].filter(Boolean)
+    if (overflow.length) throw new Error(`CV ${version} page ${page} overflows by ${overflow.join(' and ')}.`)
+  }
+}
+
 export async function checkExports(root: string, generate = false) {
-  const documents = await printDocuments(root)
+  const documents = printDocuments(root)
   const fontDirectory = join(root, 'scripts/cv/fonts')
   const fontConfig = join(fontDirectory, 'fonts.conf')
   const font = readFileSync(join(fontDirectory, 'Ubuntu.ttf'))
   const input = digest(JSON.stringify([
-    chromeVersion, printFlags, pdfFlag, digest(font), digest(readFileSync(fontConfig)), ...documents.map(doc => doc.html)
+    chromeVersion, printFlags, pdfFlag, measurePages, digest(font), digest(readFileSync(fontConfig)),
+    ...documents.map(doc => doc.html)
   ]))
   const assets = join(root, 'public/cv/downloads')
   const manifestPath = join(root, manifest)
@@ -24,8 +54,8 @@ export async function checkExports(root: string, generate = false) {
   ]))
 
   if (!generate) {
-    let expected
-    let files
+    let expected: { input?: string, files?: Record<string, string> } | undefined
+    let files: Record<string, string> | undefined
     try {
       expected = JSON.parse(readFileSync(manifestPath, 'utf8'))
       files = fileDigests(assets)
@@ -33,7 +63,7 @@ export async function checkExports(root: string, generate = false) {
       if (!(error instanceof SyntaxError) && (error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
     }
     if (expected?.input !== input || !files ||
-        Object.entries(files).some(([file, hash]) => expected.files?.[file] !== hash)) {
+        Object.entries(files).some(([file, hash]) => expected?.files?.[file] !== hash)) {
       throw new Error('CV PDFs are missing or stale. Run npm run cv:pdf and include the PDFs and export manifest.')
     }
     return
@@ -47,16 +77,24 @@ export async function checkExports(root: string, generate = false) {
 
   const work = mkdtempSync(join(tmpdir(), 'recodify-cv-'))
   try {
+    const browserOptions = {
+      env: { ...process.env, FONTCONFIG_FILE: fontConfig, XDG_CACHE_HOME: join(work, 'cache') },
+      timeout: 60_000
+    }
+    const browserArgs = [...printFlags, '--user-data-dir=' + join(work, 'profile')]
     for (const { version, file, html } of documents) {
       const source = join(work, version + '.html')
       const target = join(work, file)
+      const url = pathToFileURL(source).href
+      if (version !== 'ats') {
+        writeFileSync(source, html.replace('</body>', measurePages + '</body>'))
+        const layout = execFileSync(chrome, [...browserArgs, '--dump-dom', '--virtual-time-budget=3000', url], {
+          ...browserOptions, encoding: 'utf8'
+        })
+        checkPageFit(version, layout, version === 'styled' ? 6 : 4)
+      }
       writeFileSync(source, html)
-      execFileSync(chrome, [
-        ...printFlags, pdfFlag + '=' + target, '--user-data-dir=' + join(work, 'profile'), pathToFileURL(source).href
-      ], {
-        env: { ...process.env, FONTCONFIG_FILE: fontConfig, XDG_CACHE_HOME: join(work, 'cache') },
-        timeout: 60_000
-      })
+      execFileSync(chrome, [...browserArgs, pdfFlag + '=' + target, url], browserOptions)
       if (readFileSync(target).subarray(0, 5).toString() !== '%PDF-') {
         throw new Error(`Chrome did not produce a PDF for ${version}`)
       }

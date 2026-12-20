@@ -113,6 +113,9 @@ test('the CV shares primary navigation and links directly to each PDF', () => {
   const previous = within(main.getByRole('region', { name: 'Previous experience' }))
   expect(previous.getAllByRole('article')).toHaveLength(6)
   expect(main.getByRole('link', { name: 'Stack Overflow' })).toHaveAttribute('href', 'https://stackoverflow.com/users/sam-shiles')
+  expect(main.getByRole('link', { name: 'Stack Overflow' })).toHaveAttribute('rel', 'noopener noreferrer')
+  const sectionNav = within(main.getByRole('navigation', { name: 'On this page' }))
+  expect(sectionNav.getByRole('link', { name: 'About', current: 'location' })).toHaveAttribute('href', '#cv-about')
   const experience = within(main.getByRole('region', { name: 'Experience' }))
   const role = within(experience.getAllByRole('article')[0])
   const fields = [
@@ -128,10 +131,15 @@ test('the CV shares primary navigation and links directly to each PDF', () => {
   expect(fields[4].tagName).toBe('STRONG')
   expect(role.getByText('Energy Trading')).toBeInTheDocument()
   expect(within(fields[2]).getByText('MSSQL')).toBeInTheDocument()
+  expect(within(fields[2]).getByText('OpenTelemetry')).toBeInTheDocument()
+  expect(within(fields[2]).getByText('Parquet')).toBeInTheDocument()
+  expect(main.getByRole('link', { name: 'Download CV With recommendations' })).toHaveAttribute(
+    'href', '/cv/downloads/sam-shiles_cv_full.pdf'
+  )
   for (const [label, file] of [
     ['With recommendations PDF', 'sam-shiles_cv_full.pdf'],
     ['Without recommendations PDF', 'sam-shiles_cv.pdf'],
-    ['Plain text, ATS-friendly PDF', 'sam-shiles_cv_ats.pdf']
+    ['ATS-friendly PDF', 'sam-shiles_cv_ats.pdf']
   ]) {
     const link = main.getByRole('link', { name: label })
     expect(link).toHaveAttribute('href', '/cv/downloads/' + file)

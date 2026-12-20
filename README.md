@@ -16,13 +16,13 @@ Blog, Research, Contact and the CV are generated HTML.
 
 ## Update the CV
 
-Edit the shared CV content under [src/features/cv/data](src/features/cv/data). The web page and three PDF variants
-use the same content. The styled PDFs preserve the A4 sidebar layout and the plain PDF is for applicant tracking
-systems.
+Edit the shared CV content under [src/features/cv/data](src/features/cv/data). The responsive web page and all three
+PDFs use this content. The styled A4 PDFs have six pages with recommendations or four without them. The ATS-friendly
+PDF uses a single column and selectable text.
 
 After editing CV content, images or print styling, regenerate the PDFs. The export uses Linux x64 and
 [Chrome for Testing 144.0.7559.109](https://storage.googleapis.com/chrome-for-testing-public/144.0.7559.109/linux64/chrome-linux64.zip)
-with the Ubuntu font included in the repository. Unzip Chrome locally and set `CV_CHROME` to the executable path.
+with the site's locally hosted JetBrains Mono and IBM Plex Sans fonts. Unzip Chrome locally and set `CV_CHROME` to the executable path.
 When the matching `google-chrome` version is already on your path, run `npm run cv:pdf` directly.
 
 ```sh
@@ -32,9 +32,10 @@ npm run build
 npm run preview
 ```
 
+If the generator reports overflow, adjust the affected styled page's content or pagination before regenerating.
 Review the PDF pages and include the three files in `public/cv/downloads/` and `scripts/cv/exports.json` with the
-source changes. The production build checks that the exports match the current print inputs. It does not launch
-Chrome. Run `npm run cv:pdf -- --check` to check the exports independently.
+source changes. The production build reads the manifest and validates the generated files. Run
+`npm run cv:pdf -- --check` to check the exports independently.
 
 ## Publish an article
 

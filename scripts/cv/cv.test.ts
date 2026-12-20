@@ -27,11 +27,22 @@ test('the static CV serves three current PDF downloads', async t => {
   assert.equal(response.status, 200)
   const html = await response.text()
   assert.match(html, /href="\/cv" target="_self" aria-current="page"/)
-  assert.doesNotMatch(html, /<script|id="root"/)
+  assert.doesNotMatch(html, /id="root"/)
+  assert.deepEqual(html.match(/<script[^>]*>/g), ['<script defer="" src="/site/cv.js">'])
+  assert.match(html, /aria-current="location">About<\/a>/)
+  assert.match(html, /href="https:\/\/github.com\/recodify" target="_blank" rel="noopener noreferrer"/)
+  const enhancement = await fetch(url + '/site/cv.js')
+  assert.equal(enhancement.status, 200)
+  assert.match(enhancement.headers.get('content-type') ?? '', /javascript/)
   const links = [...html.matchAll(/href="(\/cv\/downloads\/([^"]+\.pdf))" download="\2"/g)]
-  assert.equal(links.length, 3)
-  assert.equal(new Set(links.map(([, , file]) => file)).size, 3)
-  for (const [, path] of links) {
+  const paths = [...new Set(links.map(([, path]) => path))]
+  assert.deepEqual(paths, [
+    '/cv/downloads/sam-shiles_cv_full.pdf',
+    '/cv/downloads/sam-shiles_cv.pdf',
+    '/cv/downloads/sam-shiles_cv_ats.pdf'
+  ])
+  assert.match(html, /class="cv-download-primary" href="\/cv\/downloads\/sam-shiles_cv_full\.pdf"/)
+  for (const path of paths) {
     const pdf = await fetch(url + path)
     assert.equal(pdf.status, 200)
     assert.match(pdf.headers.get('content-type') ?? '', /^application\/pdf/)
@@ -40,7 +51,7 @@ test('the static CV serves three current PDF downloads', async t => {
     assert.deepEqual(bytes, readFileSync(join(root, 'public', path)))
   }
 
-  const pdf = join(root, 'public', links[0][1])
+  const pdf = join(root, 'public', paths[0])
   const bytes = readFileSync(pdf)
   writeFileSync(pdf, Buffer.concat([bytes, Buffer.from('altered')]))
   await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
@@ -48,11 +59,13 @@ test('the static CV serves three current PDF downloads', async t => {
   await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
   writeFileSync(pdf, bytes)
 
-  const font = join(root, 'public/site/jetbrains-mono.woff2')
-  const fontBytes = readFileSync(font)
-  writeFileSync(font, Buffer.concat([fontBytes, Buffer.from('altered')]))
-  await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
-  writeFileSync(font, fontBytes)
+  for (const fontFile of ['jetbrains-mono.woff2', 'ibm-plex-sans.woff2']) {
+    const font = join(root, 'public/site', fontFile)
+    const fontBytes = readFileSync(font)
+    writeFileSync(font, Buffer.concat([fontBytes, Buffer.from('altered')]))
+    await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
+    writeFileSync(font, fontBytes)
+  }
 
   const stylesheet = join(root, 'src/features/cv/styles/cv.css')
   writeFileSync(stylesheet, readFileSync(stylesheet, 'utf8') + '\n@media print { .me { letter-spacing: 1px } }\n')
