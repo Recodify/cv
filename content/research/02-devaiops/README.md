@@ -1,3 +1,9 @@
+---
+title: DevAIOps
+description: Engineering, evaluating and optimising AI-assisted software development environments.
+order: 2
+---
+
 # DevAIOps — Engineering AI-assisted development
 
 As AI becomes increasingly embedded in software engineering, the configuration and operation of AI-assisted development environments presents a distinct set of engineering challenges.

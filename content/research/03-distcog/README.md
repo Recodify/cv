@@ -1,3 +1,9 @@
+---
+title: Distributed Cognition
+description: Exploring how knowledge, reasoning and intellectual responsibility are distributed across human–AI collaborators.
+order: 3
+---
+
 # Distributed Cognition
 
 When humans and AI collaborate on intellectually demanding problems, to what extent can the resulting cognition be understood by examining either participant independently?

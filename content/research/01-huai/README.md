@@ -1,3 +1,9 @@
+---
+title: HuAI
+description: Exploring sustained intellectual collaboration between humans and AI, beyond task execution.
+order: 1
+---
+
 # HuAI — Human–AI Collaboration
 
 The prevailing approach to AI-assisted software engineering is largely centred on task execution: an instruction is supplied, a model performs work, and the resulting output is evaluated.
