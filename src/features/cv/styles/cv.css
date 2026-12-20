@@ -8,9 +8,9 @@
   --primary: #475569; /* slate-600 */
   --secondary: #e5e7eb; /* grey-300 */
   --tertiary: #9ca3af; /* slate-500 */
-  --accent: #facc15; /* yellow-400 */
+  --accent: #ffb224;
+  --accent-on-white: #805000;
   --highlight: #ffffff; /* white */
-  --title-decoration: underline;
 }
 
 body {
@@ -137,13 +137,6 @@ code {
     color: rgb(229, 231, 235) !important;
   }
 
-  .text-yellow-400,
-  .bg-yellow-400 {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-    forced-color-adjust: none;
-  }
-
   /* Print Version Controls */
   body.print-version-plain .print-version-plain\:block {
     display: block !important;
@@ -205,6 +198,7 @@ code {
 
   body.print-version-styled
   #recommendations {
+    break-before: page;
     padding-top: 0.1mm !important;
 
   }
@@ -263,8 +257,51 @@ html {
   @apply space-y-3;
 }
 
+.print-version-styled :is(.me, .section-header, .print-skill-heading) {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.print-version-styled .me {
+  letter-spacing: -.035em;
+}
+
+.print-skill-heading {
+  color: var(--highlight);
+}
+
+.print-company {
+  color: var(--accent-on-white);
+}
+
+.print-technology {
+  color: var(--primary);
+  border: 1px solid #c5ced8;
+  padding: calc(.25rem - 1px) calc(.75rem - 1px);
+}
+
+.previous-experience .section-header {
+  margin-bottom: .75rem;
+}
+
+.print-previous-role,
+.print-previous-role h3 {
+  line-height: 1.25;
+}
+
+.print-previous-technologies {
+  margin-top: .25rem;
+}
+
+.print-previous-technologies .print-technology {
+  padding-block: 0;
+}
+
 .me {
   @apply text-4xl font-bold text-highlight;
+}
+
+.print-version-styled article li strong {
+  font-weight: 600;
 }
 
 /* Print styles */
@@ -280,7 +317,6 @@ html {
     --primary: #000000;
     --secondary: #000000;
     --accent: #000000;
-    --title-decoration: none;
     --highlight: #000000;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -319,7 +355,6 @@ html {
   }
 
   .theme-plain .section-header {
-    text-decoration: var(--title-decoration);
     margin-top: 0;
     margin-bottom: 0.5rem;
   }

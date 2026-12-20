@@ -5,14 +5,36 @@
 ## Work on the site
 
 Use Node.js 22.13+ and install dependencies with `npm ci`. Run `npm start` for local development. Home, Projects,
-Blog, Research and Contact are generated HTML. Only the CV runs React in the browser.
+Blog, Research, Contact and the CV are generated HTML.
 
 - **Local edits:** Leave `npm start` running. Startup generates all static pages. Changes to Home, Projects,
-  Contact, Blog or Research rebuild the affected pages, and shared layout changes rebuild all static pages.
+  Contact, CV, Blog or Research rebuild the affected pages, and shared layout changes rebuild all static pages.
   Refresh the browser after a rebuild. Normal startup and watched rebuilds exclude drafts.
 - **Drafts:** Use the section's standalone draft build and `npm run preview` with the development server stopped.
 - **Production preview:** Stop the development server, run `npm run build`, then run `npm run preview`
   and open [localhost](http://127.0.0.1:4173/).
+
+## Update the CV
+
+Edit the shared CV content under [src/features/cv/data](src/features/cv/data). The web page and three PDF variants
+use the same content. The styled PDFs preserve the A4 sidebar layout and the plain PDF is for applicant tracking
+systems.
+
+After editing CV content, images or print styling, regenerate the PDFs. The export uses Linux x64 and
+[Chrome for Testing 144.0.7559.109](https://storage.googleapis.com/chrome-for-testing-public/144.0.7559.109/linux64/chrome-linux64.zip)
+with the Ubuntu font included in the repository. Unzip Chrome locally and set `CV_CHROME` to the executable path.
+When the matching `google-chrome` version is already on your path, run `npm run cv:pdf` directly.
+
+```sh
+CV_CHROME=/path/to/chrome-linux64/chrome npm run cv:pdf
+npm run test:cv
+npm run build
+npm run preview
+```
+
+Review the PDF pages and include the three files in `public/cv/downloads/` and `scripts/cv/exports.json` with the
+source changes. The production build checks that the exports match the current print inputs. It does not launch
+Chrome. Run `npm run cv:pdf -- --check` to check the exports independently.
 
 ## Publish an article
 
@@ -52,7 +74,7 @@ Use `npm run blog:build` for published articles only. Each conversion replaces `
 ### Publish
 
 Remove `draft: true` or set it to `false`. Include the source and images in your changes to `master`.
-Vercel runs `npm run build`, which bundles the CV and generates the public HTML pages.
+Vercel runs `npm run build` to generate the public HTML pages and copy public assets into `build/`.
 The date sorts the index newest first and does not schedule publication. Drafts remain visible in Git.
 
 ### Comments

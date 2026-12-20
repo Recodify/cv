@@ -50,6 +50,7 @@ function watchContent(root) {
     ['src/features/home', site.request],
     ['src/features/projects', site.request],
     ['src/features/contact', site.request],
+    ['src/features/cv', site.request],
     ['src/components/layout', all]
   ]
   const watchers = sources.map(([directory, request]) => {

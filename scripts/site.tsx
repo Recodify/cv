@@ -1,5 +1,6 @@
 import React from 'react'
 import { join } from 'node:path'
+import CurriculumVitae from '../src/features/cv/page'
 import Home from '../src/features/home/page'
 import Contact from '../src/features/contact/page'
 import Projects from '../src/features/projects/page'
@@ -25,7 +26,14 @@ export function buildSite(root: string) {
     path: '/contact',
     kind: 'index'
   })
+  const cv = renderPage(<CurriculumVitae />, {
+    title: 'CV',
+    description: 'Sam Shiles, CTO, architect, developer and exited founder. Experience, skills, recommendations and CV downloads.',
+    path: '/cv',
+    kind: 'index'
+  })
   writePage(output, home.html)
+  writePage(join(output, 'cv'), cv.html)
   writePage(join(output, 'contact'), contact.html)
   writePage(join(output, 'projects'), projects.html)
 }

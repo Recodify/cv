@@ -1,15 +1,6 @@
 import type { ExperienceRole } from '@/features/cv/types/experience';
+import AchievementText from './AchievementText';
 import { TechnologyBadge } from './TechnologyBadge';
-
-function formatAchievementText(text: string) {
-    return text.split(/(\{\{.*?\}\})/).map((part, idx) => {
-        if (part.startsWith('{{') && part.endsWith('}}')) {
-            const boldText = part.slice(2, -2);
-            return <strong key={`${boldText}}`} className="font-semibold">{boldText}</strong>;
-        }
-        return <span key={`${part}`}>{part}</span>;
-    });
-}
 
 export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole; }>) {
     const containerClasses = [
@@ -21,7 +12,7 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
 
     const renderAchievement = (achievement: typeof firstAchievement) => achievement && (
         <li className={achievement.printPageTop ? 'print-page-top' : undefined} key={achievement.id}>
-            {formatAchievementText(achievement.text)}
+            <AchievementText text={achievement.text} />
         </li>
     );
 
@@ -31,12 +22,11 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                 <div className="space-y-2">
                     <div className="flex flex-col md:flex-row print:flex-row md:items-center print:items-center gap-1">
                         <div className="flex-1">
-                            <a href={`https://${role.website}`} target="_blank" rel="noopener noreferrer"
-                                className="hover:text-yellow-500">
+                            <a href={`https://${role.website}`} target="_blank" rel="noopener noreferrer">
                                 <h3 className="inline font-medium text-base">{role.title}</h3>
                                 <span className="whitespace-nowrap">
                                     <span aria-hidden="true"> | </span>
-                                    <span className="text-base font-medium text-yellow-600 hover:text-yellow-500">{role.company}</span>
+                                    <span className="text-base font-medium print-company">{role.company}</span>
                                 </span>
                             </a>
                         </div>
@@ -44,14 +34,14 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                     </div>
                 </div>
 
-                <hr hidden={!role.technologies?.length} className="mt-2 mb-4 border-accent" />
+                <hr hidden={!role.technologies?.length} className="mt-2 mb-4 border-transparent" />
 
-                <div hidden={!role.technologies?.length} className="space-y-6">
-                    <div className="flex flex-wrap gap-2">
-                        {role.technologies?.map(tech => (
-                            <TechnologyBadge key={`${role.id}-${tech}`} name={tech} />
+                <div className="space-y-6">
+                    {role.technologies?.length ? <div className="flex flex-wrap gap-2">
+                        {role.technologies.map(tech => (
+                            <TechnologyBadge key={tech} name={tech} />
                         ))}
-                    </div>
+                    </div> : null}
                     <p hidden={!role.introduction} className="text-primary">{role.introduction}</p>
                     <ul hidden={!firstAchievement} className="list-disc text-primary ml-10 [&>li]:mb-2 print:[&>li]:mb-1">
                         {renderAchievement(firstAchievement)}
@@ -59,7 +49,7 @@ export default function ExperienceCard({ role }: Readonly<{ role: ExperienceRole
                 </div>
             </div>
 
-            <div hidden={!role.technologies?.length}>
+            <div>
                 <ul hidden={!remainingAchievements.length} className="list-disc text-primary ml-10 [&>li]:mb-2 print:[&>li]:mb-1">
                     {remainingAchievements.map(renderAchievement)}
                 </ul>

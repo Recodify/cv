@@ -102,8 +102,39 @@ test.each(['/', '/projects'])('%s marks its current link and features the same t
   ])
 })
 
-test('the CV retains its standalone layout', () => {
-  render(<CurriculumVitae />)
-  expect(screen.getByText('Download me!')).toBeInTheDocument()
-  expect(screen.queryByRole('navigation', { name: 'Primary' })).not.toBeInTheDocument()
+test('the CV shares primary navigation and links directly to each PDF', () => {
+  render(<SiteLayout path="/cv"><CurriculumVitae /></SiteLayout>)
+  const nav = within(screen.getByRole('navigation', { name: 'Primary' }))
+  expect(nav.getByRole('link', { name: 'CV', current: 'page' })).toHaveAttribute('href', '/cv')
+  expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+  const main = within(screen.getByRole('main'))
+  expect(main.getByRole('heading', { name: 'Sam Shiles', level: 1 })).toBeInTheDocument()
+  expect(main.getByRole('heading', { name: 'About me', level: 2 })).toBeInTheDocument()
+  const previous = within(main.getByRole('region', { name: 'Previous experience' }))
+  expect(previous.getAllByRole('article')).toHaveLength(6)
+  expect(main.getByRole('link', { name: 'Stack Overflow' })).toHaveAttribute('href', 'https://stackoverflow.com/users/sam-shiles')
+  const experience = within(main.getByRole('region', { name: 'Experience' }))
+  const role = within(experience.getAllByRole('article')[0])
+  const fields = [
+    role.getByRole('heading', { name: /ClickHouse Architect \/ Developer.*EDF Trading/ }),
+    role.getByText('Dec 2025 – Aug 2026'),
+    role.getByRole('list', { name: 'Technologies' }),
+    role.getByText(/^Contract engagement, hands-on developer/),
+    role.getByText('Designed and implemented end-to-end replacement')
+  ]
+  fields.slice(1).forEach((field, i) => {
+    expect(fields[i].compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+  expect(fields[4].tagName).toBe('STRONG')
+  expect(role.getByText('Energy Trading')).toBeInTheDocument()
+  expect(within(fields[2]).getByText('MSSQL')).toBeInTheDocument()
+  for (const [label, file] of [
+    ['With recommendations PDF', 'sam-shiles_cv_full.pdf'],
+    ['Without recommendations PDF', 'sam-shiles_cv.pdf'],
+    ['Plain text, ATS-friendly PDF', 'sam-shiles_cv_ats.pdf']
+  ]) {
+    const link = main.getByRole('link', { name: label })
+    expect(link).toHaveAttribute('href', '/cv/downloads/' + file)
+    expect(link).toHaveAttribute('download', file)
+  }
 })

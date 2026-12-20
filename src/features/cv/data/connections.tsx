@@ -6,6 +6,11 @@ import { Connection } from "@/features/cv/types/profile";
 
 export const connection: Connection[] = [
   {
+    type: 'location',
+    icon: <MapPin className="w-full h-full" />,
+    text: "Bristol, UK"
+  },
+  {
     type: 'phone',
     icon: <Phone className="w-full h-full" />,
     text: "+44 (0)7551545656",
@@ -18,26 +23,21 @@ export const connection: Connection[] = [
     href: "mailto:sam@recodify.co.uk"
   },
   {
-    type: 'location',
-    icon: <MapPin className="w-full h-full" />,
-    text: "Bristol, UK"
-  },
-  {
-    type: 'stackoverflow',
-    icon: <FaStackOverflow className="w-full h-full" />,
-    text: "stk.so/recodify",
-    href: "https://stk.so/recodify"
-  },
-  {
-    type: 'linkedin',
-    icon: <FaLinkedinIn className="w-full h-full" />,
-    text: "mylinkd.in/sam-shiles",
-    href: "https://mylinkd.in/sam-shiles"
-  },
-  {
     type: 'github',
     icon: <FiGithub className="w-full h-full" />,
     text: "github.com/recodify",
     href: "https://github.com/recodify"
+  },
+  {
+    type: 'linkedin',
+    icon: <FaLinkedinIn className="w-full h-full" />,
+    text: "linkedin.com/in/samshiles",
+    href: "https://linkedin.com/in/samshiles"
+  },
+  {
+    type: 'stackoverflow',
+    icon: <FaStackOverflow className="w-full h-full" />,
+    text: "stackoverflow.com/users/sam-shiles",
+    href: "https://stackoverflow.com/users/sam-shiles"
   }
 ];
