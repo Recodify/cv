@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import { buildSite } from '../site'
 import { checkExports } from './pdf'
 
@@ -70,4 +71,69 @@ test('the static CV serves three current PDF downloads', async t => {
   const stylesheet = join(root, 'src/features/cv/styles/cv.css')
   writeFileSync(stylesheet, readFileSync(stylesheet, 'utf8') + '\n@media print { .me { letter-spacing: 1px } }\n')
   await assert.rejects(checkExports(root), /CV PDFs are missing or stale/)
+})
+
+test('mobile CV navigation follows headings through ordinary scrolling', () => {
+  const ids = ['cv-about', 'cv-experience', 'cv-skills', 'cv-previous', 'cv-recommendations']
+  const tops = [0, 1000, 2000, 3000, 4000]
+  const links = ids.map(id => {
+    const attributes = new Map<string, string>()
+    return {
+      hash: '#' + id,
+      attributes,
+      setAttribute: (name: string, value: string) => attributes.set(name, value),
+      removeAttribute: (name: string) => attributes.delete(name)
+    }
+  })
+  const events = new Map<string, () => void>()
+  const frames: Array<() => void> = []
+  const properties = new Map<string, string>()
+  const nav = { offsetHeight: 46, getClientRects: () => [1], querySelectorAll: () => links }
+  const header = { offsetHeight: 68 }
+  const disclosure = { addEventListener: () => {} }
+  const page = {
+    querySelector: (selector: string) => selector === '.cv-section-nav' ? nav : disclosure,
+    querySelectorAll: () => [],
+    closest: () => ({ querySelector: () => header }),
+    style: { setProperty: (name: string, value: string) => properties.set(name, value) }
+  }
+  const scrollingElement = { scrollHeight: 6000, clientHeight: 1000, scrollTop: 0 }
+  const document = {
+    querySelector: () => page,
+    getElementById: (id: string) => ({ getBoundingClientRect: () => ({ top: tops[ids.indexOf(id)] }) }),
+    scrollingElement,
+    addEventListener: () => {}
+  }
+  const window = { innerHeight: 1100, addEventListener: (name: string, callback: () => void) => events.set(name, callback) }
+  const requestAnimationFrame = (callback: () => void) => { frames.push(callback); return frames.length }
+  const current = () => links.findIndex(link => link.attributes.has('aria-current'))
+  const scroll = () => { events.get('scroll')?.(); frames.splice(0).forEach(frame => frame()) }
+
+  runInNewContext(readFileSync('public/site/cv.js', 'utf8'), {
+    document, window, requestAnimationFrame,
+    getComputedStyle: () => ({ position: 'sticky' }),
+    ResizeObserver: class { observe() {} }
+  })
+
+  assert.equal(current(), 0)
+  assert.equal(properties.get('--cv-anchor-offset'), '126px')
+  tops[1] = -300
+  tops[2] = 218 // Skills is visible in the upper viewport, below the sticky navigation.
+  scroll()
+  assert.equal(current(), 2)
+  assert.equal(links[2].attributes.get('aria-current'), 'location')
+
+  tops[2] = -400
+  tops[3] = 190
+  scroll()
+  assert.equal(current(), 3)
+  assert.equal(links[2].attributes.has('aria-current'), false)
+
+  tops[3] = 300
+  scroll()
+  assert.equal(current(), 2) // The indicator also follows upward scrolling.
+
+  scrollingElement.scrollTop = 5000
+  scroll()
+  assert.equal(current(), 4)
 })

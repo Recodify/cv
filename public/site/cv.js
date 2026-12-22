@@ -12,7 +12,9 @@ function activateSection(index) {
 }
 
 let activationLine = 0
-let sectionObserver
+const anchorClearance = 12
+const maximumActivationInset = 112
+const activationViewportFraction = 0.15
 const anchorTolerance = 2
 
 function atDocumentEnd() {
@@ -30,45 +32,31 @@ function updateActiveSection() {
   activateSection(Math.max(0, index))
 }
 
-function observeSections() {
-  sectionObserver?.disconnect()
-  sectionObserver = undefined
+function measureSectionNav() {
   const headerHeight = getComputedStyle(siteHeader).position === 'sticky' ? siteHeader.offsetHeight : 0
   cvPage.style.setProperty('--cv-sticky-top', headerHeight + 'px')
-  activationLine = headerHeight + sectionNav.offsetHeight + 12
-  cvPage.style.setProperty('--cv-anchor-offset', activationLine + 'px')
-
-  if (sectionNav.getClientRects().length && 'IntersectionObserver' in window) {
-    // Headings enter the observer's area as they cross the sticky boundary.
-    const bottom = Math.max(0, window.innerHeight - activationLine - anchorTolerance)
-    sectionObserver = new IntersectionObserver(updateActiveSection, { rootMargin: `0px 0px -${bottom}px 0px` })
-    sections.forEach(section => sectionObserver.observe(section))
-  }
+  const stickyStackHeight = headerHeight + sectionNav.offsetHeight
+  activationLine = stickyStackHeight + Math.min(maximumActivationInset, window.innerHeight * activationViewportFraction)
+  cvPage.style.setProperty('--cv-anchor-offset', stickyStackHeight + anchorClearance + 'px')
   updateActiveSection()
 }
 
-const headerObserver = new ResizeObserver(observeSections)
+const headerObserver = new ResizeObserver(measureSectionNav)
 headerObserver.observe(siteHeader)
 headerObserver.observe(sectionNav)
-window.addEventListener('resize', observeSections)
+window.addEventListener('resize', measureSectionNav)
 window.addEventListener('hashchange', () => requestAnimationFrame(updateActiveSection))
 
-// A scroll can jump over the observer's strip, and the document can end within the last section.
+// Check each frame while scrolling so a heading cannot pass the activation line unnoticed.
 let scrollFrame = 0
-let previousScrollTop = window.scrollY
-let wasAtEnd = false
 window.addEventListener('scroll', () => {
   if (scrollFrame || !sectionNav.getClientRects().length) return
   scrollFrame = requestAnimationFrame(() => {
     scrollFrame = 0
-    const atEnd = atDocumentEnd()
-    const jumped = Math.abs(window.scrollY - previousScrollTop) > activationLine
-    if (jumped || atEnd || wasAtEnd || !sectionObserver) updateActiveSection()
-    previousScrollTop = window.scrollY
-    wasAtEnd = atEnd
+    updateActiveSection()
   })
 }, { passive: true })
-observeSections()
+measureSectionNav()
 
 for (const contact of cvPage.querySelectorAll('[data-copy-contact]')) {
   const value = contact.textContent
