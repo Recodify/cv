@@ -27,10 +27,12 @@ export default function SectionIndex({
     <section className="panel query" aria-label="Query">
       <div>Query</div>
       <code>
-        <span>SELECT</span> {fields}<br />
+        <span>SELECT</span>{' '}
+        <span className="query-fields">{fields}</span>
+        <span className="query-fields-mobile">* <span>EXCEPT</span> (content)</span><br />
         <span>FROM</span>   recodify.{section}<br />
         {orderBy && <><span>ORDER BY</span> {orderBy}<br /></>}
-        <span>SETTINGS</span> output_format_pretty_grid_cols = 3<br />
+        <span className="query-settings"><span>SETTINGS</span> output_format_pretty_grid_cols = 3<br /></span>
         <span>FORMAT</span> pretty
       </code>
     </section>

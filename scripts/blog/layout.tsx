@@ -57,7 +57,7 @@ export function ArticleLayout({ post, children }: { post: Post, children: ReactN
   </article></main>
 }
 
-export function page(content: ReactNode, post?: Post) {
+export function page(content: ReactNode, stylesheet: string, post?: Post) {
   return renderPage(content, {
     title: post?.title ?? 'Blog',
     description: post?.description ?? 'Articles on software engineering and systems design by Sam Shiles.',
@@ -65,5 +65,5 @@ export function page(content: ReactNode, post?: Post) {
     assets: '/blog',
     draft: post?.draft,
     kind: post ? 'post' : 'index'
-  })
+  }, stylesheet)
 }

@@ -1,11 +1,15 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
+import { once } from 'node:events'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { buildBlog } from './build'
 import { prepareDevelopment } from '../prepare-development'
 const { watchContent } = require('../watch-content.cjs')
+const { createSiteServer } = require('../serve.cjs')
+
+const stylesheetLink = /href="(\/site\/site\.css\?v=[0-9a-f]{64})"/
 
 function fixture(t: TestContext) {
   const root = mkdtempSync(join(process.cwd(), '.blog-test-'))
@@ -13,6 +17,8 @@ function fixture(t: TestContext) {
   const source = join(root, 'content/blog')
   const output = join(root, 'build/blog')
   mkdirSync(source, { recursive: true })
+  mkdirSync(join(root, 'public/site'), { recursive: true })
+  writeFileSync(join(root, 'public/site/site.css'), 'body { color: white; }')
   symlinkSync(join(process.cwd(), 'scripts'), join(root, 'scripts'), 'dir')
   mkdirSync(join(root, 'build'))
   writeFileSync(join(root, 'build/index.html'), 'React site')
@@ -73,6 +79,15 @@ test('development watcher rebuilds changed content without restarting', async t 
   const note = join(research, 'note.md')
   const output = join(site.root, 'build/research/note/index.html')
   await prepareDevelopment(site.root, false)
+  const pages = ['index.html', 'cv/index.html', 'contact/index.html', 'projects/index.html',
+    'blog/index.html', 'blog/published/index.html', 'research/index.html']
+  const stylesheetLinks = () => pages.map(file => {
+    const path = join(site.root, 'build', file)
+    return existsSync(path) && readFileSync(path, 'utf8').match(stylesheetLink)?.[1]
+  })
+  const [original] = stylesheetLinks()
+  assert.ok(original)
+  assert.ok(stylesheetLinks().every(link => link === original))
 
   async function waitFor(check: () => boolean, description: string) {
     const deadline = Date.now() + 10000
@@ -93,7 +108,7 @@ test('development watcher rebuilds changed content without restarting', async t 
     await waitFor(() => !existsSync(output), 'Research should remove the deleted note')
     const homepage = () => readFileSync(join(site.root, 'build/index.html'), 'utf8')
     const homeSource = join(site.root, 'src/features/home/page.tsx')
-    writeFileSync(homeSource, readFileSync(homeSource, 'utf8').replace('<h1>Sam Shiles</h1>', '<h1>Updated Home</h1>'))
+    writeFileSync(homeSource, readFileSync(homeSource, 'utf8').replace('<h1>recodify</h1>', '<h1>Updated Home</h1>'))
     await waitFor(() => homepage().includes('Updated Home'), 'Home should reflect the TSX edit')
 
     const layout = join(site.root, 'src/components/layout/SiteLayout.tsx')
@@ -102,6 +117,22 @@ test('development watcher rebuilds changed content without restarting', async t 
       existsSync(file) && readFileSync(file, 'utf8').includes('updated-logo.png')
     await waitFor(() => ['index.html', 'blog/index.html', 'cv/index.html', 'research/index.html'].every(file =>
       hasUpdatedLayout(join(site.root, 'build', file))), 'All static sections should reflect the layout edit')
+    assert.ok(stylesheetLinks().every(link => link === original))
+
+    const css = 'body { color: black; }'
+    writeFileSync(join(site.root, 'public/site/site.css'), css)
+    await waitFor(() => {
+      const [updated, ...otherLinks] = stylesheetLinks()
+      return Boolean(updated && updated !== original && otherLinks.every(link => link === updated))
+    }, 'All static sections should link to the same new stylesheet version')
+
+    const server = createSiteServer(site.root).listen(0, '127.0.0.1')
+    t.after(() => new Promise<void>((resolve, reject) => server.close((error?: Error) => error ? reject(error) : resolve())))
+    await once(server, 'listening')
+    const response = await fetch('http://127.0.0.1:' + server.address().port + stylesheetLinks()[0])
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('content-type') ?? '', /^text\/css/)
+    assert.equal(await response.text(), css)
   } finally {
     stop()
   }
@@ -161,7 +192,7 @@ test('article links default to new tabs while navigation and index links stay in
   const html = site.html('links')
   assert.match(html, /<base target="_blank"/)
   for (const page of [site.html(), html]) {
-    assert.match(page, /href="\/site\/site.css"/)
+    assert.match(page, stylesheetLink)
     const nav = page.match(/<nav aria-label="Primary">(.*?)<\/nav>/s)
     assert.ok(nav)
     for (const path of ['/', '/cv', '/blog', '/projects', '/research']) {
