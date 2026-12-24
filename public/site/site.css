@@ -26,6 +26,7 @@ body.published { margin: 0 }
   --gutter: clamp(16px, 4vw, 48px);
   --inset: clamp(16px, 3vw, 28px);
   --section-gap: clamp(32px, 5vw, 56px);
+  --page-header-padding: clamp(24px, 3vw, 40px);
   min-height: 100vh;
   background: var(--background);
   color: var(--text);
@@ -111,7 +112,7 @@ body.published { margin: 0 }
 
 /* Shared panels and headings */
 .site .query code span, .site .card h2 span { color: var(--accent) }
-.site .intro { padding: clamp(32px, 6vw, 64px) 0 40px }
+.site .intro { padding: var(--page-header-padding) 0 40px }
 .section-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px }
 .site .section-heading h1 { margin: 0 }
 .section-heading p { flex: 0 1 460px; font-size: 1.1875rem; line-height: 1.6; color: var(--muted) }
@@ -292,7 +293,7 @@ body.published { margin: 0 }
 .cv-page .cv-meta { color: var(--muted); font: .875rem/1.4 var(--mono) }
 .cv-page .cv-section-nav, .cv-page .cv-downloads, .cv-contact-copy, .cv-copy-status { display: none }
 
-.cv-hero { padding: 56px 0 48px }
+.cv-hero { padding: var(--page-header-padding) 0 48px }
 .cv-hero h1 { font-size: 6rem; line-height: .98; letter-spacing: -.05em }
 .cv-hero .cv-title { margin-top: 20px; font: 1.25rem/1.5 var(--mono); letter-spacing: .03em }
 .cv-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(16px, 3vw, 32px); margin-top: 20px }
