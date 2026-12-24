@@ -196,6 +196,8 @@ body.published { margin: 0 }
 .contact [role="status"]:not(:empty) { margin-top: 12px; font-size: .9375rem }
 
 /* Section indexes */
+.site .section-index .query code :is(.query-fields, .query-fields-mobile, .query-settings) { color: inherit }
+.site .section-index .query-fields-mobile { display: none }
 .site .section-index .section-heading p { flex-basis: 520px }
 .site .section-index .cards { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .section-index .empty-results { grid-column: 1 / -1; color: var(--muted) }
@@ -223,6 +225,10 @@ body.published { margin: 0 }
   .site .section-index .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 680px) {
+  .site .section-index .query > div { padding-block: 8px }
+  .site .section-index .query code { padding-block: 12px; font-size: .75rem; line-height: 1.5 }
+  .site .section-index :is(.query-fields, .query-settings) { display: none }
+  .site .section-index .query-fields-mobile { display: inline }
   .site .section-index .cards { grid-template-columns: minmax(0, 1fr) }
 }
 

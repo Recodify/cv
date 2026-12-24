@@ -11,6 +11,8 @@ function fixture(t: TestContext) {
   const source = join(root, 'content/research')
   const output = join(root, 'build/research')
   mkdirSync(source, { recursive: true })
+  mkdirSync(join(root, 'public/site'), { recursive: true })
+  writeFileSync(join(root, 'public/site/site.css'), 'body { color: white; }')
   return {
     root, source, output,
     build: (drafts = false) => buildResearch(root, drafts),
@@ -57,7 +59,7 @@ test('directories render optional introductions, breadcrumbs and ordered immedia
   assert.ok(site.html('notes/sub').includes('sam:research/notes/sub$ ls -la'))
   assert.doesNotMatch(nested, /ls -la/)
   for (const page of [site.html(), nested]) {
-    assert.ok(page.includes('href="/site/site.css"'))
+    assert.match(page, /href="\/site\/site\.css\?v=[0-9a-f]{64}"/)
     assert.match(page, /<nav aria-label="Primary">.*href="\/research".*<\/nav>/s)
     assert.ok(page.includes('href="mailto:sam@recodify.co.uk"'))
   }

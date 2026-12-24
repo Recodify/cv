@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import SiteLayout from '../src/components/layout/SiteLayout'
 
@@ -13,7 +14,13 @@ interface Page {
   kind: 'index' | 'post' | 'document' | 'directory'
 }
 
-export function renderPage(content: ReactNode, page: Page) {
+export function stylesheetUrl(assetsDirectory: string) {
+  const path = 'site/site.css'
+  const version = createHash('sha256').update(readFileSync(join(assetsDirectory, path))).digest('hex')
+  return '/' + path + '?v=' + version
+}
+
+export function renderPage(content: ReactNode, page: Page, stylesheet: string) {
   const { kind, assets, draft } = page
   const post = kind === 'post'
   const body = renderToStaticMarkup(content)
@@ -36,7 +43,7 @@ export function renderPage(content: ReactNode, page: Page) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <link rel="stylesheet" href="/site/site.css" />
+      <link rel="stylesheet" href={stylesheet} />
       {assets && body.includes('class="hljs"') && <link rel="stylesheet" href={assets + '/highlight.css'} />}
       {assets && diagrams && <>
         <script defer src={assets + '/mermaid.min.js'} />

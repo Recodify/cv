@@ -51,7 +51,10 @@ function watchContent(root) {
     ['src/features/projects', site.request],
     ['src/features/contact', site.request],
     ['src/features/cv', site.request],
-    ['src/components/layout', all]
+    ['src/components/layout', all],
+    ['public/site', (_event, filename) => {
+      if (filename === 'site.css' || filename == null) all()
+    }]
   ]
   const watchers = sources.map(([directory, request]) => {
     const watcher = watch(join(root, directory), { recursive: true, persistent: false }, request)

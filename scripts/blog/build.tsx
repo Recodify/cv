@@ -1,12 +1,13 @@
 import React from 'react'
 import { readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { buildOptions, writePages } from '../publishing'
+import { buildOptions, stylesheetUrl, writePages } from '../publishing'
 import { article } from './article'
 import { ArticleLayout, Index, page } from './layout'
 import { readPost, Post } from './posts'
 
-export async function buildBlog(root: string, drafts: boolean, ci: boolean) {
+export async function buildBlog(root: string, drafts: boolean, ci: boolean,
+  stylesheet = stylesheetUrl(join(root, 'public'))) {
   const source = resolve(root, 'content/blog')
   const output = resolve(root, 'build/blog')
   const posts: Post[] = []
@@ -18,7 +19,7 @@ export async function buildBlog(root: string, drafts: boolean, ci: boolean) {
       const post = readPost(join(source, file))
       if (post.draft && !drafts) continue
       const body = await article(post, join(source, post.slug + '.tsx'), ci)
-      const result = page(<ArticleLayout post={post}>{body}</ArticleLayout>, post)
+      const result = page(<ArticleLayout post={post}>{body}</ArticleLayout>, stylesheet, post)
       diagrams ||= result.diagrams
       pages.set(post.slug, result.html)
       posts.push(post)
@@ -27,7 +28,7 @@ export async function buildBlog(root: string, drafts: boolean, ci: boolean) {
     }
   }
   posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
-  pages.set('', page(<Index posts={posts} />).html)
+  pages.set('', page(<Index posts={posts} />, stylesheet).html)
 
   // Replace only the generated blog, after all articles have rendered successfully.
   writePages(output, pages, diagrams)

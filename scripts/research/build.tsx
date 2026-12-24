@@ -4,7 +4,7 @@ import { FileText, Folder } from 'lucide-react'
 import { markdown } from '../markdown'
 import SectionIndex, { IndexAction } from '../../src/components/layout/SectionIndex'
 import ShellPrompt from '../../src/components/layout/ShellPrompt'
-import { buildOptions, renderPage, writePages } from '../publishing'
+import { buildOptions, renderPage, stylesheetUrl, writePages } from '../publishing'
 import { discover, encodePath, type Entry } from './tree'
 
 function ResearchSource({ page: { content, source } }: { page: Entry }) {
@@ -88,7 +88,7 @@ function ResearchPage({ page, parents, children }: { page: Entry, parents: Entry
   </main>
 }
 
-export function buildResearch(root: string, drafts = false) {
+export function buildResearch(root: string, drafts = false, stylesheet = stylesheetUrl(join(root, 'public'))) {
   const { tree, resolveLink } = discover(join(root, 'content/research'), drafts)
   const pages = new Map<string, string>()
   let diagrams = false
@@ -105,7 +105,7 @@ export function buildResearch(root: string, drafts = false) {
       assets: '/research-assets',
       draft: page.content?.draft,
       kind: page.children ? 'directory' : 'document'
-    })
+    }, stylesheet)
     pages.set(page.path, result.html)
     diagrams ||= result.diagrams
     if (page.children) {
